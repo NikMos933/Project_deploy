@@ -9,6 +9,7 @@ function App() {
   const [characters, setCharacters] = useState([]);
   const [characterName, setCharacterName] = useState('');
   const [characterClass, setCharacterClass] = useState('Воин');
+  const [selectedCharacter, setSelectedCharacter] = useState(null);
 
   useEffect(() => {
     // Загрузить персонажей при загрузке приложения

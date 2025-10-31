@@ -16,48 +16,56 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import CharacterBuilderPage from './pages/CharacterBuilder/CharacterBuilder';
 import CharactersPage from './pages/CharactersPage';
-//import GamesPage from './pages/GamesPage';
-//import SettingsPage from './pages/SettingsPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('login');
+  const [selectedCharacter, setSelectedCharacter] = useState(null); // ← ДОБАВЬТЕ!
   const { isAuthenticated } = useAuth();
+
+  // ✅ ПРАВИЛЬНАЯ функция навигации
+  const handleNavigate = (page, character = null) => {
+    if (character) {
+      setSelectedCharacter(character); // ← СОХРАНИТЕ персонажа
+      console.log('📦 Персонаж выбран:', character.name);
+    }
+    setCurrentPage(page);
+  };
 
   const renderPage = () => {
     // Неавторизованные страницы
     if (!isAuthenticated) {
       switch (currentPage) {
         case 'login':
-          return <LoginPage onNavigate={setCurrentPage} />;
+          return <LoginPage onNavigate={handleNavigate} />;
         case 'register':
-          return <RegisterPage onNavigate={setCurrentPage} />;
+          return <RegisterPage onNavigate={handleNavigate} />;
         default:
-          return <LoginPage onNavigate={setCurrentPage} />;
+          return <LoginPage onNavigate={handleNavigate} />;
       }
     }
 
     // Авторизованные страницы
     switch (currentPage) {
       case 'home':
-        return <HomePage onNavigate={setCurrentPage} />;
+        return <HomePage onNavigate={handleNavigate} />;
       case 'builder':
-        return <CharacterBuilderPage onNavigate={setCurrentPage} />;
+        return (
+          <CharacterBuilderPage 
+            onNavigate={handleNavigate}
+            initialCharacter={selectedCharacter} // ← ПЕРЕДАЙТЕ персонажа!
+          />
+        );
       case 'characters':
-        return <CharactersPage onNavigate={setCurrentPage} />;
-      /*case 'games':
-        return <GamesPage onNavigate={setCurrentPage} />;
-      case 'settings':
-        return <SettingsPage onNavigate={setCurrentPage} />;
-      */
-        default:
-        return <HomePage onNavigate={setCurrentPage} />;
+        return <CharactersPage onNavigate={handleNavigate} />;
+      default:
+        return <HomePage onNavigate={handleNavigate} />;
     }
   };
 
   return (
     <div className="app">
       {isAuthenticated && <Header />}
-      {isAuthenticated && <Navigation currentPage={currentPage} onNavigate={setCurrentPage} />}
+      {isAuthenticated && <Navigation currentPage={currentPage} onNavigate={handleNavigate} />}
       
       <main className="app-main">
         {renderPage()}
