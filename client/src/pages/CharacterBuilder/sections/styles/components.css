@@ -1,0 +1,430 @@
+.section {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.section:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+.section h2 {
+  margin: 0 0 20px 0;
+  color: var(--accent-gold);
+  font-size: 1.3em;
+  border-bottom: 2px solid var(--accent-dark-gold);
+  padding-bottom: 10px;
+}
+
+/* === ФОРМЫ === */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: var(--text-primary);
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+  padding: 8px;
+  background-color: rgba(51, 51, 51, 0.5);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 0.9em;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* === ХАРАКТЕРИСТИКИ === */
+.abilities-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+}
+
+.ability-card-compact {
+  background-color: rgba(51, 51, 51, 0.5);
+  border: 2px solid var(--accent-dark-gold);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+.ability-card-compact:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+}
+
+.ability-label-short {
+  font-size: 0.75em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.ability-score-input {
+  padding: 6px;
+  font-size: 1.1em;
+  text-align: center;
+  font-weight: bold;
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border: 1px solid var(--accent-gold) !important;
+  border-radius: 3px;
+}
+
+.ability-mod-badge {
+  background-color: var(--accent-dark-gold);
+  color: var(--accent-gold);
+  padding: 4px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.ability-label-full {
+  font-size: 0.7em;
+  color: var(--text-secondary);
+}
+
+/* === БОЕВЫЕ ХАРАКТЕРИСТИКИ === */
+.combat-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background-color: rgba(51, 51, 51, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.75em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.stat-card input {
+  width: 100%;
+  padding: 8px;
+  font-size: 1.2em;
+  text-align: center;
+  font-weight: bold;
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border: 1px solid var(--accent-gold) !important;
+  border-radius: 3px;
+}
+
+.health-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background-color: rgba(255, 107, 107, 0.1);
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid rgba(211, 47, 47, 0.3);
+}
+
+.health-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.health-card label {
+  font-weight: bold;
+  color: var(--text-primary);
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+
+.health-card input {
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+  border: 2px solid var(--color-danger) !important;
+  background-color: rgba(211, 47, 47, 0.1) !important;
+  border-radius: 4px;
+}
+
+.health-card.max-hp input {
+  border-color: #4caf50 !important;
+  background-color: rgba(76, 175, 80, 0.1) !important;
+}
+
+.health-card.current-hp input {
+  border-color: #ff9800 !important;
+  background-color: rgba(255, 152, 0, 0.1) !important;
+}
+
+.health-card.temp-hp input {
+  border-color: #2196f3 !important;
+  background-color: rgba(33, 150, 243, 0.1) !important;
+}
+
+/* === НАВЫКИ === */
+.skills-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.skill-checkbox-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background-color: rgba(51, 51, 51, 0.5);
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
+}
+
+.skill-checkbox-item:hover {
+  border-color: var(--accent-gold);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+.skill-label-with-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.skill-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent-gold);
+}
+
+.skill-name {
+  font-size: 0.9em;
+  color: var(--text-primary);
+}
+
+.skill-modifier-input {
+  width: 50px;
+  padding: 5px;
+  text-align: center;
+  font-weight: bold;
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border: 1px solid var(--accent-gold) !important;
+  border-radius: 3px;
+}
+
+/* === ПРЕДМЕТЫ (АТАКИ, СНАРЯЖЕНИЕ) === */
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+  gap: 8px;
+  background-color: rgba(51, 51, 51, 0.5);
+  padding: 8px;
+  border-radius: 4px;
+  align-items: center;
+}
+
+.item-row.attack-row {
+  grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+}
+
+.item-row.equipment-row {
+  grid-template-columns: 2fr 0.8fr 0.8fr 40px;
+}
+
+.item-field {
+  padding: 6px;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.item-field:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+}
+
+.name-field {
+  grid-column: span 1;
+}
+
+.short-field {
+  grid-column: span 1;
+}
+
+.qty-field,
+.weight-field {
+  text-align: center;
+}
+
+.btn-remove {
+  background-color: var(--color-danger);
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+  font-size: 0.9em;
+}
+
+.btn-remove:hover {
+  background-color: #b71c1c;
+}
+
+.btn-add-item {
+  background-color: var(--color-success);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9em;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.btn-add-item:hover {
+  background-color: #388e3c;
+  transform: translateY(-2px);
+}
+
+/* === ИНВЕНТАРЬ === */
+.inventory-stats {
+  background-color: rgba(51, 51, 51, 0.5);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.weight-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9em;
+}
+
+.weight-label {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+
+.weight-value {
+  color: var(--accent-gold);
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 1024px) {
+  .abilities-grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .combat-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .health-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .item-row.attack-row {
+    grid-template-columns: 2fr 1fr 1fr 30px;
+  }
+
+  .item-row.attack-row .item-field:nth-child(4) {
+    display: none;
+  }
+
+  .item-row.equipment-row {
+    grid-template-columns: 2fr 1fr 30px;
+  }
+
+  .item-row.equipment-row .item-field:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .abilities-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .combat-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-checkbox-item {
+    flex-direction: row;
+  }
+
+  .item-row {
+    grid-template-columns: 1fr 30px;
+  }
+
+  .item-field:not(.name-field) {
+    display: none;
+  }
+
+  .btn-remove {
+    padding: 8px;
+  }
+}

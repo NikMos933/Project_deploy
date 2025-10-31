@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Лист персонажа 5е</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .character-sheet {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .sheet-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-save, .btn-load, .btn-add, .btn-remove {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-load {
+            background: #2196F3;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-load:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-add {
+            background: #2196F3;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-add:hover {
+            background: #0b7dda;
+        }
+
+        .btn-remove {
+            background: #f44336;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .btn-remove:hover {
+            background: #da190b;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-left: 4px solid #667eea;
+            padding-left: 12px;
+        }
+
+        .info-row, .combat-row, .appearance-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-field, .combat-field, .appearance-field, .proficiencies-field, .description-field, .personality-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        textarea,
+        select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ability-box {
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .ability-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .ability-box input {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modifier {
+            background: #667eea;
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            background: #f0f0f0;
+        }
+
+        .skill-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .skill-item label {
+            flex: 1;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .skill-value {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .health-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .health-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .health-field input {
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .attack-item, .spell-item, .equipment-item, .ability-trait-item {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .attack-item input, .spell-item input, .equipment-item input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .ability-trait-item {
+            grid-template-columns: 1fr;
+        }
+
+        .ability-trait-item input {
+            width: 100%;
+        }
+
+        .ability-trait-item textarea {
+            width: 100%;
+            grid-column: 1;
+        }
+
+        .death-saves-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .death-save-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .death-save-boxes {
+            display: flex;
+            gap: 15px;
+        }
+
+        .death-save-box {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .death-save-box:hover {
+            border-color: #667eea;
+        }
+
+        .death-save-box.checked {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .death-save-box.failure.checked {
+            background: #f44336;
+            border-color: #f44336;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .character-sheet {
+                padding: 15px;
+            }
+
+            .info-row, .combat-row, .appearance-row {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .sheet-controls {
+                flex-direction: column;
+            }
+
+            .btn-save, .btn-load {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="character-sheet">
+        <div class="sheet-controls">
+            <button class="btn-save" onclick="saveCharacter()">💾 Сохранить персонажа</button>
+            <label class="btn-load">
+                📂 Загрузить персонажа
+                <input type="file" accept=".json" onchange="loadCharacter(event)" style="display: none;">
+            </label>
+        </div>
+
+        <div class="sheet-container">
+            <section class="section-header">
+                <h1>D&D Лист персонажа 5е - Полная версия</h1>
+            </section>
+
+            <section class="basic-info">
+                <h2>Основная информация</h2>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Имя персонажа</label>
+                        <input type="text" id="name" placeholder="Введите имя">
+                    </div>
+                    <div class="info-field">
+                        <label>Класс и уровень</label>
+                        <input type="text" id="class" placeholder="Например: Воин 3-го уровня">
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Раса</label>
+                        <input type="text" id="race" placeholder="Например: Человек">
+                    </div>
+                    <div class="info-field">
+                        <label>Предыстория</label>
+                        <input type="text" id="background" placeholder="Например: Солдат">
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Мировоззрение</label>
+                        <input type="text" id="alignment" placeholder="Например: Истинно нейтральный">
+                    </div>
+                    <div class="info-field">
+                        <label>Имя игрока</label>
+                        <input type="text" id="playerName">
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-field">
+                        <label>Опыт</label>
+                        <input type="number" id="experiencePoints" value="0">
+                    </div>
+                </div>
+            </section>
+
+            <section class="abilities">
+                <h2>Основные характеристики</h2>
+                <div class="abilities-grid" id="abilitiesGrid"></div>
+            </section>
+
+            <section class="combat-stats">
+                <h2>Боевые характеристики</h2>
+                <div class="combat-row">
+                    <div class="combat-field">
+                        <label>Класс Брони (КБ)</label>
+                        <input type="number" id="armorClass" value="10">
+                    </div>
+                    <div class="combat-field">
+                        <label>Инициатива</label>
+                        <input type="number" id="initiative" value="0">
+                    </div>
+                    <div class="combat-field">
+                        <label>Скорость</label>
+                        <input type="number" id="speed" value="30">
+                    </div>
+                    <div class="combat-field">
+                        <label>Бонус умения</label>
+                        <input type="number" id="proficiencyBonus" value="2">
+                    </div>
+                </div>
+
+                <div class="health-section">
+                    <div class="health-field">
+                        <label>Максимум ПЗ</label>
+                        <input type="number" id="maxHp" value="10">
+                    </div>
+                    <div class="health-field">
+                        <label>Текущее ПЗ</label>
+                        <input type="number" id="currentHp" value="10">
+                    </div>
+                    <div class="health-field">
+                        <label>Временное ПЗ</label>
+                        <input type="number" id="temporaryHp" value="0">
+                    </div>
+                </div>
+            </section>
+
+            <section class="skills-section">
+                <h2>Навыки</h2>
+                <div class="skills-grid" id="skillsGrid"></div>
+            </section>
+
+            <section class="proficiencies-section">
+                <h2>Владения и языки</h2>
+                <div class="proficiencies-field">
+                    <label>Владения оружием и броней</label>
+                    <textarea id="proficiencies" placeholder="Перечислите все владения..."></textarea>
+                </div>
+                <div class="proficiencies-field">
+                    <label>Языки</label>
+                    <textarea id="languages" placeholder="Перечислите языки..."></textarea>
+                </div>
+            </section>
+
+            <section class="attacks-section">
+                <h2>Атаки и боевые возможности</h2>
+                <div id="attacksList"></div>
+                <button class="btn-add" onclick="addAttack()">+ Добавить атаку</button>
+            </section>
+
+            <section class="spells-section">
+                <h2>Заклинания</h2>
+                <div id="spellsList"></div>
+                <button class="btn-add" onclick="addSpell()">+ Добавить заклинание</button>
+            </section>
+
+            <section class="equipment-section">
+                <h2>Снаряжение и инвентарь</h2>
+                <div id="equipmentList"></div>
+                <button class="btn-add" onclick="addEquipment()">+ Добавить предмет</button>
+            </section>
+
+            <section class="abilities-traits-section">
+                <h2>Способности и черты класса</h2>
+                <div id="abilitiesList"></div>
+                <button class="btn-add" onclick="addAbility()">+ Добавить способность</button>
+            </section>
+
+            <section class="personality">
+                <h2>Характер и личность</h2>
+                <div class="personality-field">
+                    <label>Особенности личности</label>
+                    <textarea id="traits" placeholder="Опишите черты характера"></textarea>
+                </div>
+                <div class="personality-field">
+                    <label>Идеалы</label>
+                    <textarea id="ideals" placeholder="Во что верит ваш персонаж"></textarea>
+                </div>
+                <div class="personality-field">
+                    <label>Узы</label>
+                    <textarea id="bonds" placeholder="Люди, места, события..."></textarea>
+                </div>
+                <div class="personality-field">
+                    <label>Изъяны</label>
+                    <textarea id="flaws" placeholder="Слабости и недостатки"></textarea>
+                </div>
+            </section>
+
+            <section class="appearance">
+                <h2>Внешность</h2>
+                <div class="appearance-row">
+                    <div class="appearance-field">
+                        <label>Возраст</label>
+                        <input type="text" id="age">
+                    </div>
+                    <div class="appearance-field">
+                        <label>Рост</label>
+                        <input type="text" id="height">
+                    </div>
+                    <div class="appearance-field">
+                        <label>Вес</label>
+                        <input type="text" id="weight">
+                    </div>
+                </div>
+                <div class="appearance-row">
+                    <div class="appearance-field">
+                        <label>Глаза</label>
+                        <input type="text" id="eyes">
+                    </div>
+                    <div class="appearance-field">
+                        <label>Кожа</label>
+                        <input type="text" id="skin">
+                    </div>
+                    <div class="appearance-field">
+                        <label>Волосы</label>
+                        <input type="text" id="hair">
+                    </div>
+                </div>
+            </section>
+
+            <section class="description">
+                <h2>Описание персонажа</h2>
+                <div class="description-field">
+                    <label>Общая внешность</label>
+                    <textarea id="appearance" placeholder="Подробное описание внешности"></textarea>
+                </div>
+                <div class="description-field">
+                    <label>Предыстория</label>
+                    <textarea id="backstory" placeholder="История вашего персонажа"></textarea>
+                </div>
+                <div class="description-field">
+                    <label>Союзники и организации</label>
+                    <textarea id="alliesOrganizations"></textarea>
+                </div>
+                <div class="description-field">
+                    <label>Сокровища</label>
+                    <textarea id="treasures"></textarea>
+                </div>
+                <div class="description-field">
+                    <label>Прочие свойства и особенности</label>
+                    <textarea id="features"></textarea>
+                </div>
+            </section>
+
+            <section class="death-saves">
+                <h2>Спасброски против смерти</h2>
+                <div class="death-saves-row">
+                    <div class="death-save-field">
+                        <label>Успехи</label>
+                        <div class="death-save-boxes" id="successBoxes"></div>
+                    </div>
+                    <div class="death-save-field">
+                        <label>Провалы</label>
+                        <div class="death-save-boxes" id="failureBoxes"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="sheet-controls">
+            <button class="btn-save" onclick="saveCharacter()">💾 Сохранить персонажа</button>
+            <label class="btn-load">
+                📂 Загрузить персонажа
+                <input type="file" accept=".json" onchange="loadCharacter(event)" style="display: none;">
+            </label>
+        </div>
+    </div>
+
+    <script>
+        const characterData = {
+            name: '',
+            class: '',
+            race: '',
+            background: '',
+            alignment: '',
+            experiencePoints: 0,
+            level: 1,
+            playerName: '',
+            strength: 10,
+            dexterity: 10,
+            constitution: 10,
+            intelligence: 10,
+            wisdom: 10,
+            charisma: 10,
+            armorClass: 10,
+            initiative: 0,
+            speed: 30,
+            proficiencyBonus: 2,
+            maxHp: 10,
+            currentHp: 10,
+            temporaryHp: 0,
+            traits: '',
+            ideals: '',
+            bonds: '',
+            flaws: '',
+            age: '',
+            height: '',
+            weight: '',
+            eyes: '',
+            skin: '',
+            hair: '',
+            appearance: '',
+            backstory: '',
+            alliesOrganizations: '',
+            treasures: '',
+            features: '',
+            skills: {
+                acrobatics: { proficient: false, value: 0 },
+                animalHandling: { proficient: false, value: 0 },
+                arcana: { proficient: false, value: 0 },
+                athletics: { proficient: false, value: 0 },
+                deception: { proficient: false, value: 0 },
+                history: { proficient: false, value: 0 },
+                insight: { proficient: false, value: 0 },
+                intimidation: { proficient: false, value: 0 },
+                investigation: { proficient: false, value: 0 },
+                medicine: { proficient: false, value: 0 },
+                nature: { proficient: false, value: 0 },
+                perception: { proficient: false, value: 0 },
+                performance: { proficient: false, value: 0 },
+                persuasion: { proficient: false, value: 0 },
+                religion: { proficient: false, value: 0 },
+                sleightOfHand: { proficient: false, value: 0 },
+                stealth: { proficient: false, value: 0 },
+                survival: { proficient: false, value: 0 }
+            },
+            proficiencies: '',
+            languages: '',
+            attacks: [{ name: '', bonus: '', damage: '', type: '' }],
+            spells: [{ name: '', level: '', school: '' }],
+            equipment: [{ name: '', quantity: '', weight: '' }],
+            abilities: [{ name: '', description: '' }],
+            deathSaves: { successes: 0, failures: 0 }
+        };
+
+        const skillsList = [
+            { key: 'acrobatics', label: 'Акробатика', ability: 'dexterity' },
+            { key: 'animalHandling', label: 'Дрессировка', ability: 'wisdom' },
+            { key: 'arcana', label: 'Магия', ability: 'intelligence' },
+            { key: 'athletics', label: 'Атлетика', ability: 'strength' },
+            { key: 'deception', label: 'Обман', ability: 'charisma' },
+            { key: 'history', label: 'История', ability: 'intelligence' },
+            { key: 'insight', label: 'Проницательность', ability: 'wisdom' },
+            { key: 'intimidation', label: 'Запугивание', ability: 'charisma' },
+            { key: 'investigation', label: 'Расследование', ability: 'intelligence' },
+            { key: 'medicine', label: 'Медицина', ability: 'wisdom' },
+            { key: 'nature', label: 'Природа', ability: 'intelligence' },
+            { key: 'perception', label: 'Внимание', ability: 'wisdom' },
+            { key: 'performance', label: 'Исполнение', ability: 'charisma' },
+            { key: 'persuasion', label: 'Убеждение', ability: 'charisma' },
+            { key: 'religion', label: 'Религия', ability: 'intelligence' },
+            { key: 'sleightOfHand', label: 'Ловкость рук', ability: 'dexterity' },
+            { key: 'stealth', label: 'Скрытность', ability: 'dexterity' },
+            { key: 'survival', label: 'Выживание', ability: 'wisdom' }
+        ];
+
+        const abilities = [
+            { key: 'strength', label: 'Сила' },
+            { key: 'dexterity', label: 'Ловкость' },
+            { key: 'constitution', label: 'Выносливость' },
+            { key: 'intelligence', label: 'Интеллект' },
+            { key: 'wisdom', label: 'Мудрость' },
+            { key: 'charisma', label: 'Харизма' }
+        ];
+
+        function init() {
+            renderAbilities();
+            renderSkills();
+            renderAttacks();
+            renderSpells();
+            renderEquipment();
+            renderAbilities_();
+            renderDeathSaves();
+            loadFromLocalStorage();
+        }
+
+        function getModifier(score) {
+            return Math.floor((parseInt(score) - 10) / 2);
+        }
+
+        function renderAbilities() {
+            const grid = document.getElementById('abilitiesGrid');
+            grid.innerHTML = abilities.map(ability => `
+                <div class="ability-box">
+                    <label>${ability.label}</label>
+                    <input type="number" id="ability_${ability.key}" value="${characterData[ability.key]}" 
+                           min="3" max="20" onchange="updateCharacter('${ability.key}', this.value); renderAbilities();">
+                    <div class="modifier">${getModifier(characterData[ability.key]) >= 0 ? '+' : ''}${getModifier(characterData[ability.key])}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById('skillsGrid');
+            grid.innerHTML = skillsList.map(skill => `
+                <div class="skill-item">
+                    <input type="checkbox" class="skill-checkbox" 
+                           ${characterData.skills[skill.key].proficient ? 'checked' : ''}
+                           onchange="characterData.skills['${skill.key}'].proficient = this.checked; saveToLocalStorage();">
+                    <label>${skill.label}</label>
+                    <input type="number" class="skill-value" value="${characterData.skills[skill.key].value}" 
+                           placeholder="0" onchange="characterData.skills['${skill.key}'].value = parseInt(this.value) || 0; saveToLocalStorage();">
+                </div>
+            `).join('');
+        }
+
+        function renderAttacks() {
+            const list = document.getElementById('attacksList');
+            list.innerHTML = characterData.attacks.map((attack, index) => `
+                <div class="attack-item">
+                    <input type="text" placeholder="Название атаки" value="${attack.name}" 
+                           onchange="characterData.attacks[${index}].name = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Бонус (например, +5)" value="${attack.bonus}" 
+                           onchange="characterData.attacks[${index}].bonus = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Урон (например, 1d8+3)" value="${attack.damage}" 
+                           onchange="characterData.attacks[${index}].damage = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Тип (рубящий, колющий и т.д.)" value="${attack.type}" 
+                           onchange="characterData.attacks[${index}].type = this.value; saveToLocalStorage();">
+                    <button class="btn-remove" onclick="removeAttack(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addAttack() {
+            characterData.attacks.push({ name: '', bonus: '', damage: '', type: '' });
+            renderAttacks();
+            saveToLocalStorage();
+        }
+
+        function removeAttack(index) {
+            characterData.attacks.splice(index, 1);
+            renderAttacks();
+            saveToLocalStorage();
+        }
+
+        function renderSpells() {
+            const list = document.getElementById('spellsList');
+            list.innerHTML = characterData.spells.map((spell, index) => `
+                <div class="spell-item">
+                    <input type="text" placeholder="Название заклинания" value="${spell.name}" 
+                           onchange="characterData.spells[${index}].name = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Уровень (0-9)" value="${spell.level}" 
+                           onchange="characterData.spells[${index}].level = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Школа магии" value="${spell.school}" 
+                           onchange="characterData.spells[${index}].school = this.value; saveToLocalStorage();">
+                    <button class="btn-remove" onclick="removeSpell(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addSpell() {
+            characterData.spells.push({ name: '', level: '', school: '' });
+            renderSpells();
+            saveToLocalStorage();
+        }
+
+        function removeSpell(index) {
+            characterData.spells.splice(index, 1);
+            renderSpells();
+            saveToLocalStorage();
+        }
+
+        function renderEquipment() {
+            const list = document.getElementById('equipmentList');
+            list.innerHTML = characterData.equipment.map((item, index) => `
+                <div class="equipment-item">
+                    <input type="text" placeholder="Название предмета" value="${item.name}" 
+                           onchange="characterData.equipment[${index}].name = this.value; saveToLocalStorage();">
+                    <input type="number" placeholder="Количество" value="${item.quantity}" 
+                           onchange="characterData.equipment[${index}].quantity = this.value; saveToLocalStorage();">
+                    <input type="text" placeholder="Вес" value="${item.weight}" 
+                           onchange="characterData.equipment[${index}].weight = this.value; saveToLocalStorage();">
+                    <button class="btn-remove" onclick="removeEquipment(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addEquipment() {
+            characterData.equipment.push({ name: '', quantity: '', weight: '' });
+            renderEquipment();
+            saveToLocalStorage();
+        }
+
+        function removeEquipment(index) {
+            characterData.equipment.splice(index, 1);
+            renderEquipment();
+            saveToLocalStorage();
+        }
+
+        function renderAbilities_() {
+            const list = document.getElementById('abilitiesList');
+            list.innerHTML = characterData.abilities.map((ability, index) => `
+                <div class="ability-trait-item">
+                    <input type="text" placeholder="Название способности" value="${ability.name}" 
+                           onchange="characterData.abilities[${index}].name = this.value; saveToLocalStorage();">
+                    <textarea placeholder="Описание..." onchange="characterData.abilities[${index}].description = this.value; saveToLocalStorage();">${ability.description}</textarea>
+                    <button class="btn-remove" onclick="removeAbility(${index})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addAbility() {
+            characterData.abilities.push({ name: '', description: '' });
+            renderAbilities_();
+            saveToLocalStorage();
+        }
+
+        function removeAbility(index) {
+            characterData.abilities.splice(index, 1);
+            renderAbilities_();
+            saveToLocalStorage();
+        }
+
+        function renderDeathSaves() {
+            const successBoxes = document.getElementById('successBoxes');
+            const failureBoxes = document.getElementById('failureBoxes');
+
+            successBoxes.innerHTML = [0, 1, 2].map(i => `
+                <div class="death-save-box ${i < characterData.deathSaves.successes ? 'checked' : ''}" 
+                     onclick="toggleSuccess(${i})">✓</div>
+            `).join('');
+
+            failureBoxes.innerHTML = [0, 1, 2].map(i => `
+                <div class="death-save-box failure ${i < characterData.deathSaves.failures ? 'checked' : ''}" 
+                     onclick="toggleFailure(${i})">✗</div>
+            `).join('');
+        }
+
+        function toggleSuccess(index) {
+            if (index < characterData.deathSaves.successes) {
+                characterData.deathSaves.successes--;
+            } else if (index === characterData.deathSaves.successes) {
+                characterData.deathSaves.successes++;
+            }
+            renderDeathSaves();
+            saveToLocalStorage();
+        }
+
+        function toggleFailure(index) {
+            if (index < characterData.deathSaves.failures) {
+                characterData.deathSaves.failures--;
+            } else if (index === characterData.deathSaves.failures) {
+                characterData.deathSaves.failures++;
+            }
+            renderDeathSaves();
+            saveToLocalStorage();
+        }
+
+        function updateCharacter(key, value) {
+            characterData[key] = isNaN(value) ? value : (value.includes('.') ? parseFloat(value) : parseInt(value));
+            saveToLocalStorage();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+
+            ['name', 'class', 'race', 'background', 'alignment', 'playerName', 'experiencePoints',
+             'armorClass', 'initiative', 'speed', 'proficiencyBonus', 'maxHp', 'currentHp', 'temporaryHp',
+             'traits', 'ideals', 'bonds', 'flaws', 'age', 'height', 'weight', 'eyes', 'skin', 'hair',
+             'appearance', 'backstory', 'alliesOrganizations', 'treasures', 'features',
+             'proficiencies', 'languages'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', () => {
+                        characterData[id] = element.value;
+                        saveToLocalStorage();
+                    });
+                    element.addEventListener('input', () => {
+                        characterData[id] = element.value;
+                        saveToLocalStorage();
+                    });
+                }
+            });
+        });
+
+        function saveCharacter() {
+            const json = JSON.stringify(characterData, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${characterData.name || 'character'}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function loadCharacter(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const loaded = JSON.parse(e.target.result);
+                        Object.assign(characterData, loaded);
+                        loadToUI();
+                        alert('Персонаж загружен!');
+                    } catch (error) {
+                        alert('Ошибка при загрузке файла');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function loadToUI() {
+            ['name', 'class', 'race', 'background', 'alignment', 'playerName', 'experiencePoints',
+             'armorClass', 'initiative', 'speed', 'proficiencyBonus', 'maxHp', 'currentHp', 'temporaryHp',
+             'traits', 'ideals', 'bonds', 'flaws', 'age', 'height', 'weight', 'eyes', 'skin', 'hair',
+             'appearance', 'backstory', 'alliesOrganizations', 'treasures', 'features',
+             'proficiencies', 'languages'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.value = characterData[id];
+            });
+            renderAbilities();
+            renderSkills();
+            renderAttacks();
+            renderSpells();
+            renderEquipment();
+            renderAbilities_();
+            renderDeathSaves();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('dndCharacter', JSON.stringify(characterData));
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('dndCharacter');
+            if (saved) {
+                Object.assign(characterData, JSON.parse(saved));
+                loadToUI();
+            }
+        }
+    </script>
+</body>
+</html>

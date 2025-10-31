@@ -1,0 +1,130 @@
+.description-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.description-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.description-column {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: all 0.3s;
+}
+
+.description-column:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+.description-column.full {
+  grid-column: span 2;
+}
+
+.description-column h3 {
+  margin: 0;
+  color: var(--accent-gold);
+  font-size: 1.2em;
+  border-bottom: 2px solid var(--accent-dark-gold);
+  padding-bottom: 10px;
+}
+
+.description-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.description-field label {
+  font-weight: bold;
+  color: var(--text-primary);
+  font-size: 0.9em;
+  text-transform: uppercase;
+}
+
+.description-field textarea {
+  padding: 10px;
+  background-color: rgba(51, 51, 51, 0.5);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: 'Arial', sans-serif;
+  font-size: 0.9em;
+  resize: vertical;
+  transition: all 0.3s;
+}
+
+.description-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+/* Внешность */
+.appearance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.appearance-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.appearance-field label {
+  font-weight: bold;
+  color: var(--text-primary);
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.appearance-field input {
+  padding: 8px;
+  background-color: rgba(51, 51, 51, 0.5);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.appearance-field input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .description-row {
+    grid-template-columns: 1fr;
+  }
+
+  .description-column.full {
+    grid-column: span 1;
+  }
+
+  .full-width {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .appearance-grid {
+    grid-template-columns: 1fr;
+  }
+}
