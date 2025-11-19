@@ -1,0 +1,170 @@
+[
+  {
+    "index": "common",
+    "name": "Общий",
+    "type": "Standard",
+    "typical_speakers": [
+      "Люди"
+    ],
+    "script": "Common",
+    "url": "/api/2014/languages/common"
+  },
+  {
+    "index": "dwarvish",
+    "name": "Гном",
+    "desc": "Гном полон жестких согласных и гуттуральных звуков.",
+    "type": "Standard",
+    "typical_speakers": [
+      "Гномы"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/dwarvish"
+  },
+  {
+    "index": "elvish",
+    "name": "Эльфийский",
+    "desc": "Эльфийский язык жидкий, с тонкими интонациями и сложной грамматикой. Элвенская литература богата и разнообразна, а их песни и стихи известны среди других рас. Многие барды изучают свой язык, чтобы добавить в свой репертуар эльфийские баллады.",
+    "type": "Standard",
+    "typical_speakers": [
+      "Эльфы"
+    ],
+    "script": "Elvish",
+    "url": "/api/2014/languages/elvish"
+  },
+  {
+    "index": "giant",
+    "name": "Гигант",
+    "type": "Standard",
+    "typical_speakers": [
+      "Огры",
+      "Гиганты"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/giant"
+  },
+  {
+    "index": "gnomish",
+    "name": "Гномический",
+    "desc": "Гномский язык, в котором используется гномское письмо, известен своими техническими трактатами и каталогами знаний о мире природы.",
+    "type": "Standard",
+    "typical_speakers": [
+      "Гномы"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/gnomish"
+  },
+  {
+    "index": "goblin",
+    "name": "Гоблин",
+    "type": "Standard",
+    "typical_speakers": [
+      "Гоблиноиды"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/goblin"
+  },
+  {
+    "index": "halfling",
+    "name": "Полукровка",
+    "desc": "Язык полумесяца не секрет, но полумесяцы не хотят делиться им с другими. Они пишут очень мало, поэтому у них нет богатой литературы. Однако их устная традиция очень сильна.",
+    "type": "Standard",
+    "typical_speakers": [
+      "Полукровка"
+    ],
+    "script": "Common",
+    "url": "/api/2014/languages/halfling"
+  },
+  {
+    "index": "orc",
+    "name": "Орк",
+    "desc": "Орк — суровый, терпкий язык с жесткими согласными. У него нет собственного сценария, но он написан гномским сценарием.",
+    "type": "Standard",
+    "typical_speakers": [
+      "Орки"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/orc"
+  },
+  {
+    "index": "abyssal",
+    "name": "Абиссал",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Демоны"
+    ],
+    "script": "Infernal",
+    "url": "/api/2014/languages/abyssal"
+  },
+  {
+    "index": "celestial",
+    "name": "Небесный",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Небесные"
+    ],
+    "script": "Celestial",
+    "url": "/api/2014/languages/celestial"
+  },
+  {
+    "index": "draconic",
+    "name": "Дьяконический",
+    "desc": "Драконик считается одним из древнейших языков и часто используется в изучении магии. Язык звучит сурово для большинства других существ и включает в себя множество жестких согласных и сибилантов.",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Драконы",
+      "Драконий"
+    ],
+    "script": "Draconic",
+    "url": "/api/2014/languages/draconic"
+  },
+  {
+    "index": "deep-speech",
+    "name": "Глубокая речь",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Аболеты",
+      "Плащи"
+    ],
+    "url": "/api/2014/languages/deep-speech"
+  },
+  {
+    "index": "infernal",
+    "name": "Адский",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Дьяволы"
+    ],
+    "script": "Infernal",
+    "url": "/api/2014/languages/infernal"
+  },
+  {
+    "index": "primordial",
+    "name": "Первобытный",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Элементалы"
+    ],
+    "script": "Dwarvish",
+    "url": "/api/2014/languages/primordial"
+  },
+  {
+    "index": "sylvan",
+    "name": "Сильван",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Фейерверки"
+    ],
+    "script": "Elvish",
+    "url": "/api/2014/languages/sylvan"
+  },
+  {
+    "index": "undercommon",
+    "name": "Необычный",
+    "type": "Exotic",
+    "typical_speakers": [
+      "Подтемные торговцы"
+    ],
+    "script": "Elvish",
+    "url": "/api/2014/languages/undercommon"
+  }
+]

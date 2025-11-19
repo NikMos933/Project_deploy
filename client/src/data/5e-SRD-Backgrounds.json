@@ -1,0 +1,338 @@
+[
+  {
+    "index": "acolyte",
+    "name": "Аколит",
+    "starting_proficiencies": [
+      {
+        "index": "skill-insight",
+        "name": "Умение: Insight",
+        "url": "/api/2014/proficiencies/skill-insight"
+      },
+      {
+        "index": "skill-religion",
+        "name": "Навыки: религия",
+        "url": "/api/2014/proficiencies/skill-religion"
+      }
+    ],
+    "language_options": {
+      "choose": 2,
+      "type": "languages",
+      "from": {
+        "option_set_type": "resource_list",
+        "resource_list_url": "/api/2014/languages"
+      }
+    },
+    "starting_equipment": [
+      {
+        "equipment": {
+          "index": "clothes-common",
+          "name": "Одежда, общая",
+          "url": "/api/2014/equipment/clothes-common"
+        },
+        "quantity": 1
+      },
+      {
+        "equipment": {
+          "index": "pouch",
+          "name": "Мешок",
+          "url": "/api/2014/equipment/pouch"
+        },
+        "quantity": 1
+      }
+    ],
+    "starting_equipment_options": [
+      {
+        "choose": 1,
+        "type": "equipment",
+        "from": {
+          "option_set_type": "equipment_category",
+          "equipment_category": {
+            "index": "holy-symbols",
+            "name": "Святые символы",
+            "url": "/api/2014/equipment-categories/holy-symbols"
+          }
+        }
+      }
+    ],
+    "feature": {
+      "name": "Убежище верующих",
+      "desc": [
+        "Как помощник, вы приказываете уважение тем, кто разделяет вашу веру, и вы можете выполнять религиозные церемонии вашего божества. Вы и ваши приключенческие спутники можете рассчитывать на бесплатное исцеление и уход в храме, святыне или другом установленном присутствии вашей веры, хотя вы должны предоставить любые материальные компоненты, необходимые для заклинаний. Те, кто разделяет вашу религию, будут поддерживать вас (но только вас) в скромном образе жизни.",
+        "Вы также можете иметь связи с определенным храмом, посвященным выбранному вами божеству или пантеону, и у вас есть резиденция там. Это может быть храм, где вы служили, если вы остаетесь в хороших отношениях с ним, или храм, где вы нашли новый дом. В то время как рядом с вашим храмом, вы можете обратиться к священникам за помощью, если помощь, которую вы просите, не опасна, и вы остаетесь в хорошем положении с вашим храмом."
+      ]
+    },
+    "personality_traits": {
+      "choose": 2,
+      "type": "personality_traits",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "I idolize a particular hero of my faith, and constantly refer to that person's deeds and example."
+          },
+          {
+            "option_type": "string",
+            "string": "I can find common ground between the fiercest enemies, empathizing with them and always working toward peace."
+          },
+          {
+            "option_type": "string",
+            "string": "I see omens in every event and action. The gods try to speak to us, we just need to listen."
+          },
+          {
+            "option_type": "string",
+            "string": "Nothing can shake my optimistic attitude."
+          },
+          {
+            "option_type": "string",
+            "string": "I quote (or misquote) sacred texts and proverbs in almost every situation."
+          },
+          {
+            "option_type": "string",
+            "string": "I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods."
+          },
+          {
+            "option_type": "string",
+            "string": "I've enjoyed fine food, drink, and high society among my temple's elite. Rough living grates on me."
+          },
+          {
+            "option_type": "string",
+            "string": "I've spent so long in the temple that I have little practical experience dealing with people in the outside world."
+          }
+        ]
+      }
+    },
+    "ideals": {
+      "choose": 1,
+      "type": "ideals",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "ideal",
+            "desc": "Традиция. Древние традиции поклонения и жертвоприношения должны быть сохранены и сохранены.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Законное добро",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Законно нейтральный",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Законное зло",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Милосердие. Я всегда стараюсь помочь тем, кто в этом нуждается, независимо от личных затрат.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Законное добро",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "neutral-good",
+                "name": "Нейтральное добро",
+                "url": "/api/2014/alignments/neutral-good"
+              },
+              {
+                "index": "chaotic-good",
+                "name": "Хаотичное добро",
+                "url": "/api/2014/alignments/chaotic-good"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Перемены. Мы должны способствовать переменам, которые боги постоянно совершают в мире.",
+            "alignments": [
+              {
+                "index": "chaotic-good",
+                "name": "Хаотичное добро",
+                "url": "/api/2014/alignments/chaotic-good"
+              },
+              {
+                "index": "chaotic-neutral",
+                "name": "Хаотический нейтральный",
+                "url": "/api/2014/alignments/chaotic-neutral"
+              },
+              {
+                "index": "chaotic-evil",
+                "name": "Хаотическое зло",
+                "url": "/api/2014/alignments/chaotic-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Власть. Я надеюсь однажды подняться на вершину религиозной иерархии моей веры.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Законное добро",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Законно нейтральный",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Законное зло",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Вера. Я верю, что мое божество будет направлять мои действия. Я верю, что если буду усердно работать, все будет хорошо.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Законное добро",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Законно нейтральный",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Законное зло",
+                "url": "/api/2014/alignments/lawful-evil"
+              }
+            ]
+          },
+          {
+            "option_type": "ideal",
+            "desc": "Стремление. Я пытаюсь доказать, что достоин милости Бога, сопоставляя свои действия с его учением.",
+            "alignments": [
+              {
+                "index": "lawful-good",
+                "name": "Законное добро",
+                "url": "/api/2014/alignments/lawful-good"
+              },
+              {
+                "index": "neutral-good",
+                "name": "Нейтральное добро",
+                "url": "/api/2014/alignments/neutral-good"
+              },
+              {
+                "index": "chaotic-good",
+                "name": "Хаотичное добро",
+                "url": "/api/2014/alignments/chaotic-good"
+              },
+              {
+                "index": "lawful-neutral",
+                "name": "Законно нейтральный",
+                "url": "/api/2014/alignments/lawful-neutral"
+              },
+              {
+                "index": "neutral",
+                "name": "Нейтральный",
+                "url": "/api/2014/alignments/neutral"
+              },
+              {
+                "index": "chaotic-neutral",
+                "name": "Хаотический нейтральный",
+                "url": "/api/2014/alignments/chaotic-neutral"
+              },
+              {
+                "index": "lawful-evil",
+                "name": "Законное зло",
+                "url": "/api/2014/alignments/lawful-evil"
+              },
+              {
+                "index": "neutral-evil",
+                "name": "Нейтральное зло",
+                "url": "/api/2014/alignments/neutral-evil"
+              },
+              {
+                "index": "chaotic-evil",
+                "name": "Хаотическое зло",
+                "url": "/api/2014/alignments/chaotic-evil"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bonds": {
+      "choose": 1,
+      "type": "bonds",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "I would die to recover an ancient relic of my faith that was lost long ago."
+          },
+          {
+            "option_type": "string",
+            "string": "I will someday get revenge on the corrupt temple hierarchy who branded me a heretic."
+          },
+          {
+            "option_type": "string",
+            "string": "I owe my life to the priest who took me in when my parents died."
+          },
+          {
+            "option_type": "string",
+            "string": "Everything I do is for the common people."
+          },
+          {
+            "option_type": "string",
+            "string": "I will do anything to protect the temple where I served."
+          },
+          {
+            "option_type": "string",
+            "string": "I seek to preserve a sacred text that my enemies consider heretical and seek to destroy."
+          }
+        ]
+      }
+    },
+    "flaws": {
+      "choose": 1,
+      "type": "flaws",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "string",
+            "string": "I judge others harshly, and myself even more severely."
+          },
+          {
+            "option_type": "string",
+            "string": "I put too much trust in those who wield power within my temple's hierarchy."
+          },
+          {
+            "option_type": "string",
+            "string": "My piety sometimes leads me to blindly trust those that profess faith in my god."
+          },
+          {
+            "option_type": "string",
+            "string": "I am inflexible in my thinking."
+          },
+          {
+            "option_type": "string",
+            "string": "I am suspicious of strangers and expect the worst of them."
+          },
+          {
+            "option_type": "string",
+            "string": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/backgrounds/acolyte"
+  }
+]

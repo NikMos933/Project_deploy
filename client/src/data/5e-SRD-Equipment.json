@@ -1,0 +1,6302 @@
+[
+  {
+    "index": "club",
+    "name": "Клуб",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "url": "/api/2014/equipment/club"
+  },
+  {
+    "index": "dagger",
+    "name": "Кинжал",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 1,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      },
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "url": "/api/2014/equipment/dagger"
+  },
+  {
+    "index": "greatclub",
+    "name": "Большой клуб",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 10,
+    "properties": [
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/greatclub"
+  },
+  {
+    "index": "handaxe",
+    "name": "Рукопожатие",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "url": "/api/2014/equipment/handaxe"
+  },
+  {
+    "index": "javelin",
+    "name": "Хавелин",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "throw_range": {
+      "normal": 30,
+      "long": 120
+    },
+    "url": "/api/2014/equipment/javelin"
+  },
+  {
+    "index": "light-hammer",
+    "name": "Легкий молоток",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "url": "/api/2014/equipment/light-hammer"
+  },
+  {
+    "index": "mace",
+    "name": "Мейс",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 4,
+    "properties": [
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "url": "/api/2014/equipment/mace"
+  },
+  {
+    "index": "quarterstaff",
+    "name": "Квартальный штаб",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 4,
+    "properties": [
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "two_handed_damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "url": "/api/2014/equipment/quarterstaff"
+  },
+  {
+    "index": "sickle",
+    "name": "Серп",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "url": "/api/2014/equipment/sickle"
+  },
+  {
+    "index": "spear",
+    "name": "Копье",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Melee",
+    "category_range": "Simple Melee",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "two_handed_damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "url": "/api/2014/equipment/spear"
+  },
+  {
+    "index": "crossbow-light",
+    "name": "Арбалет, свет",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Ranged",
+    "category_range": "Simple Ranged",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 80,
+      "long": 320
+    },
+    "weight": 5,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "loading",
+        "name": "Загрузка",
+        "url": "/api/2014/weapon-properties/loading"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/crossbow-light"
+  },
+  {
+    "index": "dart",
+    "name": "Дарт",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Ranged",
+    "category_range": "Simple Ranged",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 20,
+      "long": 60
+    },
+    "weight": 0.25,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      },
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "url": "/api/2014/equipment/dart"
+  },
+  {
+    "index": "shortbow",
+    "name": "Коротышка",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Ranged",
+    "category_range": "Simple Ranged",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 80,
+      "long": 320
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/shortbow"
+  },
+  {
+    "index": "sling",
+    "name": "Слинг",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Simple",
+    "weapon_range": "Ranged",
+    "category_range": "Simple Ranged",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 30,
+      "long": 120
+    },
+    "weight": 0,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      }
+    ],
+    "url": "/api/2014/equipment/sling"
+  },
+  {
+    "index": "battleaxe",
+    "name": "Батлакс",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 4,
+    "properties": [
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      }
+    ],
+    "two_handed_damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "url": "/api/2014/equipment/battleaxe"
+  },
+  {
+    "index": "flail",
+    "name": "Завалить",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [],
+    "url": "/api/2014/equipment/flail"
+  },
+  {
+    "index": "glaive",
+    "name": "Яркий",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 6,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "reach",
+        "name": "Достигать",
+        "url": "/api/2014/weapon-properties/reach"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/glaive"
+  },
+  {
+    "index": "greataxe",
+    "name": "Великий топор",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d12",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 7,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/greataxe"
+  },
+  {
+    "index": "greatsword",
+    "name": "Великий меч",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "2d6",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 6,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/greatsword"
+  },
+  {
+    "index": "halberd",
+    "name": "Халберд",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 6,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "reach",
+        "name": "Достигать",
+        "url": "/api/2014/weapon-properties/reach"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/halberd"
+  },
+  {
+    "index": "lance",
+    "name": "Лэнс",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d12",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 6,
+    "properties": [
+      {
+        "index": "reach",
+        "name": "Достигать",
+        "url": "/api/2014/weapon-properties/reach"
+      },
+      {
+        "index": "special",
+        "name": "Специальный",
+        "url": "/api/2014/weapon-properties/special"
+      }
+    ],
+    "special": [
+      "У вас есть недостаток, когда вы используете копье, чтобы атаковать цель в пределах 5 футов от вас. Кроме того, копье требует двух рук, чтобы владеть, когда вы не установлены."
+    ],
+    "url": "/api/2014/equipment/lance"
+  },
+  {
+    "index": "longsword",
+    "name": "Длинный меч",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      }
+    ],
+    "two_handed_damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "url": "/api/2014/equipment/longsword"
+  },
+  {
+    "index": "maul",
+    "name": "Мол",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "2d6",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 10,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/maul"
+  },
+  {
+    "index": "morningstar",
+    "name": "Утренняя звезда",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 4,
+    "properties": [],
+    "url": "/api/2014/equipment/morningstar"
+  },
+  {
+    "index": "pike",
+    "name": "Пайк",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 18,
+    "properties": [
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "reach",
+        "name": "Достигать",
+        "url": "/api/2014/weapon-properties/reach"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/pike"
+  },
+  {
+    "index": "rapier",
+    "name": "Рапира",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      }
+    ],
+    "url": "/api/2014/equipment/rapier"
+  },
+  {
+    "index": "scimitar",
+    "name": "Гимитар",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      },
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      }
+    ],
+    "url": "/api/2014/equipment/scimitar"
+  },
+  {
+    "index": "shortsword",
+    "name": "Короткий меч",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      },
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/weapon-properties/monk"
+      }
+    ],
+    "url": "/api/2014/equipment/shortsword"
+  },
+  {
+    "index": "trident",
+    "name": "Трезубец",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 4,
+    "properties": [
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      }
+    ],
+    "throw_range": {
+      "normal": 20,
+      "long": 60
+    },
+    "two_handed_damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "url": "/api/2014/equipment/trident"
+  },
+  {
+    "index": "war-pick",
+    "name": "Выбор войны",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [],
+    "url": "/api/2014/equipment/war-pick"
+  },
+  {
+    "index": "warhammer",
+    "name": "Уорхаммер",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "versatile",
+        "name": "Устойчивый",
+        "url": "/api/2014/weapon-properties/versatile"
+      }
+    ],
+    "two_handed_damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "bludgeoning",
+        "name": "Блиндаж",
+        "url": "/api/2014/damage-types/bludgeoning"
+      }
+    },
+    "url": "/api/2014/equipment/warhammer"
+  },
+  {
+    "index": "whip",
+    "name": "Кнут",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Melee",
+    "category_range": "Martial Melee",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d4",
+      "damage_type": {
+        "index": "slashing",
+        "name": "Рубить",
+        "url": "/api/2014/damage-types/slashing"
+      }
+    },
+    "range": {
+      "normal": 5
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "finesse",
+        "name": "Финесс",
+        "url": "/api/2014/weapon-properties/finesse"
+      },
+      {
+        "index": "reach",
+        "name": "Достигать",
+        "url": "/api/2014/weapon-properties/reach"
+      }
+    ],
+    "url": "/api/2014/equipment/whip"
+  },
+  {
+    "index": "blowgun",
+    "name": "Пистолет",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Ranged",
+    "category_range": "Martial Ranged",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 25,
+      "long": 100
+    },
+    "weight": 1,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "loading",
+        "name": "Загрузка",
+        "url": "/api/2014/weapon-properties/loading"
+      }
+    ],
+    "url": "/api/2014/equipment/blowgun"
+  },
+  {
+    "index": "crossbow-hand",
+    "name": "Арбалет, рука",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Ranged",
+    "category_range": "Martial Ranged",
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d6",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 30,
+      "long": 120
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "light",
+        "name": "Свет",
+        "url": "/api/2014/weapon-properties/light"
+      },
+      {
+        "index": "loading",
+        "name": "Загрузка",
+        "url": "/api/2014/weapon-properties/loading"
+      }
+    ],
+    "url": "/api/2014/equipment/crossbow-hand"
+  },
+  {
+    "index": "crossbow-heavy",
+    "name": "Арбалет, тяжелый",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Ranged",
+    "category_range": "Martial Ranged",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d10",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 100,
+      "long": 400
+    },
+    "weight": 18,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "loading",
+        "name": "Загрузка",
+        "url": "/api/2014/weapon-properties/loading"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "image": "/api/images/equipment/crossbow-heavy.png",
+    "url": "/api/2014/equipment/crossbow-heavy"
+  },
+  {
+    "index": "longbow",
+    "name": "Длинный лук",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Ranged",
+    "category_range": "Martial Ranged",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "damage": {
+      "damage_dice": "1d8",
+      "damage_type": {
+        "index": "piercing",
+        "name": "Пирсинг",
+        "url": "/api/2014/damage-types/piercing"
+      }
+    },
+    "range": {
+      "normal": 150,
+      "long": 600
+    },
+    "weight": 2,
+    "properties": [
+      {
+        "index": "ammunition",
+        "name": "Боеприпасы",
+        "url": "/api/2014/weapon-properties/ammunition"
+      },
+      {
+        "index": "heavy",
+        "name": "Тяжелый",
+        "url": "/api/2014/weapon-properties/heavy"
+      },
+      {
+        "index": "two-handed",
+        "name": "Двуручный",
+        "url": "/api/2014/weapon-properties/two-handed"
+      }
+    ],
+    "url": "/api/2014/equipment/longbow"
+  },
+  {
+    "index": "net",
+    "name": "Нет",
+    "equipment_category": {
+      "index": "weapon",
+      "name": "Оружие",
+      "url": "/api/2014/equipment-categories/weapon"
+    },
+    "weapon_category": "Martial",
+    "weapon_range": "Ranged",
+    "category_range": "Martial Ranged",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "range": {
+      "normal": 5,
+      "long": 15
+    },
+    "weight": 3,
+    "properties": [
+      {
+        "index": "thrown",
+        "name": "Выброшенный",
+        "url": "/api/2014/weapon-properties/thrown"
+      },
+      {
+        "index": "special",
+        "name": "Специальный",
+        "url": "/api/2014/weapon-properties/special"
+      }
+    ],
+    "special": [
+      "Большое или меньшее существо, попавшее в сеть, удерживается до тех пор, пока не будет освобождено. Сеть не влияет на бесформенных существ или существ, которые огромны или больше. Существо может использовать свое действие для проверки силы DC 10, освобождая себя или другое существо в пределах досягаемости. Нанесение 5 ударов по сетке (AC 10) также освобождает существо, не причиняя ему вреда, заканчивая действие и уничтожая сеть. Когда вы используете действие, бонусное действие или реакцию на атаку с помощью сети, вы можете сделать только одну атаку, независимо от количества атак, которые вы обычно можете сделать."
+    ],
+    "throw_range": {
+      "normal": 5,
+      "long": 15
+    },
+    "url": "/api/2014/equipment/net"
+  },
+  {
+    "index": "padded-armor",
+    "name": "Пэдд Армор",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Light",
+    "armor_class": {
+      "base": 11,
+      "dex_bonus": true
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": true,
+    "weight": 8,
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/padded-armor"
+  },
+  {
+    "index": "leather-armor",
+    "name": "Кожаная броня",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Light",
+    "armor_class": {
+      "base": 11,
+      "dex_bonus": true
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 10,
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/leather-armor"
+  },
+  {
+    "index": "studded-leather-armor",
+    "name": "Кожаная броня Leather Armor",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Light",
+    "armor_class": {
+      "base": 12,
+      "dex_bonus": true
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 13,
+    "cost": {
+      "quantity": 45,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/studded-leather-armor"
+  },
+  {
+    "index": "hide-armor",
+    "name": "Скрыть доспехи",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Medium",
+    "armor_class": {
+      "base": 12,
+      "dex_bonus": true,
+      "max_bonus": 2
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 12,
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/hide-armor"
+  },
+  {
+    "index": "chain-shirt",
+    "name": "Цепная рубашка",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Medium",
+    "armor_class": {
+      "base": 13,
+      "dex_bonus": true,
+      "max_bonus": 2
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 20,
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/chain-shirt"
+  },
+  {
+    "index": "scale-mail",
+    "name": "Масштабная почта",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Medium",
+    "armor_class": {
+      "base": 14,
+      "dex_bonus": true,
+      "max_bonus": 2
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": true,
+    "weight": 45,
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/scale-mail"
+  },
+  {
+    "index": "breastplate",
+    "name": "Грудная пластина",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Medium",
+    "armor_class": {
+      "base": 14,
+      "dex_bonus": true,
+      "max_bonus": 2
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 20,
+    "cost": {
+      "quantity": 400,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/breastplate"
+  },
+  {
+    "index": "half-plate-armor",
+    "name": "Полупанцирь Armor",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Medium",
+    "armor_class": {
+      "base": 15,
+      "dex_bonus": true,
+      "max_bonus": 2
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": true,
+    "weight": 40,
+    "cost": {
+      "quantity": 750,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/half-plate-armor"
+  },
+  {
+    "index": "ring-mail",
+    "name": "Кольцевая почта",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Heavy",
+    "armor_class": {
+      "base": 14,
+      "dex_bonus": false
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": true,
+    "weight": 40,
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/ring-mail"
+  },
+  {
+    "index": "chain-mail",
+    "name": "Цепная почта",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Heavy",
+    "armor_class": {
+      "base": 16,
+      "dex_bonus": false
+    },
+    "str_minimum": 13,
+    "stealth_disadvantage": true,
+    "weight": 55,
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/chain-mail"
+  },
+  {
+    "index": "splint-armor",
+    "name": "Splint Armor",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Heavy",
+    "armor_class": {
+      "base": 17,
+      "dex_bonus": false
+    },
+    "str_minimum": 15,
+    "stealth_disadvantage": true,
+    "weight": 60,
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/splint-armor"
+  },
+  {
+    "index": "plate-armor",
+    "name": "Броня плиты",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Heavy",
+    "armor_class": {
+      "base": 18,
+      "dex_bonus": false
+    },
+    "str_minimum": 15,
+    "stealth_disadvantage": true,
+    "weight": 65,
+    "cost": {
+      "quantity": 1500,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/plate-armor"
+  },
+  {
+    "index": "shield",
+    "name": "Щит",
+    "equipment_category": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    },
+    "armor_category": "Shield",
+    "armor_class": {
+      "base": 2,
+      "dex_bonus": false
+    },
+    "str_minimum": 0,
+    "stealth_disadvantage": false,
+    "weight": 6,
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "url": "/api/2014/equipment/shield"
+  },
+  {
+    "index": "abacus",
+    "name": "Абакус",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "url": "/api/2014/equipment/abacus"
+  },
+  {
+    "index": "acid-vial",
+    "name": "Кислота (животное)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "В качестве действия вы можете плеснуть содержимое этого флакона на существо в пределах 5 футов от вас или бросить флакон до 20 футов, разбив его при ударе. В любом случае, сделайте дальнюю атаку на существо или объект, рассматривая кислоту как импровизированное оружие.",
+      "При попадании цель получает повреждение кислотой 2d6."
+    ],
+    "url": "/api/2014/equipment/acid-vial"
+  },
+  {
+    "index": "alchemists-fire-flask",
+    "name": "Огонь алхимика (фласк)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "desc": [
+      "Эта липкая, клейкая жидкость воспламеняется при воздействии воздуха.",
+      "В качестве действия вы можете бросить эту колбу на 20 футов, разбив ее при ударе. Совершите дальнюю атаку на существо или объект, рассматривая огонь алхимика как импровизированное оружие.",
+      "При попадании цель получает 1d4 огневого повреждения в начале каждого своего поворота. Существо может положить конец этому ущербу, используя свое действие, чтобы сделать проверку скорости DC 10, чтобы погасить пламя."
+    ],
+    "weight": 1,
+    "url": "/api/2014/equipment/alchemists-fire-flask"
+  },
+  {
+    "index": "alms-box",
+    "name": "Алмс бокс",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Небольшой ящик для милостыни, обычно найденный в сумке священника."
+    ],
+    "url": "/api/2014/equipment/alms-box"
+  },
+  {
+    "index": "arrow",
+    "name": "Стрела",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "ammunition",
+      "name": "Боеприпасы",
+      "url": "/api/2014/equipment-categories/ammunition"
+    },
+    "quantity": 20,
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/arrow"
+  },
+  {
+    "index": "block-of-incense",
+    "name": "Блок благовоний",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Блок благовоний, обычно найденный в пачке священника."
+    ],
+    "url": "/api/2014/equipment/block-of-incense"
+  },
+  {
+    "index": "blowgun-needle",
+    "name": "Игла для дробовика",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "ammunition",
+      "name": "Боеприпасы",
+      "url": "/api/2014/equipment-categories/ammunition"
+    },
+    "quantity": 50,
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/blowgun-needle"
+  },
+  {
+    "index": "censer",
+    "name": "Цензор",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Цензор, обычно найденный в стае священника."
+    ],
+    "url": "/api/2014/equipment/censer"
+  },
+  {
+    "index": "crossbow-bolt",
+    "name": "Арбалетный болт",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "ammunition",
+      "name": "Боеприпасы",
+      "url": "/api/2014/equipment-categories/ammunition"
+    },
+    "quantity": 20,
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1.5,
+    "url": "/api/2014/equipment/crossbow-bolt"
+  },
+  {
+    "index": "sling-bullet",
+    "name": "Пуля-пуля",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "ammunition",
+      "name": "Боеприпасы",
+      "url": "/api/2014/equipment-categories/ammunition"
+    },
+    "quantity": 20,
+    "cost": {
+      "quantity": 4,
+      "unit": "cp"
+    },
+    "weight": 1.5,
+    "url": "/api/2014/equipment/sling-bullet"
+  },
+  {
+    "index": "amulet",
+    "name": "Амулет",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "holy-symbols",
+      "name": "Святые символы",
+      "url": "/api/2014/equipment-categories/holy-symbols"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Священный символ — это изображение бога или пантеона. Это может быть амулет, изображающий символ, представляющий божество, тот же символ, тщательно выгравированный или инкрустированный как эмблема на щите, или крошечный ящик, содержащий фрагмент священной реликвии.",
+      "Добавление В перечислены символы, обычно связанные со многими богами в мультивселенной. Священнослужитель или паладин может использовать святой символ в качестве заклинания. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить его видимо или носить на щите."
+    ],
+    "url": "/api/2014/equipment/amulet"
+  },
+  {
+    "index": "antitoxin-vial",
+    "name": "Антитоксин (vial)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Существо, которое пьет этот флакон с жидкостью, получает преимущество в экономии бросков против яда в течение 1 часа. Он не приносит пользы нежити или сооружениям."
+    ],
+    "url": "/api/2014/equipment/antitoxin-vial"
+  },
+  {
+    "index": "crystal",
+    "name": "Кристаллический",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "arcane-foci",
+      "name": "Аркан Фоци",
+      "url": "/api/2014/equipment-categories/arcane-foci"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Дугообразный фокус - это особый предмет - шар, кристалл, стержень, специально сконструированный посох, палочковидная длина дерева или какой-то аналогичный предмет - предназначенный для направления силы тайных заклинаний. Колдун, колдун или волшебник может использовать такой предмет как фокус орфографии."
+    ],
+    "url": "/api/2014/equipment/crystal"
+  },
+  {
+    "index": "orb",
+    "name": "Оружие",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "arcane-foci",
+      "name": "Аркан Фоци",
+      "url": "/api/2014/equipment-categories/arcane-foci"
+    },
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Дугообразный фокус - это особый предмет - шар, кристалл, стержень, специально сконструированный посох, палочковидная длина дерева или какой-то аналогичный предмет - предназначенный для направления силы тайных заклинаний. Колдун, колдун или волшебник может использовать такой предмет как фокус орфографии."
+    ],
+    "url": "/api/2014/equipment/orb"
+  },
+  {
+    "index": "rod",
+    "name": "Род",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "arcane-foci",
+      "name": "Аркан Фоци",
+      "url": "/api/2014/equipment-categories/arcane-foci"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Дугообразный фокус - это особый предмет - шар, кристалл, стержень, специально сконструированный посох, палочковидная длина дерева или какой-то аналогичный предмет - предназначенный для направления силы тайных заклинаний. Колдун, колдун или волшебник может использовать такой предмет как фокус орфографии."
+    ],
+    "url": "/api/2014/equipment/rod"
+  },
+  {
+    "index": "staff",
+    "name": "Персонал",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "arcane-foci",
+      "name": "Аркан Фоци",
+      "url": "/api/2014/equipment-categories/arcane-foci"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "desc": [
+      "Дугообразный фокус - это особый предмет - шар, кристалл, стержень, специально сконструированный посох, палочковидная длина дерева или какой-то аналогичный предмет - предназначенный для направления силы тайных заклинаний. Колдун, колдун или волшебник может использовать такой предмет как фокус орфографии."
+    ],
+    "url": "/api/2014/equipment/staff"
+  },
+  {
+    "index": "wand",
+    "name": "Жезл",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "arcane-foci",
+      "name": "Аркан Фоци",
+      "url": "/api/2014/equipment-categories/arcane-foci"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Дугообразный фокус - это особый предмет - шар, кристалл, стержень, специально сконструированный посох, палочковидная длина дерева или какой-то аналогичный предмет - предназначенный для направления силы тайных заклинаний. Колдун, колдун или волшебник может использовать такой предмет как фокус орфографии."
+    ],
+    "url": "/api/2014/equipment/wand"
+  },
+  {
+    "index": "backpack",
+    "name": "Рюкзак",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "url": "/api/2014/equipment/backpack"
+  },
+  {
+    "index": "ball-bearings-bag-of-1000",
+    "name": "Шариковые подшипники (сумка 1000)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "В качестве действия вы можете пролить эти крошечные металлические шарики из их сумки, чтобы покрыть уровень, квадратную площадь, которая составляет 10 футов сбоку.",
+      "Существо, движущееся по крытой области, должно преуспеть на броске или падении DC 10 Dexterity.",
+      "Существу, движущемуся по области с половиной скорости, не нужно экономить."
+    ],
+    "image": "/api/images/equipment/ball-bearings-bag-of-1000.png",
+    "url": "/api/2014/equipment/ball-bearings-bag-of-1000"
+  },
+  {
+    "index": "barrel",
+    "name": "Баррель",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 70,
+    "url": "/api/2014/equipment/barrel"
+  },
+  {
+    "index": "basket",
+    "name": "Корзина",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 4,
+      "unit": "sp"
+    },
+    "weight": 2,
+    "url": "/api/2014/equipment/basket"
+  },
+  {
+    "index": "bedroll",
+    "name": "Бедролл",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 7,
+    "url": "/api/2014/equipment/bedroll"
+  },
+  {
+    "index": "bell",
+    "name": "Колокол",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/bell"
+  },
+  {
+    "index": "blanket",
+    "name": "Одеяло",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 3,
+    "url": "/api/2014/equipment/blanket"
+  },
+  {
+    "index": "block-and-tackle",
+    "name": "Блокировать и бороться",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Набор шкивов с проводом, пронизанным через них, и крючком для крепления к объектам, блоком и снасти позволяет поднять до четырех раз вес, который вы обычно можете поднять."
+    ],
+    "url": "/api/2014/equipment/block-and-tackle"
+  },
+  {
+    "index": "book",
+    "name": "Книга",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Книга может содержать поэзию, исторические рассказы, информацию, относящуюся к определенной области знаний, диаграммы и заметки о гномических хитросплетениях или о чем-либо еще, что может быть представлено с помощью текста или изображений. Книга заклинаний — это заклинание (описанное позже в этом разделе)."
+    ],
+    "url": "/api/2014/equipment/book"
+  },
+  {
+    "index": "bottle-glass",
+    "name": "Бутылка, стакан",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "url": "/api/2014/equipment/bottle-glass"
+  },
+  {
+    "index": "bucket",
+    "name": "Ведро",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 2,
+    "url": "/api/2014/equipment/bucket"
+  },
+  {
+    "index": "caltrops",
+    "name": "Кальтропы",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 2,
+    "desc": [
+      "В качестве действия вы можете разложить мешок с хлопьями, чтобы покрыть квадратную площадь, которая составляет 5 футов сбоку.",
+      "Любое существо, которое попадает в этот район, должно преуспеть на спасительном броске DC 15 или прекратить движение в этом повороте и получить 1 пронзительный урон.",
+      "Получение этого повреждения уменьшает скорость ходьбы существа на 10 футов, пока существо не восстановит по крайней мере 1 точку попадания.",
+      "Существу, движущемуся по области с половиной скорости, не нужно экономить."
+    ],
+    "url": "/api/2014/equipment/caltrops"
+  },
+  {
+    "index": "candle",
+    "name": "Свеча",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "В течение 1 часа свеча проливает яркий свет в радиусе 5 футов и тусклый свет на дополнительные 5 футов."
+    ],
+    "url": "/api/2014/equipment/candle"
+  },
+  {
+    "index": "case-crossbow-bolt",
+    "name": "Дело, арбалетный болт",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Этот деревянный корпус может вместить до двадцати арбалетных болтов."
+    ],
+    "url": "/api/2014/equipment/case-crossbow-bolt"
+  },
+  {
+    "index": "case-map-or-scroll",
+    "name": "Случай, карта или свиток",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Этот цилиндрический кожаный корпус может вместить до десяти свернутых листов бумаги или пяти свернутых листов пергамента."
+    ],
+    "url": "/api/2014/equipment/case-map-or-scroll"
+  },
+  {
+    "index": "chain-10-feet",
+    "name": "Цепь (10 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "desc": [
+      "Цепь имеет 10 точек попадания. Он может быть разорван успешной проверкой силы DC 20."
+    ],
+    "url": "/api/2014/equipment/chain-10-feet"
+  },
+  {
+    "index": "chalk-1-piece",
+    "name": "Мел (1 часть)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/chalk-1-piece"
+  },
+  {
+    "index": "chest",
+    "name": "Грудь",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 25,
+    "url": "/api/2014/equipment/chest"
+  },
+  {
+    "index": "clothes-common",
+    "name": "Одежда, общая",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 3,
+    "url": "/api/2014/equipment/clothes-common"
+  },
+  {
+    "index": "clothes-costume",
+    "name": "Одежда, костюм",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "url": "/api/2014/equipment/clothes-costume"
+  },
+  {
+    "index": "clothes-fine",
+    "name": "Одежда, хорошо",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weight": 6,
+    "url": "/api/2014/equipment/clothes-fine"
+  },
+  {
+    "index": "clothes-travelers",
+    "name": "Одежда, одежда путешественника",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "url": "/api/2014/equipment/clothes-travelers"
+  },
+  {
+    "index": "component-pouch",
+    "name": "Компонентная сумка",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Компонентный мешок - это небольшой водонепроницаемый кожаный ленточный мешок, в котором есть отсеки для хранения всех материальных компонентов и других специальных предметов, которые вам нужно заклинать, за исключением тех компонентов, которые имеют определенную стоимость (как указано в описании заклинания)."
+    ],
+    "url": "/api/2014/equipment/component-pouch"
+  },
+  {
+    "index": "crowbar",
+    "name": "Кроубар",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Использование лом предоставляет преимущество для проверки силы, где рычаг лом может быть применен."
+    ],
+    "url": "/api/2014/equipment/crowbar"
+  },
+  {
+    "index": "sprig-of-mistletoe",
+    "name": "Ветвь омелы",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "druidic-foci",
+      "name": "Друидические фокусы",
+      "url": "/api/2014/equipment-categories/druidic-foci"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Друидическим фокусом может быть ветка омелы или холли, палочка или скипетр из тиса или другого специального дерева, посох, вытянутый целиком из живого дерева, или тотемный объект, включающий перья, мех, кости и зубы священных животных. Друид может использовать такой объект как заклинательный фокус."
+    ],
+    "url": "/api/2014/equipment/sprig-of-mistletoe"
+  },
+  {
+    "index": "totem",
+    "name": "Тотем",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "druidic-foci",
+      "name": "Друидические фокусы",
+      "url": "/api/2014/equipment-categories/druidic-foci"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Друидическим фокусом может быть ветка омелы или холли, палочка или скипетр из тиса или другого специального дерева, посох, вытянутый целиком из живого дерева, или тотемный объект, включающий перья, мех, кости и зубы священных животных. Друид может использовать такой объект как заклинательный фокус."
+    ],
+    "url": "/api/2014/equipment/totem"
+  },
+  {
+    "index": "wooden-staff",
+    "name": "Деревянный персонал",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "druidic-foci",
+      "name": "Друидические фокусы",
+      "url": "/api/2014/equipment-categories/druidic-foci"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "desc": [
+      "Друидическим фокусом может быть ветка омелы или холли, палочка или скипетр из тиса или другого специального дерева, посох, вытянутый целиком из живого дерева, или тотемный объект, включающий перья, мех, кости и зубы священных животных. Друид может использовать такой объект как заклинательный фокус."
+    ],
+    "url": "/api/2014/equipment/wooden-staff"
+  },
+  {
+    "index": "yew-wand",
+    "name": "Ю Венд",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "druidic-foci",
+      "name": "Друидические фокусы",
+      "url": "/api/2014/equipment-categories/druidic-foci"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Друидическим фокусом может быть ветка омелы или холли, палочка или скипетр из тиса или другого специального дерева, посох, вытянутый целиком из живого дерева, или тотемный объект, включающий перья, мех, кости и зубы священных животных. Друид может использовать такой объект как заклинательный фокус."
+    ],
+    "url": "/api/2014/equipment/yew-wand"
+  },
+  {
+    "index": "emblem",
+    "name": "Эмблема",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "holy-symbols",
+      "name": "Святые символы",
+      "url": "/api/2014/equipment-categories/holy-symbols"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Священный символ — это изображение бога или пантеона. Это может быть амулет, изображающий символ, представляющий божество, тот же символ, тщательно выгравированный или инкрустированный как эмблема на щите, или крошечный ящик, содержащий фрагмент священной реликвии.",
+      "Добавление В перечислены символы, обычно связанные со многими богами в мультивселенной. Священнослужитель или паладин может использовать святой символ в качестве заклинания. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить его видимо или носить на щите."
+    ],
+    "url": "/api/2014/equipment/emblem"
+  },
+  {
+    "index": "fishing-tackle",
+    "name": "Рыболовные снасти",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "desc": [
+      "Этот комплект включает в себя деревянный стержень, шелковую линию, пробковые бобберы, стальные крючки, свинцовые поглотители, бархатные приманки и узкую сетку."
+    ],
+    "url": "/api/2014/equipment/fishing-tackle"
+  },
+  {
+    "index": "flask-or-tankard",
+    "name": "Фласк или танкард",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/flask-or-tankard"
+  },
+  {
+    "index": "grappling-hook",
+    "name": "Крючок для захвата",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "url": "/api/2014/equipment/grappling-hook"
+  },
+  {
+    "index": "hammer",
+    "name": "Молоток",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "url": "/api/2014/equipment/hammer"
+  },
+  {
+    "index": "hammer-sledge",
+    "name": "Молот, сани",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "url": "/api/2014/equipment/hammer-sledge"
+  },
+  {
+    "index": "holy-water-flask",
+    "name": "Святая вода (фласк)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "В качестве действия вы можете плеснуть содержимое этой колбы на существо в пределах 5 футов от вас или бросить его на 20 футов, разбив его при ударе. В любом случае, совершайте дальнюю атаку на целевое существо, рассматривая святую воду как импровизированное оружие.",
+      "Если целью является злодей или нежить, это требует 2d6 лучистого повреждения.",
+      "Священнослужитель или паладин может создавать святую воду, совершая особый ритуал.",
+      "Ритуал занимает 1 час, использует порошкообразное серебро стоимостью 25 г.п. и требует, чтобы заклинатель потратил слот для заклинания 1-го уровня."
+    ],
+    "url": "/api/2014/equipment/holy-water-flask"
+  },
+  {
+    "index": "hourglass",
+    "name": "Хургласс",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/hourglass"
+  },
+  {
+    "index": "hunting-trap",
+    "name": "Ловушка для охоты",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "desc": [
+      "Когда вы используете свое действие, чтобы установить его, эта ловушка образует пилообразное стальное кольцо, которое щелкает, когда существо наступает на пластину давления в центре. Ловушка прикрепляется тяжелой цепью к неподвижному объекту, такому как дерево или шип, вбитый в землю.",
+      "Существо, которое шагает по тарелке, должно преуспеть в спасительном броске DC 13 Dexterity или получить повреждение 1d4 и перестать двигаться. После этого, пока существо не вырвется из ловушки, его движение ограничено длиной цепи (обычно 3 фута в длину).",
+      "Существо может использовать свое действие для проверки силы DC 13, освобождая себя или другое существо в пределах досягаемости. Каждая неудачная проверка наносит 1 пронзительный урон попавшему в ловушку существу."
+    ],
+    "weight": 25,
+    "url": "/api/2014/equipment/hunting-trap"
+  },
+  {
+    "index": "ink-1-ounce-bottle",
+    "name": "Чернила (1 унция бутылки)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/ink-1-ounce-bottle"
+  },
+  {
+    "index": "ink-pen",
+    "name": "Чернильная ручка",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/ink-pen"
+  },
+  {
+    "index": "jug-or-pitcher",
+    "name": "Кувшин или кувшин",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weight": 4,
+    "url": "/api/2014/equipment/jug-or-pitcher"
+  },
+  {
+    "index": "climbers-kit",
+    "name": "Комплект Climber's Kit",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 12,
+    "desc": [
+      "Набор альпиниста включает в себя специальные питоны, наконечники ботинок, перчатки и упряжку. Вы можете использовать набор альпиниста в качестве действия, чтобы закрепиться; когда вы это делаете, вы не можете упасть более чем на 25 футов от точки, где вы закрепились, и вы не можете подняться более чем на 25 футов от этой точки, не отменив якорь."
+    ],
+    "url": "/api/2014/equipment/climbers-kit"
+  },
+  {
+    "index": "disguise-kit",
+    "name": "Замаскированный комплект",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Этот мешок косметики, краски для волос и небольшой реквизит позволяет создавать маски, которые изменяют ваш внешний вид. Знание этого набора позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы создать визуальную маскировку."
+    ],
+    "url": "/api/2014/equipment/disguise-kit"
+  },
+  {
+    "index": "forgery-kit",
+    "name": "Кит для подделки",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Этот небольшой ящик содержит различные бумаги и пергаменты, ручки и чернила, печати и уплотнительный воск, золотой и серебряный лист и другие материалы, необходимые для создания убедительных подделок физических документов. Знание этого набора позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы создать физическую подделку документа."
+    ],
+    "url": "/api/2014/equipment/forgery-kit"
+  },
+  {
+    "index": "herbalism-kit",
+    "name": "Набор трав",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Этот набор содержит множество инструментов, таких как клиперы, раствор и пестик, а также мешочки и флаконы, используемые травниками для создания лекарств и зелий. Знание этого набора позволяет вам добавить свой бонус к любым проверкам способности, которые вы делаете, чтобы идентифицировать или применять травы. Кроме того, знание этого набора необходимо для создания антитоксина и зелий исцеления."
+    ],
+    "url": "/api/2014/equipment/herbalism-kit"
+  },
+  {
+    "index": "healers-kit",
+    "name": "Набор целителя",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Этот комплект представляет собой кожаный мешок, содержащий повязки, салфетки и шины. Набор имеет десять применений. В качестве действия вы можете потратить одно использование набора, чтобы стабилизировать существо, которое имеет 0 точек попадания, без необходимости проверять Мудрость."
+    ],
+    "url": "/api/2014/equipment/healers-kit"
+  },
+  {
+    "index": "mess-kit",
+    "name": "Месс Кит",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weight": 1,
+    "desc": [
+      "Эта жестяная коробка содержит чашку и простые столовые приборы. Коробка зажимается вместе, и одна сторона может использоваться в качестве кухонной сковороды, а другая в качестве тарелки или неглубокой чаши."
+    ],
+    "url": "/api/2014/equipment/mess-kit"
+  },
+  {
+    "index": "poisoners-kit",
+    "name": "Кошелек отравителя",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "kits",
+      "name": "Наборы",
+      "url": "/api/2014/equipment-categories/kits"
+    },
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Набор отравителя включает в себя флаконы, химикаты и другое оборудование, необходимое для создания ядов. Знание этого набора позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете для изготовления или использования ядов."
+    ],
+    "url": "/api/2014/equipment/poisoners-kit"
+  },
+  {
+    "index": "ladder-10-foot",
+    "name": "Лестница (10 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weight": 25,
+    "url": "/api/2014/equipment/ladder-10-foot"
+  },
+  {
+    "index": "lamp",
+    "name": "Лампа",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 1,
+    "desc": [
+      "Лампа бросает яркий свет в радиусе 15 футов и тусклый свет на дополнительные 30 футов. После зажигания он горит в течение 6 часов на колбе (1 пинта) масла."
+    ],
+    "url": "/api/2014/equipment/lamp"
+  },
+  {
+    "index": "lantern-bullseye",
+    "name": "Фонарь, буллея",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Фонарь быка бросает яркий свет в 60-футовый конус и тусклый свет на дополнительные 60 футов. После зажигания он горит в течение 6 часов на колбе (1 пинта) масла."
+    ],
+    "url": "/api/2014/equipment/lantern-bullseye"
+  },
+  {
+    "index": "lantern-hooded",
+    "name": "Фонарь в капюшоне",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Фонарь с капюшоном бросает яркий свет в радиусе 30 футов и тусклый свет на дополнительные 30 футов. После зажигания он горит в течение 6 часов на колбе (1 пинта) масла. В качестве действия вы можете опустить капот, уменьшив свет до тусклого света в радиусе 5 футов."
+    ],
+    "url": "/api/2014/equipment/lantern-hooded"
+  },
+  {
+    "index": "little-bag-of-sand",
+    "name": "Маленький мешок с песком",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Небольшой мешок с песком, обычно найденный в сумке ученого."
+    ],
+    "url": "/api/2014/equipment/little-bag-of-sand"
+  },
+  {
+    "index": "lock",
+    "name": "Замок",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Ключ предоставляется с замком. Без ключа существо, обладающее воровскими инструментами, может выбрать этот замок с помощью успешной проверки DC 15 Dexterity. Ваш GM может решить, что лучшие замки доступны по более высоким ценам."
+    ],
+    "url": "/api/2014/equipment/lock"
+  },
+  {
+    "index": "magnifying-glass",
+    "name": "Уплотняющее стекло",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Этот объектив позволяет более внимательно смотреть на небольшие объекты. Он также полезен в качестве замены кремня и стали при запуске пожаров. Освещение огня увеличительным стеклом требует света, такого же яркого, как солнечный свет, для фокусировки, воспламенения и около 5 минут для воспламенения огня.",
+      "Увеличительное стекло дает преимущество при любой проверке способности оценивать или проверять предмет, который является небольшим или очень подробным."
+    ],
+    "url": "/api/2014/equipment/magnifying-glass"
+  },
+  {
+    "index": "manacles",
+    "name": "Манакл",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 6,
+    "desc": [
+      "Эти металлические ограничители могут связывать малые или средние существа. Чтобы избежать манакулов, требуется успешная проверка DC 20 Dexterity. Для их преодоления требуется успешная проверка силы DC 20.",
+      "Каждый набор манакулов поставляется с одним ключом. Без ключа существо, обладающее воровскими инструментами, может выбрать замок манакулов с успешной проверкой DC 15 Dexterity. У Манакла 15 хитовых очков."
+    ],
+    "url": "/api/2014/equipment/manacles"
+  },
+  {
+    "index": "mirror-steel",
+    "name": "Зеркало, сталь",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 0.5,
+    "url": "/api/2014/equipment/mirror-steel"
+  },
+  {
+    "index": "oil-flask",
+    "name": "Нефть (flask)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weight": 1,
+    "desc": [
+      "Масло обычно поступает в глиняную колбу, которая вмещает 1 пинту.",
+      "В качестве действия вы можете плеснуть масло в этой колбе на существо в пределах 5 футов от вас или бросить его на 20 футов, разбив его при ударе. Совершите дальнюю атаку на целевое существо или объект, рассматривая масло как импровизированное оружие.",
+      "При попадании цель покрывается нефтью. Если цель получает какие-либо повреждения от огня до высыхания масла (через 1 минуту), цель получает дополнительные 5 огневых повреждений от горящего масла.",
+      "Вы также можете налить колбу масла на землю, чтобы покрыть площадь в 5 футов, при условии, что поверхность будет ровной.",
+      "При освещении масло горит в течение 2 раундов и наносит 5 огненных повреждений любому существу, которое входит в область или заканчивает свою очередь в области. Существо может принять этот ущерб только один раз за поворот."
+    ],
+    "url": "/api/2014/equipment/oil-flask"
+  },
+  {
+    "index": "paper-one-sheet",
+    "name": "Бумага (один лист)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/paper-one-sheet"
+  },
+  {
+    "index": "parchment-one-sheet",
+    "name": "Пергамент (один лист)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/parchment-one-sheet"
+  },
+  {
+    "index": "perfume-vial",
+    "name": "Парфюм (живот)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/perfume-vial"
+  },
+  {
+    "index": "pick-miners",
+    "name": "Выбирай, шахтер",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "url": "/api/2014/equipment/pick-miners"
+  },
+  {
+    "index": "piton",
+    "name": "Питон",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 0.25,
+    "url": "/api/2014/equipment/piton"
+  },
+  {
+    "index": "poison-basic-vial",
+    "name": "Яд, основной (живой)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "desc": [
+      "Вы можете использовать яд в этом флаконе для покрытия одного режущего или пронзительного оружия или до трех патронов. Применяя яд, нужно действовать. Существо, попавшее под отравленное оружие или боеприпасы, должно внести в конституцию DC 10 сберегательный бросок или принять 1d4. После нанесения яд сохраняет потенцию в течение 1 минуты перед сушкой."
+    ],
+    "url": "/api/2014/equipment/poison-basic-vial"
+  },
+  {
+    "index": "pole-10-foot",
+    "name": "Полюс (10 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 7,
+    "url": "/api/2014/equipment/pole-10-foot"
+  },
+  {
+    "index": "pot-iron",
+    "name": "Горшок, железо",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "url": "/api/2014/equipment/pot-iron"
+  },
+  {
+    "index": "pouch",
+    "name": "Мешок",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 1,
+    "desc": [
+      "Ткань или кожаный мешок может вмещать до 20 пуль или 50 игл из пневматического оружия, среди прочего. Отдельный мешок для хранения компонентов заклинания называется компонентным мешком (описанным ранее в этом разделе)."
+    ],
+    "url": "/api/2014/equipment/pouch"
+  },
+  {
+    "index": "quiver",
+    "name": "Кивер",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Колчан может вместить до 20 стрел."
+    ],
+    "url": "/api/2014/equipment/quiver"
+  },
+  {
+    "index": "ram-portable",
+    "name": "Рам, портативный",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 4,
+      "unit": "gp"
+    },
+    "weight": 35,
+    "desc": [
+      "Вы можете использовать портативный баран, чтобы разбить двери. При этом вы получаете бонус +4 при проверке силы. Другой персонаж может помочь вам использовать баран, давая вам преимущество в этой проверке."
+    ],
+    "url": "/api/2014/equipment/ram-portable"
+  },
+  {
+    "index": "rations-1-day",
+    "name": "Рационы (1 день)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 2,
+    "desc": [
+      "Рационы состоят из сухих продуктов, подходящих для длительного путешествия, в том числе вяленого, сухофруктового, хардтака и орехов."
+    ],
+    "url": "/api/2014/equipment/rations-1-day"
+  },
+  {
+    "index": "reliquary",
+    "name": "Реликварий",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "holy-symbols",
+      "name": "Святые символы",
+      "url": "/api/2014/equipment-categories/holy-symbols"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Священный символ — это изображение бога или пантеона. Это может быть амулет, изображающий символ, представляющий божество, тот же символ, тщательно выгравированный или инкрустированный как эмблема на щите, или крошечный ящик, содержащий фрагмент священной реликвии.",
+      "Добавление В перечислены символы, обычно связанные со многими богами в мультивселенной. Священнослужитель или паладин может использовать святой символ в качестве заклинания. Чтобы использовать символ таким образом, заклинатель должен держать его в руке, носить его видимо или носить на щите."
+    ],
+    "url": "/api/2014/equipment/reliquary"
+  },
+  {
+    "index": "robes",
+    "name": "Одежда",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 4,
+    "url": "/api/2014/equipment/robes"
+  },
+  {
+    "index": "rope-hempen-50-feet",
+    "name": "Веревка, гемпен (50 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "desc": [
+      "Веревка, сделанная из конопли или шелка, имеет 2 точки удара и может быть прорвана с помощью проверки прочности DC 17."
+    ],
+    "url": "/api/2014/equipment/rope-hempen-50-feet"
+  },
+  {
+    "index": "rope-silk-50-feet",
+    "name": "Веревка, шелк (50 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Веревка, сделанная из конопли или шелка, имеет 2 точки удара и может быть прорвана с помощью проверки прочности DC 17."
+    ],
+    "url": "/api/2014/equipment/rope-silk-50-feet"
+  },
+  {
+    "index": "sack",
+    "name": "Мешок",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weight": 0.5,
+    "url": "/api/2014/equipment/sack"
+  },
+  {
+    "index": "scale-merchants",
+    "name": "Шкала, купец",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Шкала включает в себя небольшой баланс, кастрюли и подходящий ассортимент весов до 2 фунтов. С его помощью можно измерить точный вес мелких предметов, таких как необработанные драгоценные металлы или торговые товары, чтобы помочь определить их стоимость."
+    ],
+    "url": "/api/2014/equipment/scale-merchants"
+  },
+  {
+    "index": "sealing-wax",
+    "name": "Уплотнительный воск",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/sealing-wax"
+  },
+  {
+    "index": "shovel",
+    "name": "Лопата",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "url": "/api/2014/equipment/shovel"
+  },
+  {
+    "index": "signal-whistle",
+    "name": "Сигнальный свисток",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/signal-whistle"
+  },
+  {
+    "index": "signet-ring",
+    "name": "Кольцо",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/signet-ring"
+  },
+  {
+    "index": "small-knife",
+    "name": "Маленький нож",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Небольшой нож, обычно найденный в сумке ученого."
+    ],
+    "url": "/api/2014/equipment/small-knife"
+  },
+  {
+    "index": "soap",
+    "name": "Мыло",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/soap"
+  },
+  {
+    "index": "spellbook",
+    "name": "Заклинание",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Незаменимая для волшебников книга заклинаний - это кожаный том с 100 пустыми страницами вельума, подходящими для записи заклинаний."
+    ],
+    "url": "/api/2014/equipment/spellbook"
+  },
+  {
+    "index": "spike-iron",
+    "name": "Спайк, железо",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weight": 5,
+    "url": "/api/2014/equipment/spike-iron"
+  },
+  {
+    "index": "spyglass",
+    "name": "Спайгласс",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1000,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Объекты, просматриваемые через шпионское стекло, увеличиваются в два раза."
+    ],
+    "url": "/api/2014/equipment/spyglass"
+  },
+  {
+    "index": "string-10-feet",
+    "name": "Струна (10 футов)",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "10-футовая струна, обычно найденная в пачке грабителя."
+    ],
+    "url": "/api/2014/equipment/string-10-feet"
+  },
+  {
+    "index": "tent-two-person",
+    "name": "Палатка, два человека",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 20,
+    "desc": [
+      "Простой и переносной холстовый укрытие, палатка спит два."
+    ],
+    "url": "/api/2014/equipment/tent-two-person"
+  },
+  {
+    "index": "tinderbox",
+    "name": "Tinderbox",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 1,
+    "desc": [
+      "Этот небольшой контейнер содержит кремень, огненную сталь и трутень (обычно сухую ткань, пропитанную легким маслом), используемые для разжигания огня. Использование его для зажигания факела - или чего-либо еще с обильным открытым топливом - принимает меры.",
+      "Зажигание любого другого огня занимает 1 минуту."
+    ],
+    "url": "/api/2014/equipment/tinderbox"
+  },
+  {
+    "index": "torch",
+    "name": "Факел",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weight": 1,
+    "desc": [
+      "Факел горит в течение 1 часа, обеспечивая яркий свет в радиусе 20 футов и тусклый свет на дополнительные 20 футов. Если вы совершаете атаку ближнего боя с горящим факелом и ударом, это наносит 1 урон пожару."
+    ],
+    "url": "/api/2014/equipment/torch"
+  },
+  {
+    "index": "vestments",
+    "name": "Одежда",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 0,
+      "unit": "cp"
+    },
+    "weight": 0,
+    "desc": [
+      "Религиозная одежда, обычно найденная в сумке священника."
+    ],
+    "url": "/api/2014/equipment/vestments"
+  },
+  {
+    "index": "vial",
+    "name": "Виаля",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/vial"
+  },
+  {
+    "index": "waterskin",
+    "name": "Водяная кожа",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 2,
+      "unit": "sp"
+    },
+    "weight": 5,
+    "url": "/api/2014/equipment/waterskin"
+  },
+  {
+    "index": "whetstone",
+    "name": "Уитстон",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "standard-gear",
+      "name": "Стандартный Gear",
+      "url": "/api/2014/equipment-categories/standard-gear"
+    },
+    "cost": {
+      "quantity": 1,
+      "unit": "cp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/whetstone"
+  },
+  {
+    "index": "burglars-pack",
+    "name": "Пачка Бурглара",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 16,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "ball-bearings-bag-of-1000",
+          "name": "Шариковые подшипники (сумка 1000)",
+          "url": "/api/2014/equipment/ball-bearings-bag-of-1000"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "string-10-feet",
+          "name": "Струна (10 футов)",
+          "url": "/api/2014/equipment/string-10-feet"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "bell",
+          "name": "Колокол",
+          "url": "/api/2014/equipment/bell"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "candle",
+          "name": "Свеча",
+          "url": "/api/2014/equipment/candle"
+        },
+        "quantity": 5
+      },
+      {
+        "item": {
+          "index": "crowbar",
+          "name": "Кроубар",
+          "url": "/api/2014/equipment/crowbar"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "hammer",
+          "name": "Молоток",
+          "url": "/api/2014/equipment/hammer"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "piton",
+          "name": "Питон",
+          "url": "/api/2014/equipment/piton"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "lantern-hooded",
+          "name": "Фонарь в капюшоне",
+          "url": "/api/2014/equipment/lantern-hooded"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "oil-flask",
+          "name": "Нефть (flask)",
+          "url": "/api/2014/equipment/oil-flask"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "rations-1-day",
+          "name": "Рационы (1 день)",
+          "url": "/api/2014/equipment/rations-1-day"
+        },
+        "quantity": 5
+      },
+      {
+        "item": {
+          "index": "tinderbox",
+          "name": "Tinderbox",
+          "url": "/api/2014/equipment/tinderbox"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "waterskin",
+          "name": "Водяная кожа",
+          "url": "/api/2014/equipment/waterskin"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "rope-hempen-50-feet",
+          "name": "Веревка, гемпен (50 футов)",
+          "url": "/api/2014/equipment/rope-hempen-50-feet"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/burglars-pack"
+  },
+  {
+    "index": "diplomats-pack",
+    "name": "Пачка дипломатов",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 39,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "chest",
+          "name": "Грудь",
+          "url": "/api/2014/equipment/chest"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "case-map-or-scroll",
+          "name": "Случай, карта или свиток",
+          "url": "/api/2014/equipment/case-map-or-scroll"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "clothes-fine",
+          "name": "Одежда, хорошо",
+          "url": "/api/2014/equipment/clothes-fine"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "ink-1-ounce-bottle",
+          "name": "Чернила (1 унция бутылки)",
+          "url": "/api/2014/equipment/ink-1-ounce-bottle"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "ink-pen",
+          "name": "Чернильная ручка",
+          "url": "/api/2014/equipment/ink-pen"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "lamp",
+          "name": "Лампа",
+          "url": "/api/2014/equipment/lamp"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "oil-flask",
+          "name": "Нефть (flask)",
+          "url": "/api/2014/equipment/oil-flask"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "paper-one-sheet",
+          "name": "Бумага (один лист)",
+          "url": "/api/2014/equipment/paper-one-sheet"
+        },
+        "quantity": 5
+      },
+      {
+        "item": {
+          "index": "perfume-vial",
+          "name": "Парфюм (живот)",
+          "url": "/api/2014/equipment/perfume-vial"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "sealing-wax",
+          "name": "Уплотнительный воск",
+          "url": "/api/2014/equipment/sealing-wax"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "soap",
+          "name": "Мыло",
+          "url": "/api/2014/equipment/soap"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/diplomats-pack"
+  },
+  {
+    "index": "dungeoneers-pack",
+    "name": "Пакет Dungeoneer",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 12,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "crowbar",
+          "name": "Кроубар",
+          "url": "/api/2014/equipment/crowbar"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "hammer",
+          "name": "Молоток",
+          "url": "/api/2014/equipment/hammer"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "piton",
+          "name": "Питон",
+          "url": "/api/2014/equipment/piton"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "torch",
+          "name": "Факел",
+          "url": "/api/2014/equipment/torch"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "tinderbox",
+          "name": "Tinderbox",
+          "url": "/api/2014/equipment/tinderbox"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "rations-1-day",
+          "name": "Рационы (1 день)",
+          "url": "/api/2014/equipment/rations-1-day"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "waterskin",
+          "name": "Водяная кожа",
+          "url": "/api/2014/equipment/waterskin"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "rope-hempen-50-feet",
+          "name": "Веревка, гемпен (50 футов)",
+          "url": "/api/2014/equipment/rope-hempen-50-feet"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/dungeoneers-pack"
+  },
+  {
+    "index": "entertainers-pack",
+    "name": "Упаковка для развлечения",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "bedroll",
+          "name": "Бедролл",
+          "url": "/api/2014/equipment/bedroll"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "clothes-costume",
+          "name": "Одежда, костюм",
+          "url": "/api/2014/equipment/clothes-costume"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "candle",
+          "name": "Свеча",
+          "url": "/api/2014/equipment/candle"
+        },
+        "quantity": 5
+      },
+      {
+        "item": {
+          "index": "rations-1-day",
+          "name": "Рационы (1 день)",
+          "url": "/api/2014/equipment/rations-1-day"
+        },
+        "quantity": 5
+      },
+      {
+        "item": {
+          "index": "waterskin",
+          "name": "Водяная кожа",
+          "url": "/api/2014/equipment/waterskin"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "disguise-kit",
+          "name": "Замаскированный комплект",
+          "url": "/api/2014/equipment/disguise-kit"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/entertainers-pack"
+  },
+  {
+    "index": "explorers-pack",
+    "name": "Пакет Explorer",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "bedroll",
+          "name": "Бедролл",
+          "url": "/api/2014/equipment/bedroll"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "mess-kit",
+          "name": "Месс Кит",
+          "url": "/api/2014/equipment/mess-kit"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "tinderbox",
+          "name": "Tinderbox",
+          "url": "/api/2014/equipment/tinderbox"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "torch",
+          "name": "Факел",
+          "url": "/api/2014/equipment/torch"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "rations-1-day",
+          "name": "Рационы (1 день)",
+          "url": "/api/2014/equipment/rations-1-day"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "waterskin",
+          "name": "Водяная кожа",
+          "url": "/api/2014/equipment/waterskin"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "rope-hempen-50-feet",
+          "name": "Веревка, гемпен (50 футов)",
+          "url": "/api/2014/equipment/rope-hempen-50-feet"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/explorers-pack"
+  },
+  {
+    "index": "priests-pack",
+    "name": "Пачка священника",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 19,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "blanket",
+          "name": "Одеяло",
+          "url": "/api/2014/equipment/blanket"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "candle",
+          "name": "Свеча",
+          "url": "/api/2014/equipment/candle"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "tinderbox",
+          "name": "Tinderbox",
+          "url": "/api/2014/equipment/tinderbox"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "rations-1-day",
+          "name": "Рационы (1 день)",
+          "url": "/api/2014/equipment/rations-1-day"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "waterskin",
+          "name": "Водяная кожа",
+          "url": "/api/2014/equipment/waterskin"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "alms-box",
+          "name": "Алмс бокс",
+          "url": "/api/2014/equipment/alms-box"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "block-of-incense",
+          "name": "Блок благовоний",
+          "url": "/api/2014/equipment/block-of-incense"
+        },
+        "quantity": 2
+      },
+      {
+        "item": {
+          "index": "censer",
+          "name": "Цензор",
+          "url": "/api/2014/equipment/censer"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "vestments",
+          "name": "Одежда",
+          "url": "/api/2014/equipment/vestments"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/priests-pack"
+  },
+  {
+    "index": "scholars-pack",
+    "name": "Пакет ученых",
+    "equipment_category": {
+      "index": "adventuring-gear",
+      "name": "Приключенческий Gear",
+      "url": "/api/2014/equipment-categories/adventuring-gear"
+    },
+    "gear_category": {
+      "index": "equipment-packs",
+      "name": "Пакеты оборудования",
+      "url": "/api/2014/equipment-categories/equipment-packs"
+    },
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "contents": [
+      {
+        "item": {
+          "index": "backpack",
+          "name": "Рюкзак",
+          "url": "/api/2014/equipment/backpack"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "book",
+          "name": "Книга",
+          "url": "/api/2014/equipment/book"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "ink-1-ounce-bottle",
+          "name": "Чернила (1 унция бутылки)",
+          "url": "/api/2014/equipment/ink-1-ounce-bottle"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "ink-pen",
+          "name": "Чернильная ручка",
+          "url": "/api/2014/equipment/ink-pen"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "parchment-one-sheet",
+          "name": "Пергамент (один лист)",
+          "url": "/api/2014/equipment/parchment-one-sheet"
+        },
+        "quantity": 10
+      },
+      {
+        "item": {
+          "index": "little-bag-of-sand",
+          "name": "Маленький мешок с песком",
+          "url": "/api/2014/equipment/little-bag-of-sand"
+        },
+        "quantity": 1
+      },
+      {
+        "item": {
+          "index": "small-knife",
+          "name": "Маленький нож",
+          "url": "/api/2014/equipment/small-knife"
+        },
+        "quantity": 1
+      }
+    ],
+    "url": "/api/2014/equipment/scholars-pack"
+  },
+  {
+    "index": "alchemists-supplies",
+    "name": "Поставки алхимика",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weight": 8,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/alchemists-supplies"
+  },
+  {
+    "index": "brewers-supplies",
+    "name": "Поставки пивоваров",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 9,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/brewers-supplies"
+  },
+  {
+    "index": "calligraphers-supplies",
+    "name": "Поставки каллиграфа",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/calligraphers-supplies"
+  },
+  {
+    "index": "carpenters-tools",
+    "name": "Инструменты Карпентера",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "weight": 6,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/carpenters-tools"
+  },
+  {
+    "index": "cartographers-tools",
+    "name": "Инструменты картографа",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weight": 6,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/cartographers-tools"
+  },
+  {
+    "index": "cobblers-tools",
+    "name": "Инструменты Кобблер",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/cobblers-tools"
+  },
+  {
+    "index": "cooks-utensils",
+    "name": "Посуда Кука",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 8,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/cooks-utensils"
+  },
+  {
+    "index": "glassblowers-tools",
+    "name": "Инструменты Glassblower",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/glassblowers-tools"
+  },
+  {
+    "index": "jewelers-tools",
+    "name": "Инструменты ювелира",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/jewelers-tools"
+  },
+  {
+    "index": "leatherworkers-tools",
+    "name": "Кожаные инструменты",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/leatherworkers-tools"
+  },
+  {
+    "index": "masons-tools",
+    "name": "Инструменты Мэйсона",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 8,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/masons-tools"
+  },
+  {
+    "index": "painters-supplies",
+    "name": "Поставки художника",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/painters-supplies"
+  },
+  {
+    "index": "potters-tools",
+    "name": "Инструменты Поттера",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/potters-tools"
+  },
+  {
+    "index": "smiths-tools",
+    "name": "Инструменты Смита",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 8,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/smiths-tools"
+  },
+  {
+    "index": "tinkers-tools",
+    "name": "Инструменты Tinker",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/tinkers-tools"
+  },
+  {
+    "index": "weavers-tools",
+    "name": "Инструменты Weaver",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/weavers-tools"
+  },
+  {
+    "index": "woodcarvers-tools",
+    "name": "Инструменты Вудкарвера",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Artisan's Tools",
+    "cost": {
+      "quantity": 1,
+      "unit": "gp"
+    },
+    "weight": 5,
+    "desc": [
+      "Эти специальные инструменты включают предметы, необходимые для ремесла или торговли. В таблице приведены примеры наиболее распространенных типов инструментов, каждый из которых предоставляет предметы, связанные с одним ремеслом. Знание с набором инструментов ремесленника позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, используя инструменты в своем ремесле. Каждый тип ремесленных инструментов требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/woodcarvers-tools"
+  },
+  {
+    "index": "dice-set",
+    "name": "Кофейный набор",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Gaming Sets",
+    "cost": {
+      "quantity": 1,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "desc": [
+      "Этот предмет охватывает широкий спектр игровых предметов, включая кости и колоды карт (для игр, таких как Three-Dragon Ante). На столе Инструментов появляются несколько общих примеров, но существуют и другие виды игровых наборов. Если вы владеете игровым набором, вы можете добавить свой бонус к проверкам способностей, которые вы делаете, чтобы играть в игру с этим набором. Каждый тип игрового набора требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/dice-set"
+  },
+  {
+    "index": "playing-card-set",
+    "name": "Игровая карта Настройка",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Gaming Sets",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "desc": [
+      "Этот предмет охватывает широкий спектр игровых предметов, включая кости и колоды карт (для игр, таких как Three-Dragon Ante). На столе Инструментов появляются несколько общих примеров, но существуют и другие виды игровых наборов. Если вы владеете игровым набором, вы можете добавить свой бонус к проверкам способностей, которые вы делаете, чтобы играть в игру с этим набором. Каждый тип игрового набора требует отдельного мастерства."
+    ],
+    "image": "/api/images/equipment/playing-card-set.png",
+    "url": "/api/2014/equipment/playing-card-set"
+  },
+  {
+    "index": "bagpipes",
+    "name": "Багпайпы",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weight": 6,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/bagpipes"
+  },
+  {
+    "index": "drum",
+    "name": "Барабан",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 6,
+      "unit": "gp"
+    },
+    "weight": 3,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/drum"
+  },
+  {
+    "index": "dulcimer",
+    "name": "Дульцимер",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 10,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "image": "/api/images/equipment/dulcimer.png",
+    "url": "/api/2014/equipment/dulcimer"
+  },
+  {
+    "index": "flute",
+    "name": "Флейта",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/flute"
+  },
+  {
+    "index": "lute",
+    "name": "Люте",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 35,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/lute"
+  },
+  {
+    "index": "lyre",
+    "name": "Лира",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/lyre"
+  },
+  {
+    "index": "horn",
+    "name": "Рог",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 3,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/horn"
+  },
+  {
+    "index": "pan-flute",
+    "name": "Пан флейта",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 12,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/pan-flute"
+  },
+  {
+    "index": "shawm",
+    "name": "Шоу",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/shawm"
+  },
+  {
+    "index": "viol",
+    "name": "Скрипка",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Musical Instrument",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Несколько наиболее распространенных типов музыкальных инструментов показаны на столе в качестве примеров. Если у вас есть знание определенного музыкального инструмента, вы можете добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы играть музыку с инструментом. Бард может использовать музыкальный инструмент в качестве фокуса орфографии. Каждый тип музыкального инструмента требует отдельного мастерства."
+    ],
+    "url": "/api/2014/equipment/viol"
+  },
+  {
+    "index": "navigators-tools",
+    "name": "Инструменты навигатора",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Other Tools",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 2,
+    "desc": [
+      "Этот набор приборов используется для навигации по морю. Знание инструментов навигатора позволяет наметить курс корабля и следовать навигационным картам. Кроме того, эти инструменты позволяют вам добавить свой бонус к любой проверке навыков, чтобы не потеряться в море."
+    ],
+    "url": "/api/2014/equipment/navigators-tools"
+  },
+  {
+    "index": "thieves-tools",
+    "name": "Инструменты воров",
+    "equipment_category": {
+      "index": "tools",
+      "name": "Инструменты",
+      "url": "/api/2014/equipment-categories/tools"
+    },
+    "tool_category": "Other Tools",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "desc": [
+      "Этот набор инструментов включает в себя небольшой файл, набор блокировок, небольшое зеркало, установленное на металлической рукоятке, набор узколобых ножниц и пару плоскогубцев. Знание этих инструментов позволяет вам добавить свой бонус к любым проверкам способностей, которые вы делаете, чтобы разоружить ловушки или открыть замки."
+    ],
+    "url": "/api/2014/equipment/thieves-tools"
+  },
+  {
+    "index": "camel",
+    "name": "Верблюд",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 50,
+      "unit": "ft/round"
+    },
+    "capacity": "480 lb.",
+    "url": "/api/2014/equipment/camel"
+  },
+  {
+    "index": "donkey",
+    "name": "Осел",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "420 lb.",
+    "url": "/api/2014/equipment/donkey"
+  },
+  {
+    "index": "mule",
+    "name": "Мул",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 8,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "420 lb.",
+    "url": "/api/2014/equipment/mule"
+  },
+  {
+    "index": "elephant",
+    "name": "Слон",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "1,320 lb.",
+    "url": "/api/2014/equipment/elephant"
+  },
+  {
+    "index": "horse-draft",
+    "name": "Лошадь, драфт",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "540 lb.",
+    "url": "/api/2014/equipment/horse-draft"
+  },
+  {
+    "index": "horse-riding",
+    "name": "Лошадь, верхом",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 75,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 60,
+      "unit": "ft/round"
+    },
+    "capacity": "480 lb.",
+    "url": "/api/2014/equipment/horse-riding"
+  },
+  {
+    "index": "mastiff",
+    "name": "Мастиф",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 25,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "195 lb.",
+    "url": "/api/2014/equipment/mastiff"
+  },
+  {
+    "index": "pony",
+    "name": "Пони",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 30,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 40,
+      "unit": "ft/round"
+    },
+    "capacity": "225 lb.",
+    "url": "/api/2014/equipment/pony"
+  },
+  {
+    "index": "warhorse",
+    "name": "Уорхорс",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Mounts and Other Animals",
+    "cost": {
+      "quantity": 400,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 60,
+      "unit": "ft/round"
+    },
+    "capacity": "540 lb.",
+    "url": "/api/2014/equipment/warhorse"
+  },
+  {
+    "index": "barding-padded",
+    "name": "Бардинг: Паддед",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 16,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-padded"
+  },
+  {
+    "index": "barding-leather",
+    "name": "Бардинг: Кожа",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weight": 20,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-leather"
+  },
+  {
+    "index": "barding-studded-leather",
+    "name": "Оригинальное название: Studded Leather",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 180,
+      "unit": "gp"
+    },
+    "weight": 26,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-studded-leather"
+  },
+  {
+    "index": "barding-hide",
+    "name": "Бардинг: прятаться",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 40,
+      "unit": "gp"
+    },
+    "weight": 24,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-hide"
+  },
+  {
+    "index": "barding-chain-shirt",
+    "name": "Бардинг: Цепная рубашка",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weight": 40,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-chain-shirt"
+  },
+  {
+    "index": "barding-scale-mail",
+    "name": "Бардинг: Масштабная почта",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 200,
+      "unit": "gp"
+    },
+    "weight": 90,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-scale-mail"
+  },
+  {
+    "index": "barding-breastplate",
+    "name": "Бардинг: грудная пластина",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 1600,
+      "unit": "gp"
+    },
+    "weight": 40,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-breastplate"
+  },
+  {
+    "index": "barding-half-plate",
+    "name": "Бардинг: Половина тарелки",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 3000,
+      "unit": "gp"
+    },
+    "weight": 80,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-half-plate"
+  },
+  {
+    "index": "barding-ring-mail",
+    "name": "Бардинг: Кольцевая почта",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 12,
+      "unit": "gp"
+    },
+    "weight": 80,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-ring-mail"
+  },
+  {
+    "index": "barding-chain-mail",
+    "name": "Бардинг: цепная почта",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 300,
+      "unit": "gp"
+    },
+    "weight": 110,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-chain-mail"
+  },
+  {
+    "index": "barding-splint",
+    "name": "Бардинг: Splint",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 800,
+      "unit": "gp"
+    },
+    "weight": 120,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-splint"
+  },
+  {
+    "index": "barding-plate",
+    "name": "Бардинг: плита",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 6000,
+      "unit": "gp"
+    },
+    "weight": 130,
+    "desc": [
+      "Бардинг - это броня, предназначенная для защиты головы, шеи, груди и тела животного. Любой тип брони, показанный на Броневом столе, можно приобрести как бардинг. Стоимость в четыре раза превышает аналогичную броню, изготовленную для гуманоидов, и весит она вдвое больше."
+    ],
+    "url": "/api/2014/equipment/barding-plate"
+  },
+  {
+    "index": "bit-and-bridle",
+    "name": "Узкий и узкий",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 2,
+      "unit": "gp"
+    },
+    "weight": 1,
+    "url": "/api/2014/equipment/bit-and-bridle"
+  },
+  {
+    "index": "carriage",
+    "name": "Перевозка",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 100,
+      "unit": "gp"
+    },
+    "weight": 600,
+    "url": "/api/2014/equipment/carriage"
+  },
+  {
+    "index": "cart",
+    "name": "Карт",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 15,
+      "unit": "gp"
+    },
+    "weight": 200,
+    "url": "/api/2014/equipment/cart"
+  },
+  {
+    "index": "chariot",
+    "name": "Колесница",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 250,
+      "unit": "gp"
+    },
+    "weight": 100,
+    "url": "/api/2014/equipment/chariot"
+  },
+  {
+    "index": "animal-feed-1-day",
+    "name": "Корм для животных (1 день)",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "cp"
+    },
+    "weight": 10,
+    "url": "/api/2014/equipment/animal-feed-1-day"
+  },
+  {
+    "index": "saddle-exotic",
+    "name": "Седло, экзотика",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 60,
+      "unit": "gp"
+    },
+    "weight": 50,
+    "desc": [
+      "Экзотические седла необходимы для езды на любой водной или летающей горе."
+    ],
+    "url": "/api/2014/equipment/saddle-exotic"
+  },
+  {
+    "index": "saddle-military",
+    "name": "Седло, военный",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 30,
+    "desc": [
+      "Военное седло скрепляет всадника, помогая вам удерживать свое место на активной горе в бою. Это дает вам преимущество при любой проверке, которую вы делаете, чтобы оставаться на месте."
+    ],
+    "url": "/api/2014/equipment/saddle-military"
+  },
+  {
+    "index": "saddle-pack",
+    "name": "Седло, Пак",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "gp"
+    },
+    "weight": 15,
+    "url": "/api/2014/equipment/saddle-pack"
+  },
+  {
+    "index": "saddle-riding",
+    "name": "Седло, верхом",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 10,
+      "unit": "gp"
+    },
+    "weight": 25,
+    "url": "/api/2014/equipment/saddle-riding"
+  },
+  {
+    "index": "saddlebags",
+    "name": "Седловины",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 4,
+      "unit": "gp"
+    },
+    "weight": 8,
+    "url": "/api/2014/equipment/saddlebags"
+  },
+  {
+    "index": "sled",
+    "name": "Сани",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 20,
+      "unit": "gp"
+    },
+    "weight": 300,
+    "url": "/api/2014/equipment/sled"
+  },
+  {
+    "index": "stabling-1-day",
+    "name": "Стабилизация (1 день)",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 5,
+      "unit": "sp"
+    },
+    "weight": 0,
+    "url": "/api/2014/equipment/stabling-1-day"
+  },
+  {
+    "index": "wagon",
+    "name": "Вагон",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Tack, Harness, and Drawn Vehicles",
+    "cost": {
+      "quantity": 35,
+      "unit": "gp"
+    },
+    "weight": 400,
+    "url": "/api/2014/equipment/wagon"
+  },
+  {
+    "index": "galley",
+    "name": "Галлей",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 30000,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 4,
+      "unit": "mph"
+    },
+    "url": "/api/2014/equipment/galley"
+  },
+  {
+    "index": "keelboat",
+    "name": "Кильбот",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 3000,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 1,
+      "unit": "mph"
+    },
+    "desc": [
+      "Кильботы и гребные лодки используются на озерах и реках. Если вы идете вниз по течению, добавьте скорость тока (обычно 3 мили в час) к скорости транспортного средства. Эти транспортные средства не могут грести против какого-либо значительного течения, но они могут быть вытянуты вверх по течению тягловыми животными на берегах. Лодка весит 100 фунтов, на случай, если авантюристы перенесут ее по суше."
+    ],
+    "url": "/api/2014/equipment/keelboat"
+  },
+  {
+    "index": "longship",
+    "name": "Длинный",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 10000,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 3,
+      "unit": "mph"
+    },
+    "url": "/api/2014/equipment/longship"
+  },
+  {
+    "index": "rowboat",
+    "name": "Роубоут",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 50,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 1.5,
+      "unit": "mph"
+    },
+    "desc": [
+      "Кильботы и гребные лодки используются на озерах и реках. Если вы идете вниз по течению, добавьте скорость тока (обычно 3 мили в час) к скорости транспортного средства. Эти транспортные средства не могут грести против какого-либо значительного течения, но они могут быть вытянуты вверх по течению тягловыми животными на берегах. Лодка весит 100 фунтов, на случай, если авантюристы перенесут ее по суше."
+    ],
+    "url": "/api/2014/equipment/rowboat"
+  },
+  {
+    "index": "sailing-ship",
+    "name": "Парусный корабль",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 10000,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 2,
+      "unit": "mph"
+    },
+    "url": "/api/2014/equipment/sailing-ship"
+  },
+  {
+    "index": "warship",
+    "name": "Военный корабль",
+    "equipment_category": {
+      "index": "mounts-and-vehicles",
+      "name": "Горы и автомобили",
+      "url": "/api/2014/equipment-categories/mounts-and-vehicles"
+    },
+    "vehicle_category": "Waterborne Vehicles",
+    "cost": {
+      "quantity": 25000,
+      "unit": "gp"
+    },
+    "speed": {
+      "quantity": 2.5,
+      "unit": "mph"
+    },
+    "url": "/api/2014/equipment/warship"
+  }
+]

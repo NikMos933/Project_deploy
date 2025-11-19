@@ -1,0 +1,1735 @@
+[
+  {
+    "index": "darkvision",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      },
+      {
+        "index": "elf",
+        "name": "Эльф",
+        "url": "/api/2014/races/elf"
+      },
+      {
+        "index": "gnome",
+        "name": "Гном",
+        "url": "/api/2014/races/gnome"
+      },
+      {
+        "index": "half-elf",
+        "name": "Полуэльф",
+        "url": "/api/2014/races/half-elf"
+      },
+      {
+        "index": "half-orc",
+        "name": "Полуорк",
+        "url": "/api/2014/races/half-orc"
+      },
+      {
+        "index": "tiefling",
+        "name": "Тифлинг",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Darkvision",
+    "desc": [
+      "У вас превосходное зрение в темных и тусклых условиях. Вы можете видеть в тусклом свете в пределах 60 футов от вас, как если бы он был ярким светом, и в темноте, как если бы он был тусклым светом. Вы не можете различить цвет в темноте, только оттенки серого."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/darkvision"
+  },
+  {
+    "index": "dwarven-resilience",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Устойчивость гномов",
+    "desc": [
+      "У вас есть преимущество в экономии бросков против яда, и у вас есть сопротивление против повреждения ядом."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/dwarven-resilience"
+  },
+  {
+    "index": "dwarven-combat-training",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Гном боевой подготовки",
+    "desc": [
+      "У вас есть мастерство с факелом, ручным топором, легким молотком и вархаммером."
+    ],
+    "proficiencies": [
+      {
+        "index": "battleaxes",
+        "name": "Боевые топоры",
+        "url": "/api/2014/proficiencies/battleaxes"
+      },
+      {
+        "index": "handaxes",
+        "name": "Рукопожатие",
+        "url": "/api/2014/proficiencies/handaxes"
+      },
+      {
+        "index": "light-hammers",
+        "name": "Легкие молотки",
+        "url": "/api/2014/proficiencies/light-hammers"
+      },
+      {
+        "index": "warhammers",
+        "name": "Уорхаммеры",
+        "url": "/api/2014/proficiencies/warhammers"
+      }
+    ],
+    "url": "/api/2014/traits/dwarven-combat-training"
+  },
+  {
+    "index": "tool-proficiency",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Профессиональность инструмента",
+    "desc": [
+      "Вы получаете знание инструментов ремесленника по вашему выбору: инструменты кузнеца, пивные принадлежности или инструменты каменщика."
+    ],
+    "proficiencies": [],
+    "proficiency_choices": {
+      "choose": 1,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "smiths-tools",
+              "name": "Инструменты Смита",
+              "url": "/api/2014/proficiencies/smiths-tools"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "brewers-supplies",
+              "name": "Поставки пивоваров",
+              "url": "/api/2014/proficiencies/brewers-supplies"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "masons-tools",
+              "name": "Инструменты Мэйсона",
+              "url": "/api/2014/proficiencies/masons-tools"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/tool-proficiency"
+  },
+  {
+    "index": "stonecunning",
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "subraces": [],
+    "name": "Каменная хитрость",
+    "desc": [
+      "Всякий раз, когда вы делаете проверку интеллекта (истории), связанную с происхождением каменной кладки, вы считаетесь опытным в навыках истории и добавляете двойной бонус к чеку вместо обычного бонуса к знаниям."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/stonecunning"
+  },
+  {
+    "index": "dwarven-toughness",
+    "races": [],
+    "subraces": [
+      {
+        "index": "hill-dwarf",
+        "name": "Гном Хилл",
+        "url": "/api/2014/subraces/hill-dwarf"
+      }
+    ],
+    "name": "Гномовая жесткость",
+    "desc": [
+      "Максимальная точка удара увеличивается на 1, и увеличивается на 1 каждый раз, когда вы получаете уровень."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/dwarven-toughness"
+  },
+  {
+    "index": "keen-senses",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Эльф",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Кин Чувства",
+    "desc": [
+      "Вы владеете навыками восприятия."
+    ],
+    "proficiencies": [
+      {
+        "index": "skill-perception",
+        "name": "Умение: восприятие",
+        "url": "/api/2014/proficiencies/skill-perception"
+      }
+    ],
+    "url": "/api/2014/traits/keen-senses"
+  },
+  {
+    "index": "fey-ancestry",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Эльф",
+        "url": "/api/2014/races/elf"
+      },
+      {
+        "index": "half-elf",
+        "name": "Полуэльф",
+        "url": "/api/2014/races/half-elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Предки Фей",
+    "desc": [
+      "У вас есть преимущество в экономии бросков против очарования, и магия не может усыпить вас."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/fey-ancestry"
+  },
+  {
+    "index": "trance",
+    "races": [
+      {
+        "index": "elf",
+        "name": "Эльф",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Транс",
+    "desc": [
+      "Эльфам не нужно спать. Вместо этого они медитируют глубоко, оставаясь полусознательными в течение 4 часов в день. (Обычным словом для такой медитации является «транс»). Во время медитации вы можете мечтать после моды; такие сны на самом деле являются умственными упражнениями, которые стали рефлексивными через годы практики. Отдыхая таким образом, вы получаете ту же пользу, что и человек от 8 часов сна."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/trance"
+  },
+  {
+    "index": "elf-weapon-training",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Тренировка оружия Эльф",
+    "desc": [
+      "Вы владеете длинным мечом, коротким мечом, коротким луком и длинным луком."
+    ],
+    "proficiencies": [
+      {
+        "index": "longswords",
+        "name": "Длинные мечи",
+        "url": "/api/2014/proficiencies/longswords"
+      },
+      {
+        "index": "shortswords",
+        "name": "Короткие слова",
+        "url": "/api/2014/proficiencies/shortswords"
+      },
+      {
+        "index": "shortbows",
+        "name": "Коротышки",
+        "url": "/api/2014/proficiencies/shortbows"
+      },
+      {
+        "index": "longbows",
+        "name": "Длинные луки",
+        "url": "/api/2014/proficiencies/longbows"
+      }
+    ],
+    "url": "/api/2014/traits/elf-weapon-training"
+  },
+  {
+    "index": "high-elf-cantrip",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Высокий Эльф Кантри",
+    "desc": [
+      "Вы знаете, что один из ваших вариантов формирует список заклинаний волшебника. Интеллект — это ваша способность к орфографии."
+    ],
+    "proficiencies": [],
+    "trait_specific": {
+      "spell_options": {
+        "choose": 1,
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "light",
+                "name": "Свет",
+                "url": "/api/2014/spells/light"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "mage-hand",
+                "name": "Магическая рука",
+                "url": "/api/2014/spells/mage-hand"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "mending",
+                "name": "Окончание",
+                "url": "/api/2014/spells/mending"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "message",
+                "name": "Послание",
+                "url": "/api/2014/spells/message"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "minor-illusion",
+                "name": "Маленькая иллюзия",
+                "url": "/api/2014/spells/minor-illusion"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "acid-splash",
+                "name": "Кислотный всплеск",
+                "url": "/api/2014/spells/acid-splash"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "prestidigitation",
+                "name": "Престицифровка",
+                "url": "/api/2014/spells/prestidigitation"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "ray-of-frost",
+                "name": "Луч мороза",
+                "url": "/api/2014/spells/ray-of-frost"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "shocking-grasp",
+                "name": "Шокирующий Grasp",
+                "url": "/api/2014/spells/shocking-grasp"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "true-strike",
+                "name": "Истинная забастовка",
+                "url": "/api/2014/spells/true-strike"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "chill-touch",
+                "name": "Chill Touch",
+                "url": "/api/2014/spells/chill-touch"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "dancing-lights",
+                "name": "Танцующие огни",
+                "url": "/api/2014/spells/dancing-lights"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "fire-bolt",
+                "name": "Огненный Болт",
+                "url": "/api/2014/spells/fire-bolt"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "poison-spray",
+                "name": "Ядовитый спрей",
+                "url": "/api/2014/spells/poison-spray"
+              }
+            }
+          ]
+        },
+        "type": "spell"
+      }
+    },
+    "url": "/api/2014/traits/high-elf-cantrip"
+  },
+  {
+    "index": "extra-language",
+    "races": [],
+    "subraces": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "name": "Дополнительный язык",
+    "desc": [
+      "Вы можете говорить, читать и писать на одном языке по вашему выбору."
+    ],
+    "proficiencies": [],
+    "language_options": {
+      "choose": 1,
+      "type": "languages",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "dwarvish",
+              "name": "Гном",
+              "url": "/api/2014/languages/dwarvish"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "giant",
+              "name": "Гигант",
+              "url": "/api/2014/languages/giant"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "gnomish",
+              "name": "Гномический",
+              "url": "/api/2014/languages/gnomish"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "goblin",
+              "name": "Гоблин",
+              "url": "/api/2014/languages/goblin"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "halfling",
+              "name": "Полукровка",
+              "url": "/api/2014/languages/halfling"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "orc",
+              "name": "Орк",
+              "url": "/api/2014/languages/orc"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "abyssal",
+              "name": "Абиссал",
+              "url": "/api/2014/languages/abyssal"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "celestial",
+              "name": "Небесный",
+              "url": "/api/2014/languages/celestial"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "draconic",
+              "name": "Дьяконический",
+              "url": "/api/2014/languages/draconic"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "deep-speech",
+              "name": "Глубокая речь",
+              "url": "/api/2014/languages/deep-speech"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "infernal",
+              "name": "Адский",
+              "url": "/api/2014/languages/infernal"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "primordial",
+              "name": "Первобытный",
+              "url": "/api/2014/languages/primordial"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "sylvan",
+              "name": "Сильван",
+              "url": "/api/2014/languages/sylvan"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "undercommon",
+              "name": "Необычный",
+              "url": "/api/2014/languages/undercommon"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/extra-language"
+  },
+  {
+    "index": "lucky",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Полукровка",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Счастливчик",
+    "desc": [
+      "Когда вы катите 1 на d20 для ударного броска, проверки способности или сохранения броска, вы можете перезапустить кристалл и должны использовать новый ролл."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/lucky"
+  },
+  {
+    "index": "brave",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Полукровка",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Храбрый",
+    "desc": [
+      "У вас есть преимущество в спасении бросок от страха."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/brave"
+  },
+  {
+    "index": "halfling-nimbleness",
+    "races": [
+      {
+        "index": "halfling",
+        "name": "Полукровка",
+        "url": "/api/2014/races/halfling"
+      }
+    ],
+    "subraces": [],
+    "name": "Полуулыбчивость",
+    "desc": [
+      "Вы можете перемещаться в пространстве любого существа, размер которого больше вашего."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/halfling-nimbleness"
+  },
+  {
+    "index": "naturally-stealthy",
+    "races": [],
+    "subraces": [
+      {
+        "index": "lightfoot-halfling",
+        "name": "Лайтфут Халфтинг",
+        "url": "/api/2014/subraces/lightfoot-halfling"
+      }
+    ],
+    "name": "Естественно скрытный",
+    "desc": [
+      "Вы можете попытаться спрятаться, даже если вас заслоняет существо, которое по крайней мере на один размер больше вас."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/naturally-stealthy"
+  },
+  {
+    "index": "draconic-ancestry",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Драконово предков",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "proficiencies": [],
+    "trait_specific": {
+      "subtrait_options": {
+        "choose": 1,
+        "from": {
+          "option_set_type": "options_array",
+          "options": [
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-black",
+                "name": "Драконная родословная (черная)",
+                "url": "/api/2014/traits/draconic-ancestry-black"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-blue",
+                "name": "Draconic Ancestry (синий)",
+                "url": "/api/2014/traits/draconic-ancestry-blue"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-brass",
+                "name": "Draconic Ancestry (альбом)",
+                "url": "/api/2014/traits/draconic-ancestry-brass"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-bronze",
+                "name": "Draconic Ancestry (Бронзовый)",
+                "url": "/api/2014/traits/draconic-ancestry-bronze"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-copper",
+                "name": "Draconic Ancestry (медь)",
+                "url": "/api/2014/traits/draconic-ancestry-copper"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-gold",
+                "name": "Драконова предковость (золото)",
+                "url": "/api/2014/traits/draconic-ancestry-gold"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-green",
+                "name": "Draconic Ancestry (Зеленый)",
+                "url": "/api/2014/traits/draconic-ancestry-green"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-red",
+                "name": "Драконная родословная (Красный)",
+                "url": "/api/2014/traits/draconic-ancestry-red"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-silver",
+                "name": "Draconic Ancestry (Серебряный)",
+                "url": "/api/2014/traits/draconic-ancestry-silver"
+              }
+            },
+            {
+              "option_type": "reference",
+              "item": {
+                "index": "draconic-ancestry-white",
+                "name": "Драконова предковость (белая)",
+                "url": "/api/2014/traits/draconic-ancestry-white"
+              }
+            }
+          ]
+        },
+        "type": "trait"
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry"
+  },
+  {
+    "index": "draconic-ancestry-black",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Драконная родословная (черная)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "acid",
+        "name": "Кислота",
+        "url": "/api/2014/damage-types/acid"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "acid",
+              "name": "Кислота",
+              "url": "/api/2014/damage-types/acid"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-black"
+  },
+  {
+    "index": "draconic-ancestry-blue",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (синий)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "lightning",
+        "name": "Молния",
+        "url": "/api/2014/damage-types/lightning"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "lightning",
+              "name": "Молния",
+              "url": "/api/2014/damage-types/lightning"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-blue"
+  },
+  {
+    "index": "draconic-ancestry-brass",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (альбом)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Огонь",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Огонь",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-brass"
+  },
+  {
+    "index": "draconic-ancestry-bronze",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (Бронзовый)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "lightning",
+        "name": "Молния",
+        "url": "/api/2014/damage-types/lightning"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "lightning",
+              "name": "Молния",
+              "url": "/api/2014/damage-types/lightning"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-bronze"
+  },
+  {
+    "index": "draconic-ancestry-copper",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (медь)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "acid",
+        "name": "Кислота",
+        "url": "/api/2014/damage-types/acid"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 30,
+          "type": "line"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "acid",
+              "name": "Кислота",
+              "url": "/api/2014/damage-types/acid"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-copper"
+  },
+  {
+    "index": "draconic-ancestry-gold",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Драконова предковость (золото)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Огонь",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Огонь",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-gold"
+  },
+  {
+    "index": "draconic-ancestry-green",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (Зеленый)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "poison",
+        "name": "Яд",
+        "url": "/api/2014/damage-types/poison"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "КОН",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "poison",
+              "name": "Яд",
+              "url": "/api/2014/damage-types/poison"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-green"
+  },
+  {
+    "index": "draconic-ancestry-red",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Драконная родословная (Красный)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "fire",
+        "name": "Огонь",
+        "url": "/api/2014/damage-types/fire"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "dex",
+            "name": "ДЕКС",
+            "url": "/api/2014/ability-scores/dex"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "fire",
+              "name": "Огонь",
+              "url": "/api/2014/damage-types/fire"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-red"
+  },
+  {
+    "index": "draconic-ancestry-silver",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Draconic Ancestry (Серебряный)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "cold",
+        "name": "Холодный",
+        "url": "/api/2014/damage-types/cold"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "КОН",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "cold",
+              "name": "Холодный",
+              "url": "/api/2014/damage-types/cold"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-silver"
+  },
+  {
+    "index": "draconic-ancestry-white",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Драконова предковость (белая)",
+    "desc": [
+      "У тебя драконовское происхождение. Выберите один тип дракона из таблицы Драконов. Ваше дыхательное оружие и устойчивость к повреждениям определяются типом дракона, как показано в таблице."
+    ],
+    "parent": {
+      "index": "draconic-ancestry",
+      "name": "Драконово предков",
+      "url": "/api/2014/traits/draconic-ancestry"
+    },
+    "proficiencies": [],
+    "trait_specific": {
+      "damage_type": {
+        "index": "cold",
+        "name": "Холодный",
+        "url": "/api/2014/damage-types/cold"
+      },
+      "breath_weapon": {
+        "name": "Дыхательное оружие",
+        "desc": "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха. При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне. После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых.",
+        "area_of_effect": {
+          "size": 15,
+          "type": "cone"
+        },
+        "usage": {
+          "type": "per rest",
+          "times": 1
+        },
+        "dc": {
+          "dc_type": {
+            "index": "con",
+            "name": "КОН",
+            "url": "/api/2014/ability-scores/con"
+          },
+          "success_type": "half"
+        },
+        "damage": [
+          {
+            "damage_type": {
+              "index": "cold",
+              "name": "Холодный",
+              "url": "/api/2014/damage-types/cold"
+            },
+            "damage_at_character_level": {
+              "1": "2d6",
+              "6": "3d6",
+              "11": "4d6",
+              "16": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/draconic-ancestry-white"
+  },
+  {
+    "index": "breath-weapon",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Дыхательное оружие",
+    "desc": [
+      "Вы можете использовать свои действия для выдоха разрушительной энергии. Ваша драконическая родословная определяет размер, форму и тип повреждения выдоха.",
+      "При использовании дыхательного оружия каждое существо в зоне выдоха должно совершить спасительный бросок, тип которого определяется вашей драконической родословной. DC за этот сберегательный бросок равняется 8 + ваш модификатор Конституции + ваш бонус за знание. Существо получает 2d6 урона на неудачном сейфе и вдвое меньше урона на успешном. Ущерб увеличивается до 3d6 на 6-м уровне, 4d6 на 11-м уровне и 5d6 на 16-м уровне.",
+      "После того, как вы используете свое дыхательное оружие, вы не можете использовать его снова, пока не закончите короткий или длительный отдых."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/breath-weapon"
+  },
+  {
+    "index": "damage-resistance",
+    "races": [
+      {
+        "index": "dragonborn",
+        "name": "Драконий",
+        "url": "/api/2014/races/dragonborn"
+      }
+    ],
+    "subraces": [],
+    "name": "Сопротивление повреждениям",
+    "desc": [
+      "У вас есть устойчивость к типу повреждения, связанному с вашей драконической родословной."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/damage-resistance"
+  },
+  {
+    "index": "gnome-cunning",
+    "races": [
+      {
+        "index": "gnome",
+        "name": "Гном",
+        "url": "/api/2014/races/gnome"
+      }
+    ],
+    "subraces": [],
+    "name": "Gnome Cunning",
+    "desc": [
+      "У вас есть преимущество над всем Разумом, Мудростью и Харизмой, спасая от колдовства."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/gnome-cunning"
+  },
+  {
+    "index": "artificers-lore",
+    "races": [],
+    "subraces": [
+      {
+        "index": "rock-gnome",
+        "name": "Рок Гном",
+        "url": "/api/2014/subraces/rock-gnome"
+      }
+    ],
+    "name": "Искусственный мастер",
+    "desc": [
+      "Всякий раз, когда вы делаете проверку интеллекта (истории), связанную с магическими предметами, алхимическими объектами или технологическими устройствами, вы можете добавить в два раза свой бонус за знание, вместо любого бонуса за знание, который вы обычно применяете."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/artificers-lore"
+  },
+  {
+    "index": "tinker",
+    "races": [],
+    "subraces": [
+      {
+        "index": "rock-gnome",
+        "name": "Рок Гном",
+        "url": "/api/2014/subraces/rock-gnome"
+      }
+    ],
+    "name": "Тинкер",
+    "desc": [
+      "Вы владеете ремесленными инструментами (инструментами мастера). Используя эти инструменты, вы можете потратить 1 час и 10 г.п. материалов для создания крошечного часового устройства (AC 5, 1 л.с.). Устройство перестает функционировать через 24 часа (если вы не потратите 1 час на его ремонт, чтобы поддерживать работу устройства), или когда вы используете свое действие для его демонтажа; в это время вы можете восстановить материалы, используемые для его создания. Вы можете иметь до трех таких устройств одновременно.",
+      "При создании устройства выберите один из следующих вариантов:",
+      "Часовая игрушка: Эта игрушка является часовым животным, монстром или человеком, таким как лягушка, мышь, птица, дракон или солдат. При размещении на земле игрушка перемещается на 5 футов по земле на каждом из ваших поворотов в случайном направлении. Он издает звуки, соответствующие существу, которое он представляет.",
+      "Пожарный Стартер: Устройство производит миниатюрное пламя, которое можно использовать для зажигания свечи, факела или костра. Использование устройства требует ваших действий.",
+      "Музыкальный бокс: При открытии эта музыкальная шкатулка воспроизводит одну песню в умеренном объеме. Коробка перестает играть, когда она достигает конца песни или когда она закрыта."
+    ],
+    "proficiencies": [
+      {
+        "index": "tinkers-tools",
+        "name": "Инструменты Tinker",
+        "url": "/api/2014/proficiencies/tinkers-tools"
+      }
+    ],
+    "url": "/api/2014/traits/tinker"
+  },
+  {
+    "index": "skill-versatility",
+    "races": [
+      {
+        "index": "half-elf",
+        "name": "Полуэльф",
+        "url": "/api/2014/races/half-elf"
+      }
+    ],
+    "subraces": [],
+    "name": "Квалификация Versatility",
+    "desc": [
+      "Вы получаете знания в двух навыках по вашему выбору."
+    ],
+    "proficiencies": [],
+    "proficiency_choices": {
+      "choose": 2,
+      "type": "proficiencies",
+      "from": {
+        "option_set_type": "options_array",
+        "options": [
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-acrobatics",
+              "name": "Оригинальное название: Acrobatics",
+              "url": "/api/2014/proficiencies/skill-acrobatics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-animal-handling",
+              "name": "Оригинальное название: Animal Handling",
+              "url": "/api/2014/proficiencies/skill-animal-handling"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-arcana",
+              "name": "Навыки: Arcana",
+              "url": "/api/2014/proficiencies/skill-arcana"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-athletics",
+              "name": "Навыки: Легкая атлетика",
+              "url": "/api/2014/proficiencies/skill-athletics"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-deception",
+              "name": "Навыки: обман",
+              "url": "/api/2014/proficiencies/skill-deception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-history",
+              "name": "Навыки: история",
+              "url": "/api/2014/proficiencies/skill-history"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-insight",
+              "name": "Умение: Insight",
+              "url": "/api/2014/proficiencies/skill-insight"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-intimidation",
+              "name": "Умение: запугивание",
+              "url": "/api/2014/proficiencies/skill-intimidation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-investigation",
+              "name": "Навыки: Расследование",
+              "url": "/api/2014/proficiencies/skill-investigation"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-medicine",
+              "name": "Навыки: медицина",
+              "url": "/api/2014/proficiencies/skill-medicine"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-nature",
+              "name": "Навыки: Природа",
+              "url": "/api/2014/proficiencies/skill-nature"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-perception",
+              "name": "Умение: восприятие",
+              "url": "/api/2014/proficiencies/skill-perception"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-performance",
+              "name": "Навыки: производительность",
+              "url": "/api/2014/proficiencies/skill-performance"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-persuasion",
+              "name": "Умение: убеждение",
+              "url": "/api/2014/proficiencies/skill-persuasion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-religion",
+              "name": "Навыки: религия",
+              "url": "/api/2014/proficiencies/skill-religion"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-sleight-of-hand",
+              "name": "Оригинальное название: Sleight of Hand",
+              "url": "/api/2014/proficiencies/skill-sleight-of-hand"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-stealth",
+              "name": "Оригинальное название: Stealth",
+              "url": "/api/2014/proficiencies/skill-stealth"
+            }
+          },
+          {
+            "option_type": "reference",
+            "item": {
+              "index": "skill-survival",
+              "name": "Навыки: выживание",
+              "url": "/api/2014/proficiencies/skill-survival"
+            }
+          }
+        ]
+      }
+    },
+    "url": "/api/2014/traits/skill-versatility"
+  },
+  {
+    "index": "menacing",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Полуорк",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Угрожающий",
+    "desc": [
+      "Вы приобретаете навыки запугивания."
+    ],
+    "proficiencies": [
+      {
+        "index": "skill-intimidation",
+        "name": "Умение: запугивание",
+        "url": "/api/2014/proficiencies/skill-intimidation"
+      }
+    ],
+    "url": "/api/2014/traits/menacing"
+  },
+  {
+    "index": "relentless-endurance",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Полуорк",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Неустанная выносливость",
+    "desc": [
+      "Когда вы уменьшены до 0 точек попадания, но не убиты сразу, вы можете опуститься до 1 точки попадания. Вы не можете использовать эту функцию снова, пока не закончите долгий отдых."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/relentless-endurance"
+  },
+  {
+    "index": "savage-attacks",
+    "races": [
+      {
+        "index": "half-orc",
+        "name": "Полуорк",
+        "url": "/api/2014/races/half-orc"
+      }
+    ],
+    "subraces": [],
+    "name": "Дикие атаки",
+    "desc": [
+      "Когда вы наносите критический удар при атаке оружием ближнего боя, вы можете перевернуть одну из костей повреждения оружия еще раз и добавить ее к дополнительному повреждению критического удара."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/savage-attacks"
+  },
+  {
+    "index": "hellish-resistance",
+    "races": [
+      {
+        "index": "tiefling",
+        "name": "Тифлинг",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Адское сопротивление",
+    "desc": [
+      "У вас есть устойчивость к пожарам."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/hellish-resistance"
+  },
+  {
+    "index": "infernal-legacy",
+    "races": [
+      {
+        "index": "tiefling",
+        "name": "Тифлинг",
+        "url": "/api/2014/races/tiefling"
+      }
+    ],
+    "subraces": [],
+    "name": "Адское наследие",
+    "desc": [
+      "Ты знаешь тауматургию. Когда вы достигнете 3-го уровня, вы можете бросить адское заклинание упрека как заклинание 2-го уровня один раз с этой чертой и восстановить способность делать это, когда вы закончите долгий отдых. Когда вы достигнете 5-го уровня, вы можете бросить заклинание тьмы один раз с этой чертой и восстановить способность делать это, когда вы закончите долгий отдых. Харизма - это ваша способность заклинания для этих заклинаний."
+    ],
+    "proficiencies": [],
+    "url": "/api/2014/traits/infernal-legacy"
+  }
+]

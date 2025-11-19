@@ -1,0 +1,2041 @@
+[
+  {
+    "index": "light-armor",
+    "type": "Armor",
+    "name": "Легкая броня",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "warlock",
+        "name": "Часовой",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/light-armor",
+    "reference": {
+      "index": "light-armor",
+      "name": "Легкая броня",
+      "url": "/api/2014/equipment-categories/light-armor"
+    }
+  },
+  {
+    "index": "medium-armor",
+    "type": "Armor",
+    "name": "Средняя броня",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/medium-armor",
+    "reference": {
+      "index": "medium-armor",
+      "name": "Средняя броня",
+      "url": "/api/2014/equipment-categories/medium-armor"
+    }
+  },
+  {
+    "index": "heavy-armor",
+    "type": "Armor",
+    "name": "Тяжелая броня",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/heavy-armor",
+    "reference": {
+      "index": "heavy-armor",
+      "name": "Тяжелая броня",
+      "url": "/api/2014/equipment-categories/heavy-armor"
+    }
+  },
+  {
+    "index": "all-armor",
+    "type": "Armor",
+    "name": "Все доспехи",
+    "classes": [
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/all-armor",
+    "reference": {
+      "index": "armor",
+      "name": "Броня",
+      "url": "/api/2014/equipment-categories/armor"
+    }
+  },
+  {
+    "index": "padded-armor",
+    "type": "Armor",
+    "name": "Пэдд Армор",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/padded-armor",
+    "reference": {
+      "index": "padded-armor",
+      "name": "Пэдд Армор",
+      "url": "/api/2014/equipment/padded-armor"
+    }
+  },
+  {
+    "index": "leather-armor",
+    "type": "Armor",
+    "name": "Кожаная броня",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/leather-armor",
+    "reference": {
+      "index": "leather-armor",
+      "name": "Кожаная броня",
+      "url": "/api/2014/equipment/leather-armor"
+    }
+  },
+  {
+    "index": "studded-leather-armor",
+    "type": "Armor",
+    "name": "Кожаная броня Leather Armor",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/studded-leather-armor",
+    "reference": {
+      "index": "studded-leather-armor",
+      "name": "Кожаная броня Leather Armor",
+      "url": "/api/2014/equipment/studded-leather-armor"
+    }
+  },
+  {
+    "index": "hide-armor",
+    "type": "Armor",
+    "name": "Скрыть доспехи",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/hide-armor",
+    "reference": {
+      "index": "hide-armor",
+      "name": "Скрыть доспехи",
+      "url": "/api/2014/equipment/hide-armor"
+    }
+  },
+  {
+    "index": "chain-shirt",
+    "type": "Armor",
+    "name": "Цепная рубашка",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/chain-shirt",
+    "reference": {
+      "index": "chain-shirt",
+      "name": "Цепная рубашка",
+      "url": "/api/2014/equipment/chain-shirt"
+    }
+  },
+  {
+    "index": "scale-mail",
+    "type": "Armor",
+    "name": "Масштабная почта",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/scale-mail",
+    "reference": {
+      "index": "scale-mail",
+      "name": "Масштабная почта",
+      "url": "/api/2014/equipment/scale-mail"
+    }
+  },
+  {
+    "index": "breastplate",
+    "type": "Armor",
+    "name": "Грудная пластина",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/breastplate",
+    "reference": {
+      "index": "breastplate",
+      "name": "Грудная пластина",
+      "url": "/api/2014/equipment/breastplate"
+    }
+  },
+  {
+    "index": "half-plate-armor",
+    "type": "Armor",
+    "name": "Полупанцирь Armor",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/half-plate-armor",
+    "reference": {
+      "index": "half-plate-armor",
+      "name": "Полупанцирь Armor",
+      "url": "/api/2014/equipment/half-plate-armor"
+    }
+  },
+  {
+    "index": "ring-mail",
+    "type": "Armor",
+    "name": "Кольцевая почта",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/ring-mail",
+    "reference": {
+      "index": "ring-mail",
+      "name": "Кольцевая почта",
+      "url": "/api/2014/equipment/ring-mail"
+    }
+  },
+  {
+    "index": "chain-mail",
+    "type": "Armor",
+    "name": "Цепная почта",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/chain-mail",
+    "reference": {
+      "index": "chain-mail",
+      "name": "Цепная почта",
+      "url": "/api/2014/equipment/chain-mail"
+    }
+  },
+  {
+    "index": "splint-armor",
+    "type": "Armor",
+    "name": "Splint Armor",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/splint-armor",
+    "reference": {
+      "index": "splint-armor",
+      "name": "Splint Armor",
+      "url": "/api/2014/equipment/splint-armor"
+    }
+  },
+  {
+    "index": "plate-armor",
+    "type": "Armor",
+    "name": "Броня плиты",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/plate-armor",
+    "reference": {
+      "index": "plate-armor",
+      "name": "Броня плиты",
+      "url": "/api/2014/equipment/plate-armor"
+    }
+  },
+  {
+    "index": "shields",
+    "type": "Armor",
+    "name": "Щиты",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/shields",
+    "reference": {
+      "index": "shield",
+      "name": "Щит",
+      "url": "/api/2014/equipment/shield"
+    }
+  },
+  {
+    "index": "simple-weapons",
+    "type": "Weapons",
+    "name": "Простое оружие",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "warlock",
+        "name": "Часовой",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/simple-weapons",
+    "reference": {
+      "index": "simple-weapons",
+      "name": "Простое оружие",
+      "url": "/api/2014/equipment-categories/simple-weapons"
+    }
+  },
+  {
+    "index": "martial-weapons",
+    "type": "Weapons",
+    "name": "Боевое оружие",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/martial-weapons",
+    "reference": {
+      "index": "martial-weapons",
+      "name": "Боевое оружие",
+      "url": "/api/2014/equipment-categories/martial-weapons"
+    }
+  },
+  {
+    "index": "clubs",
+    "type": "Weapons",
+    "name": "Клубы",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/clubs",
+    "reference": {
+      "index": "club",
+      "name": "Клуб",
+      "url": "/api/2014/equipment/club"
+    }
+  },
+  {
+    "index": "daggers",
+    "type": "Weapons",
+    "name": "Кинжалы",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/daggers",
+    "reference": {
+      "index": "dagger",
+      "name": "Кинжал",
+      "url": "/api/2014/equipment/dagger"
+    }
+  },
+  {
+    "index": "greatclubs",
+    "type": "Weapons",
+    "name": "Большой клуб",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greatclubs",
+    "reference": {
+      "index": "greatclub",
+      "name": "Большой клуб",
+      "url": "/api/2014/equipment/greatclub"
+    }
+  },
+  {
+    "index": "handaxes",
+    "type": "Weapons",
+    "name": "Рукопожатие",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/handaxes",
+    "reference": {
+      "index": "handaxe",
+      "name": "Рукопожатие",
+      "url": "/api/2014/equipment/handaxe"
+    }
+  },
+  {
+    "index": "javelins",
+    "type": "Weapons",
+    "name": "Джавелины",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/javelins",
+    "reference": {
+      "index": "javelin",
+      "name": "Хавелин",
+      "url": "/api/2014/equipment/javelin"
+    }
+  },
+  {
+    "index": "light-hammers",
+    "type": "Weapons",
+    "name": "Легкие молотки",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/light-hammers",
+    "reference": {
+      "index": "light-hammer",
+      "name": "Легкий молоток",
+      "url": "/api/2014/equipment/light-hammer"
+    }
+  },
+  {
+    "index": "maces",
+    "type": "Weapons",
+    "name": "Маки",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/maces",
+    "reference": {
+      "index": "mace",
+      "name": "Мейс",
+      "url": "/api/2014/equipment/mace"
+    }
+  },
+  {
+    "index": "quarterstaffs",
+    "type": "Weapons",
+    "name": "Квотерстаффы",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/quarterstaffs",
+    "reference": {
+      "index": "quarterstaff",
+      "name": "Квартальный штаб",
+      "url": "/api/2014/equipment/quarterstaff"
+    }
+  },
+  {
+    "index": "sickles",
+    "type": "Weapons",
+    "name": "Серпящие",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/sickles",
+    "reference": {
+      "index": "sickle",
+      "name": "Серп",
+      "url": "/api/2014/equipment/sickle"
+    }
+  },
+  {
+    "index": "spears",
+    "type": "Weapons",
+    "name": "Спирс",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/spears",
+    "reference": {
+      "index": "spear",
+      "name": "Копье",
+      "url": "/api/2014/equipment/spear"
+    }
+  },
+  {
+    "index": "crossbows-light",
+    "type": "Weapons",
+    "name": "Арбалеты, свет",
+    "classes": [
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/crossbows-light",
+    "reference": {
+      "index": "crossbow-light",
+      "name": "Арбалет, свет",
+      "url": "/api/2014/equipment/crossbow-light"
+    }
+  },
+  {
+    "index": "darts",
+    "type": "Weapons",
+    "name": "Дартс",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/darts",
+    "reference": {
+      "index": "dart",
+      "name": "Дарт",
+      "url": "/api/2014/equipment/dart"
+    }
+  },
+  {
+    "index": "shortbows",
+    "type": "Weapons",
+    "name": "Коротышки",
+    "classes": [],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/shortbows",
+    "reference": {
+      "index": "shortbow",
+      "name": "Коротышка",
+      "url": "/api/2014/equipment/shortbow"
+    }
+  },
+  {
+    "index": "slings",
+    "type": "Weapons",
+    "name": "Слингс",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/slings",
+    "reference": {
+      "index": "sling",
+      "name": "Слинг",
+      "url": "/api/2014/equipment/sling"
+    }
+  },
+  {
+    "index": "battleaxes",
+    "type": "Weapons",
+    "name": "Боевые топоры",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/battleaxes",
+    "reference": {
+      "index": "battleaxe",
+      "name": "Батлакс",
+      "url": "/api/2014/equipment/battleaxe"
+    }
+  },
+  {
+    "index": "flails",
+    "type": "Weapons",
+    "name": "Хлопья",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/flails",
+    "reference": {
+      "index": "flail",
+      "name": "Завалить",
+      "url": "/api/2014/equipment/flail"
+    }
+  },
+  {
+    "index": "glaives",
+    "type": "Weapons",
+    "name": "Глейвс",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/glaives",
+    "reference": {
+      "index": "glaive",
+      "name": "Яркий",
+      "url": "/api/2014/equipment/glaive"
+    }
+  },
+  {
+    "index": "greataxes",
+    "type": "Weapons",
+    "name": "Грейтакс",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greataxes",
+    "reference": {
+      "index": "greataxe",
+      "name": "Великий топор",
+      "url": "/api/2014/equipment/greataxe"
+    }
+  },
+  {
+    "index": "greatswords",
+    "type": "Weapons",
+    "name": "Великие мечи",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/greatswords",
+    "reference": {
+      "index": "greatsword",
+      "name": "Великий меч",
+      "url": "/api/2014/equipment/greatsword"
+    }
+  },
+  {
+    "index": "halberds",
+    "type": "Weapons",
+    "name": "Халбердс",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/halberds",
+    "reference": {
+      "index": "halberd",
+      "name": "Халберд",
+      "url": "/api/2014/equipment/halberd"
+    }
+  },
+  {
+    "index": "lances",
+    "type": "Weapons",
+    "name": "Лэнс",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lances",
+    "reference": {
+      "index": "lance",
+      "name": "Лэнс",
+      "url": "/api/2014/equipment/lance"
+    }
+  },
+  {
+    "index": "longswords",
+    "type": "Weapons",
+    "name": "Длинные мечи",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/longswords",
+    "reference": {
+      "index": "longsword",
+      "name": "Длинный меч",
+      "url": "/api/2014/equipment/longsword"
+    }
+  },
+  {
+    "index": "mauls",
+    "type": "Weapons",
+    "name": "Молс",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/mauls",
+    "reference": {
+      "index": "maul",
+      "name": "Мол",
+      "url": "/api/2014/equipment/maul"
+    }
+  },
+  {
+    "index": "morningstars",
+    "type": "Weapons",
+    "name": "Утренние звезды",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/morningstars",
+    "reference": {
+      "index": "morningstar",
+      "name": "Утренняя звезда",
+      "url": "/api/2014/equipment/morningstar"
+    }
+  },
+  {
+    "index": "pikes",
+    "type": "Weapons",
+    "name": "Пайки",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/pikes",
+    "reference": {
+      "index": "pike",
+      "name": "Пайк",
+      "url": "/api/2014/equipment/pike"
+    }
+  },
+  {
+    "index": "rapiers",
+    "type": "Weapons",
+    "name": "Рапиры",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/rapiers",
+    "reference": {
+      "index": "rapier",
+      "name": "Рапира",
+      "url": "/api/2014/equipment/rapier"
+    }
+  },
+  {
+    "index": "scimitars",
+    "type": "Weapons",
+    "name": "Скимитары",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/scimitars",
+    "reference": {
+      "index": "scimitar",
+      "name": "Гимитар",
+      "url": "/api/2014/equipment/scimitar"
+    }
+  },
+  {
+    "index": "shortswords",
+    "type": "Weapons",
+    "name": "Короткие слова",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/shortswords",
+    "reference": {
+      "index": "shortsword",
+      "name": "Короткий меч",
+      "url": "/api/2014/equipment/shortsword"
+    }
+  },
+  {
+    "index": "tridents",
+    "type": "Weapons",
+    "name": "Трезубцы",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/tridents",
+    "reference": {
+      "index": "trident",
+      "name": "Трезубец",
+      "url": "/api/2014/equipment/trident"
+    }
+  },
+  {
+    "index": "war-picks",
+    "type": "Weapons",
+    "name": "Война выбирает",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/war-picks",
+    "reference": {
+      "index": "war-pick",
+      "name": "Выбор войны",
+      "url": "/api/2014/equipment/war-pick"
+    }
+  },
+  {
+    "index": "warhammers",
+    "type": "Weapons",
+    "name": "Уорхаммеры",
+    "classes": [],
+    "races": [
+      {
+        "index": "dwarf",
+        "name": "Карлик",
+        "url": "/api/2014/races/dwarf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/warhammers",
+    "reference": {
+      "index": "warhammer",
+      "name": "Уорхаммер",
+      "url": "/api/2014/equipment/warhammer"
+    }
+  },
+  {
+    "index": "whips",
+    "type": "Weapons",
+    "name": "Кнуты",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/whips",
+    "reference": {
+      "index": "whip",
+      "name": "Кнут",
+      "url": "/api/2014/equipment/whip"
+    }
+  },
+  {
+    "index": "blowguns",
+    "type": "Weapons",
+    "name": "Пистолеты",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/blowguns",
+    "reference": {
+      "index": "blowgun",
+      "name": "Пистолет",
+      "url": "/api/2014/equipment/blowgun"
+    }
+  },
+  {
+    "index": "hand-crossbows",
+    "type": "Weapons",
+    "name": "Ручные арбалеты",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/hand-crossbows",
+    "reference": {
+      "index": "crossbow-hand",
+      "name": "Арбалет, рука",
+      "url": "/api/2014/equipment/crossbow-hand"
+    }
+  },
+  {
+    "index": "crossbows-heavy",
+    "type": "Weapons",
+    "name": "Арбалеты, тяжелые",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/crossbows-heavy",
+    "reference": {
+      "index": "crossbow-heavy",
+      "name": "Арбалет, тяжелый",
+      "url": "/api/2014/equipment/crossbow-heavy"
+    }
+  },
+  {
+    "index": "longbows",
+    "type": "Weapons",
+    "name": "Длинные луки",
+    "classes": [],
+    "races": [
+      {
+        "index": "high-elf",
+        "name": "Высокий Эльф",
+        "url": "/api/2014/subraces/high-elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/longbows",
+    "reference": {
+      "index": "longbow",
+      "name": "Длинный лук",
+      "url": "/api/2014/equipment/longbow"
+    }
+  },
+  {
+    "index": "nets",
+    "type": "Weapons",
+    "name": "Сети",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/nets",
+    "reference": {
+      "index": "net",
+      "name": "Нет",
+      "url": "/api/2014/equipment/net"
+    }
+  },
+  {
+    "index": "alchemists-supplies",
+    "type": "Artisan's Tools",
+    "name": "Поставки алхимика",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/alchemists-supplies",
+    "reference": {
+      "index": "alchemists-supplies",
+      "name": "Поставки алхимика",
+      "url": "/api/2014/equipment/alchemists-supplies"
+    }
+  },
+  {
+    "index": "brewers-supplies",
+    "type": "Artisan's Tools",
+    "name": "Поставки пивоваров",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/brewers-supplies",
+    "reference": {
+      "index": "brewers-supplies",
+      "name": "Поставки пивоваров",
+      "url": "/api/2014/equipment/brewers-supplies"
+    }
+  },
+  {
+    "index": "calligraphers-supplies",
+    "type": "Artisan's Tools",
+    "name": "Поставки каллиграфа",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/calligraphers-supplies",
+    "reference": {
+      "index": "calligraphers-supplies",
+      "name": "Поставки каллиграфа",
+      "url": "/api/2014/equipment/calligraphers-supplies"
+    }
+  },
+  {
+    "index": "carpenters-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Карпентера",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/carpenters-tools",
+    "reference": {
+      "index": "carpenters-tools",
+      "name": "Инструменты Карпентера",
+      "url": "/api/2014/equipment/carpenters-tools"
+    }
+  },
+  {
+    "index": "cartographers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты картографа",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cartographers-tools",
+    "reference": {
+      "index": "cartographers-tools",
+      "name": "Инструменты картографа",
+      "url": "/api/2014/equipment/cartographers-tools"
+    }
+  },
+  {
+    "index": "cobblers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Кобблер",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cobblers-tools",
+    "reference": {
+      "index": "cobblers-tools",
+      "name": "Инструменты Кобблер",
+      "url": "/api/2014/equipment/cobblers-tools"
+    }
+  },
+  {
+    "index": "cooks-utensils",
+    "type": "Artisan's Tools",
+    "name": "Посуда Кука",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/cooks-utensils",
+    "reference": {
+      "index": "cooks-utensils",
+      "name": "Посуда Кука",
+      "url": "/api/2014/equipment/cooks-utensils"
+    }
+  },
+  {
+    "index": "glassblowers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Glassblower",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/glassblowers-tools",
+    "reference": {
+      "index": "glassblowers-tools",
+      "name": "Инструменты Glassblower",
+      "url": "/api/2014/equipment/glassblowers-tools"
+    }
+  },
+  {
+    "index": "jewelers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты ювелира",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/jewelers-tools",
+    "reference": {
+      "index": "jewelers-tools",
+      "name": "Инструменты ювелира",
+      "url": "/api/2014/equipment/jewelers-tools"
+    }
+  },
+  {
+    "index": "leatherworkers-tools",
+    "type": "Artisan's Tools",
+    "name": "Кожаные инструменты",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/leatherworkers-tools",
+    "reference": {
+      "index": "leatherworkers-tools",
+      "name": "Кожаные инструменты",
+      "url": "/api/2014/equipment/leatherworkers-tools"
+    }
+  },
+  {
+    "index": "masons-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Мэйсона",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/masons-tools",
+    "reference": {
+      "index": "masons-tools",
+      "name": "Инструменты Мэйсона",
+      "url": "/api/2014/equipment/masons-tools"
+    }
+  },
+  {
+    "index": "painters-supplies",
+    "type": "Artisan's Tools",
+    "name": "Поставки художника",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/painters-supplies",
+    "reference": {
+      "index": "painters-supplies",
+      "name": "Поставки художника",
+      "url": "/api/2014/equipment/painters-supplies"
+    }
+  },
+  {
+    "index": "potters-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Поттера",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/potters-tools",
+    "reference": {
+      "index": "potters-tools",
+      "name": "Инструменты Поттера",
+      "url": "/api/2014/equipment/potters-tools"
+    }
+  },
+  {
+    "index": "smiths-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Смита",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/smiths-tools",
+    "reference": {
+      "index": "smiths-tools",
+      "name": "Инструменты Смита",
+      "url": "/api/2014/equipment/smiths-tools"
+    }
+  },
+  {
+    "index": "tinkers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Tinker",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/tinkers-tools",
+    "reference": {
+      "index": "tinkers-tools",
+      "name": "Инструменты Tinker",
+      "url": "/api/2014/equipment/tinkers-tools"
+    }
+  },
+  {
+    "index": "weavers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Weaver",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/weavers-tools",
+    "reference": {
+      "index": "weavers-tools",
+      "name": "Инструменты Weaver",
+      "url": "/api/2014/equipment/weavers-tools"
+    }
+  },
+  {
+    "index": "woodcarvers-tools",
+    "type": "Artisan's Tools",
+    "name": "Инструменты Вудкарвера",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/woodcarvers-tools",
+    "reference": {
+      "index": "woodcarvers-tools",
+      "name": "Инструменты Вудкарвера",
+      "url": "/api/2014/equipment/woodcarvers-tools"
+    }
+  },
+  {
+    "index": "disguise-kit",
+    "type": "Artisan's Tools",
+    "name": "Замаскированный комплект",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/disguise-kit",
+    "reference": {
+      "index": "disguise-kit",
+      "name": "Замаскированный комплект",
+      "url": "/api/2014/equipment/disguise-kit"
+    }
+  },
+  {
+    "index": "forgery-kit",
+    "type": "Artisan's Tools",
+    "name": "Кит для подделки",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/forgery-kit",
+    "reference": {
+      "index": "forgery-kit",
+      "name": "Кит для подделки",
+      "url": "/api/2014/equipment/forgery-kit"
+    }
+  },
+  {
+    "index": "dice-set",
+    "type": "Gaming Sets",
+    "name": "Кофейный набор",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/dice-set",
+    "reference": {
+      "index": "dice-set",
+      "name": "Кофейный набор",
+      "url": "/api/2014/equipment/dice-set"
+    }
+  },
+  {
+    "index": "playing-card-set",
+    "type": "Gaming Sets",
+    "name": "Игровая карта Настройка",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/playing-card-set",
+    "reference": {
+      "index": "playing-card-set",
+      "name": "Игровая карта Настройка",
+      "url": "/api/2014/equipment/playing-card-set"
+    }
+  },
+  {
+    "index": "bagpipes",
+    "type": "Musical Instruments",
+    "name": "Багпайпы",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/bagpipes",
+    "reference": {
+      "index": "bagpipes",
+      "name": "Багпайпы",
+      "url": "/api/2014/equipment/bagpipes"
+    }
+  },
+  {
+    "index": "drum",
+    "type": "Musical Instruments",
+    "name": "Барабан",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/drum",
+    "reference": {
+      "index": "drum",
+      "name": "Барабан",
+      "url": "/api/2014/equipment/drum"
+    }
+  },
+  {
+    "index": "dulcimer",
+    "type": "Musical Instruments",
+    "name": "Дульцимер",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/dulcimer",
+    "reference": {
+      "index": "dulcimer",
+      "name": "Дульцимер",
+      "url": "/api/2014/equipment/dulcimer"
+    }
+  },
+  {
+    "index": "flute",
+    "type": "Musical Instruments",
+    "name": "Флейта",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/flute",
+    "reference": {
+      "index": "flute",
+      "name": "Флейта",
+      "url": "/api/2014/equipment/flute"
+    }
+  },
+  {
+    "index": "lute",
+    "type": "Musical Instruments",
+    "name": "Люте",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lute",
+    "reference": {
+      "index": "lute",
+      "name": "Люте",
+      "url": "/api/2014/equipment/lute"
+    }
+  },
+  {
+    "index": "lyre",
+    "type": "Musical Instruments",
+    "name": "Лира",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/lyre",
+    "reference": {
+      "index": "lyre",
+      "name": "Лира",
+      "url": "/api/2014/equipment/lyre"
+    }
+  },
+  {
+    "index": "horn",
+    "type": "Musical Instruments",
+    "name": "Рог",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/horn",
+    "reference": {
+      "index": "horn",
+      "name": "Рог",
+      "url": "/api/2014/equipment/horn"
+    }
+  },
+  {
+    "index": "pan-flute",
+    "type": "Musical Instruments",
+    "name": "Пан флейта",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/pan-flute",
+    "reference": {
+      "index": "pan-flute",
+      "name": "Пан флейта",
+      "url": "/api/2014/equipment/pan-flute"
+    }
+  },
+  {
+    "index": "shawm",
+    "type": "Musical Instruments",
+    "name": "Шоу",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/shawm",
+    "reference": {
+      "index": "shawm",
+      "name": "Шоу",
+      "url": "/api/2014/equipment/shawm"
+    }
+  },
+  {
+    "index": "viol",
+    "type": "Musical Instruments",
+    "name": "Скрипка",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/viol",
+    "reference": {
+      "index": "viol",
+      "name": "Скрипка",
+      "url": "/api/2014/equipment/viol"
+    }
+  },
+  {
+    "index": "herbalism-kit",
+    "type": "Other",
+    "name": "Набор трав",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/herbalism-kit",
+    "reference": {
+      "index": "herbalism-kit",
+      "name": "Набор трав",
+      "url": "/api/2014/equipment/herbalism-kit"
+    }
+  },
+  {
+    "index": "navigators-tools",
+    "type": "Other",
+    "name": "Инструменты навигатора",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/navigators-tools",
+    "reference": {
+      "index": "navigators-tools",
+      "name": "Инструменты навигатора",
+      "url": "/api/2014/equipment/navigators-tools"
+    }
+  },
+  {
+    "index": "poisoners-kit",
+    "type": "Other",
+    "name": "Кошелек отравителя",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/poisoners-kit",
+    "reference": {
+      "index": "poisoners-kit",
+      "name": "Кошелек отравителя",
+      "url": "/api/2014/equipment/poisoners-kit"
+    }
+  },
+  {
+    "index": "thieves-tools",
+    "type": "Other",
+    "name": "Инструменты воров",
+    "classes": [
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/thieves-tools",
+    "reference": {
+      "index": "thieves-tools",
+      "name": "Инструменты воров",
+      "url": "/api/2014/equipment/thieves-tools"
+    }
+  },
+  {
+    "index": "land-vehicles",
+    "type": "Vehicles",
+    "name": "Наземные транспортные средства",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/land-vehicles",
+    "reference": {
+      "index": "land-vehicles",
+      "name": "Наземные транспортные средства",
+      "url": "/api/2014/equipment-categories/land-vehicles"
+    }
+  },
+  {
+    "index": "water-vehicles",
+    "type": "Vehicles",
+    "name": "Водные транспортные средства",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/water-vehicles",
+    "reference": {
+      "index": "waterborne-vehicles",
+      "name": "Водные транспортные средства",
+      "url": "/api/2014/equipment-categories/waterborne-vehicles"
+    }
+  },
+  {
+    "index": "saving-throw-str",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: STR",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-str",
+    "reference": {
+      "index": "str",
+      "name": "СТР",
+      "url": "/api/2014/ability-scores/str"
+    }
+  },
+  {
+    "index": "saving-throw-dex",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: DEX",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "monk",
+        "name": "Монах",
+        "url": "/api/2014/classes/monk"
+      },
+      {
+        "index": "ranger",
+        "name": "Рейнджер",
+        "url": "/api/2014/classes/ranger"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-dex",
+    "reference": {
+      "index": "dex",
+      "name": "ДЕКС",
+      "url": "/api/2014/ability-scores/dex"
+    }
+  },
+  {
+    "index": "saving-throw-con",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: CON",
+    "classes": [
+      {
+        "index": "barbarian",
+        "name": "Варвар",
+        "url": "/api/2014/classes/barbarian"
+      },
+      {
+        "index": "fighter",
+        "name": "Боец",
+        "url": "/api/2014/classes/fighter"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-con",
+    "reference": {
+      "index": "con",
+      "name": "КОН",
+      "url": "/api/2014/ability-scores/con"
+    }
+  },
+  {
+    "index": "saving-throw-int",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: INT",
+    "classes": [
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "rogue",
+        "name": "Изгой",
+        "url": "/api/2014/classes/rogue"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-int",
+    "reference": {
+      "index": "int",
+      "name": "ИНТ",
+      "url": "/api/2014/ability-scores/int"
+    }
+  },
+  {
+    "index": "saving-throw-wis",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: WIS",
+    "classes": [
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "druid",
+        "name": "Друид",
+        "url": "/api/2014/classes/druid"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "warlock",
+        "name": "Часовой",
+        "url": "/api/2014/classes/warlock"
+      },
+      {
+        "index": "wizard",
+        "name": "Волшебник",
+        "url": "/api/2014/classes/wizard"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-wis",
+    "reference": {
+      "index": "wis",
+      "name": "МИС",
+      "url": "/api/2014/ability-scores/wis"
+    }
+  },
+  {
+    "index": "saving-throw-cha",
+    "type": "Saving Throws",
+    "name": "Скачать игру Saving Throw: CHA",
+    "classes": [
+      {
+        "index": "bard",
+        "name": "Бард",
+        "url": "/api/2014/classes/bard"
+      },
+      {
+        "index": "cleric",
+        "name": "Духовный",
+        "url": "/api/2014/classes/cleric"
+      },
+      {
+        "index": "paladin",
+        "name": "Паладин",
+        "url": "/api/2014/classes/paladin"
+      },
+      {
+        "index": "sorcerer",
+        "name": "Колдун",
+        "url": "/api/2014/classes/sorcerer"
+      },
+      {
+        "index": "warlock",
+        "name": "Часовой",
+        "url": "/api/2014/classes/warlock"
+      }
+    ],
+    "races": [],
+    "url": "/api/2014/proficiencies/saving-throw-cha",
+    "reference": {
+      "index": "cha",
+      "name": "ЧА",
+      "url": "/api/2014/ability-scores/cha"
+    }
+  },
+  {
+    "index": "skill-acrobatics",
+    "type": "Skills",
+    "name": "Оригинальное название: Acrobatics",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-acrobatics",
+    "reference": {
+      "index": "acrobatics",
+      "name": "Акробатика",
+      "url": "/api/2014/skills/acrobatics"
+    }
+  },
+  {
+    "index": "skill-animal-handling",
+    "type": "Skills",
+    "name": "Оригинальное название: Animal Handling",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-animal-handling",
+    "reference": {
+      "index": "animal-handling",
+      "name": "Обращение с животными",
+      "url": "/api/2014/skills/animal-handling"
+    }
+  },
+  {
+    "index": "skill-arcana",
+    "type": "Skills",
+    "name": "Навыки: Arcana",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-arcana",
+    "reference": {
+      "index": "arcana",
+      "name": "Арканья",
+      "url": "/api/2014/skills/arcana"
+    }
+  },
+  {
+    "index": "skill-athletics",
+    "type": "Skills",
+    "name": "Навыки: Легкая атлетика",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-athletics",
+    "reference": {
+      "index": "athletics",
+      "name": "Атлетика",
+      "url": "/api/2014/skills/athletics"
+    }
+  },
+  {
+    "index": "skill-deception",
+    "type": "Skills",
+    "name": "Навыки: обман",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-deception",
+    "reference": {
+      "index": "deception",
+      "name": "Обман",
+      "url": "/api/2014/skills/deception"
+    }
+  },
+  {
+    "index": "skill-history",
+    "type": "Skills",
+    "name": "Навыки: история",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-history",
+    "reference": {
+      "index": "history",
+      "name": "История",
+      "url": "/api/2014/skills/history"
+    }
+  },
+  {
+    "index": "skill-insight",
+    "type": "Skills",
+    "name": "Умение: Insight",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-insight",
+    "reference": {
+      "index": "insight",
+      "name": "Проницательность",
+      "url": "/api/2014/skills/insight"
+    }
+  },
+  {
+    "index": "skill-intimidation",
+    "type": "Skills",
+    "name": "Умение: запугивание",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-intimidation",
+    "reference": {
+      "index": "intimidation",
+      "name": "Запугивание",
+      "url": "/api/2014/skills/intimidation"
+    }
+  },
+  {
+    "index": "skill-investigation",
+    "type": "Skills",
+    "name": "Навыки: Расследование",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-investigation",
+    "reference": {
+      "index": "investigation",
+      "name": "Расследование",
+      "url": "/api/2014/skills/investigation"
+    }
+  },
+  {
+    "index": "skill-medicine",
+    "type": "Skills",
+    "name": "Навыки: медицина",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-medicine",
+    "reference": {
+      "index": "medicine",
+      "name": "Медицина",
+      "url": "/api/2014/skills/medicine"
+    }
+  },
+  {
+    "index": "skill-nature",
+    "type": "Skills",
+    "name": "Навыки: Природа",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-nature",
+    "reference": {
+      "index": "nature",
+      "name": "Природа",
+      "url": "/api/2014/skills/nature"
+    }
+  },
+  {
+    "index": "skill-perception",
+    "type": "Skills",
+    "name": "Умение: восприятие",
+    "classes": [],
+    "races": [
+      {
+        "index": "elf",
+        "name": "Эльф",
+        "url": "/api/2014/races/elf"
+      }
+    ],
+    "url": "/api/2014/proficiencies/skill-perception",
+    "reference": {
+      "index": "perception",
+      "name": "Восприятие",
+      "url": "/api/2014/skills/perception"
+    }
+  },
+  {
+    "index": "skill-performance",
+    "type": "Skills",
+    "name": "Навыки: производительность",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-performance",
+    "reference": {
+      "index": "performance",
+      "name": "Выступление",
+      "url": "/api/2014/skills/performance"
+    }
+  },
+  {
+    "index": "skill-persuasion",
+    "type": "Skills",
+    "name": "Умение: убеждение",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-persuasion",
+    "reference": {
+      "index": "persuasion",
+      "name": "Убеждение",
+      "url": "/api/2014/skills/persuasion"
+    }
+  },
+  {
+    "index": "skill-religion",
+    "type": "Skills",
+    "name": "Навыки: религия",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-religion",
+    "reference": {
+      "index": "religion",
+      "name": "Религия",
+      "url": "/api/2014/skills/religion"
+    }
+  },
+  {
+    "index": "skill-sleight-of-hand",
+    "type": "Skills",
+    "name": "Оригинальное название: Sleight of Hand",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-sleight-of-hand",
+    "reference": {
+      "index": "sleight-of-hand",
+      "name": "Блеск руки",
+      "url": "/api/2014/skills/sleight-of-hand"
+    }
+  },
+  {
+    "index": "skill-stealth",
+    "type": "Skills",
+    "name": "Оригинальное название: Stealth",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-stealth",
+    "reference": {
+      "index": "stealth",
+      "name": "Скрытность",
+      "url": "/api/2014/skills/stealth"
+    }
+  },
+  {
+    "index": "skill-survival",
+    "type": "Skills",
+    "name": "Навыки: выживание",
+    "classes": [],
+    "races": [],
+    "url": "/api/2014/proficiencies/skill-survival",
+    "reference": {
+      "index": "survival",
+      "name": "Выживание",
+      "url": "/api/2014/skills/survival"
+    }
+  }
+]
