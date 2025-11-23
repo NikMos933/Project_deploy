@@ -15,9 +15,7 @@ router.post('/register', async (req, res) => {
   try {
     console.log('\n=== ПОПЫТКА РЕГИСТРАЦИИ ===');
     console.log('body:', req.body);
-
     const { username, password, passwordConfirm } = req.body;
-
     console.log('Параметры:');
     console.log('  username:', username);
     console.log('  password:', password ? 'передан' : 'НЕ передан');
@@ -26,24 +24,24 @@ router.post('/register', async (req, res) => {
     // Валидация
     if (!username || !password || !passwordConfirm) {
       console.log('❌ Ошибка: Отсутствуют обязательные поля');
-      return res.status(400).json({ error: 'Все поля обязательны' });
+      return res.status(400).json({ message: 'Все поля обязательны' });
     }
 
     console.log('✓ Валидация пройдена');
 
     if (password !== passwordConfirm) {
       console.log('❌ Ошибка: Пароли не совпадают');
-      return res.status(400).json({ error: 'Пароли не совпадают' });
+      return res.status(400).json({ message: 'Пароли не совпадают' });
     }
 
     if (password.length < 6) {
       console.log('❌ Ошибка: Пароль слишком короткий');
-      return res.status(400).json({ error: 'Пароль должен быть минимум 6 символов' });
+      return res.status(400).json({ message: 'Пароль должен быть минимум 6 символов' });
     }
 
     if (username.length < 3) {
       console.log('❌ Ошибка: Username слишком короткий');
-      return res.status(400).json({ error: 'Username должен быть минимум 3 символа' });
+      return res.status(400).json({ message: 'Username должен быть минимум 3 символа' });
     }
 
     console.log('✓ Все проверки прошли');
@@ -51,16 +49,15 @@ router.post('/register', async (req, res) => {
 
     // Проверка существования пользователя
     const existingUsername = await User.findByUsername(username);
-
     if (existingUsername) {
       console.log('❌ Ошибка: Username уже существует');
-      return res.status(409).json({ error: 'Username уже существует' });
+      return res.status(409).json({ message: 'Username уже существует' });
     }
 
     console.log('✓ Username уникален');
     console.log('🔐 Создаю пользователя...');
 
-    // Создание пользователя (БЕЗ email!)
+    // Создание пользователя
     const user = await User.create(username, password);
     console.log('✓ Пользователь создан:', user);
 
@@ -70,7 +67,6 @@ router.post('/register', async (req, res) => {
       SECRET,
       { expiresIn: '7d' }
     );
-
     console.log('✓ Токен создан');
     console.log('=== РЕГИСТРАЦИЯ УСПЕШНА ===\n');
 
@@ -87,8 +83,7 @@ router.post('/register', async (req, res) => {
     console.error('Сообщение:', error.message);
     console.error('Stack:', error.stack);
     console.error('=================================\n');
-
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ message: error.message });
   }
 });
 
@@ -103,17 +98,16 @@ router.post('/login', async (req, res) => {
 
     // Валидация
     if (!username || !password) {
-      return res.status(400).json({ error: 'Username и пароль обязательны' });
+      return res.status(400).json({ message: 'Username и пароль обязательны' });
     }
 
     console.log('🔐 Проверяю пароль...');
 
     // Проверка пароля
     const user = await User.verifyPassword(username, password);
-
     if (!user) {
       console.log('❌ Неверный username или пароль');
-      return res.status(401).json({ error: 'Неверный username или пароль' });
+      return res.status(401).json({ message: 'Неверный username или пароль' });
     }
 
     console.log('✓ Пароль верный');
@@ -124,7 +118,6 @@ router.post('/login', async (req, res) => {
       SECRET,
       { expiresIn: '7d' }
     );
-
     console.log('✓ Логин успешен\n');
 
     res.json({
@@ -137,7 +130,40 @@ router.post('/login', async (req, res) => {
     });
   } catch (error) {
     console.error('❌ ОШИБКА ЛОГИНА:', error.message);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ message: error.message });
+  }
+});
+
+/**
+ * GET /api/auth/verify
+ * ✅ НОВЫЙ РОУТ - Проверка токена и восстановление сессии
+ */
+router.get('/verify', authenticateToken, async (req, res) => {
+  try {
+    console.log('\n=== ПРОВЕРКА ТОКЕНА ===');
+    const userId = req.user.userId; // Из JWT токена через middleware
+
+    console.log('🔍 Ищу пользователя с ID:', userId);
+    
+    const user = await User.findById(userId);
+    
+    if (!user) {
+      console.log('❌ Пользователь не найден');
+      return res.status(404).json({ message: 'Пользователь не найден' });
+    }
+
+    console.log('✓ Токен валиден, пользователь:', user.username);
+    console.log('=== ПРОВЕРКА УСПЕШНА ===\n');
+
+    res.json({ 
+      user: {
+        id: user.id,
+        username: user.username
+      }
+    });
+  } catch (error) {
+    console.error('❌ ОШИБКА ПРОВЕРКИ ТОКЕНА:', error.message);
+    res.status(500).json({ message: error.message });
   }
 });
 
@@ -148,14 +174,12 @@ router.post('/login', async (req, res) => {
 router.get('/me', authenticateToken, async (req, res) => {
   try {
     const user = await User.findById(req.user.userId);
-
     if (!user) {
-      return res.status(404).json({ error: 'Пользователь не найден' });
+      return res.status(404).json({ message: 'Пользователь не найден' });
     }
-
     res.json({ user });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ message: error.message });
   }
 });
 

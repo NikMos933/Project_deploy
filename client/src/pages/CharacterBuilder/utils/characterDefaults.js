@@ -4,56 +4,79 @@
  */
 
 /**
- * Список классов D&D 5e
+ * Шаблон персонажа по умолчанию
  */
-export const classes = [
-  'Воин',
-  'Паладин',
-  'Рейнджер',
-  'Рогу',
-  'Маг',
-  'Жрец',
-  'Друид',
-  'Чёрный страж',
-  'Монах',
-  'Колдун',
-  'Сорсерер',
-  'Бард'
-];
+export const defaultCharacter = {
+  // === БАЗОВАЯ ИНФОРМАЦИЯ ===
+  name: '',
+  classIndex: '',
+  race: '',
+  background: '',
+  alignment: '',
+  level: 1,
+  experience: 0,
+
+  // === ОСНОВНЫЕ ХАРАКТЕРИСТИКИ ===
+  abilityScores: {
+    str: 10,
+    dex: 10,
+    con: 10,
+    int: 10,
+    wis: 10,
+    cha: 10
+  },
+
+  // === БОЕВЫЕ ХАРАКТЕРИСТИКИ ===
+  armorClass: 10,
+  initiative: 0,
+  speed: 30,
+
+  // === ЗДОРОВЬЕ ===
+  maxHp: 10,
+  hitPoints: 10,
+  temporaryHp: 0,
+
+  // === НАВЫКИ ===
+  selectedSkills: [],
+
+  // === ВЛАДЕНИЯ И ЯЗЫКИ ===
+  proficiencies: '',
+  languages: '',
+
+  // === АТАКИ ===
+  attacks: [],
+
+  // === ЗАКЛИНАНИЯ ===
+  spells: [],
+  cantrips: [],
+  spellSlots: {
+    level1: 0,
+    level2: 0,
+    level3: 0,
+    level4: 0,
+    level5: 0,
+    level6: 0,
+    level7: 0,
+    level8: 0,
+    level9: 0
+  },
+
+  // === СНАРЯЖЕНИЕ ===
+  equipment: [],
+
+  // === ЛИЧНОСТЬ ===
+  personality: {
+    traits: '',
+    ideals: '',
+    bonds: '',
+    flaws: '',
+    appearance: '',
+    backstory: ''
+  }
+};
 
 /**
- * Список рас D&D 5e
- */
-export const races = [
-  'Человек',
-  'Эльф',
-  'Дварф',
-  'Полуорк',
-  'Полуэльф',
-  'Гномик',
-  'Полулинг',
-  'Тифлинг',
-  'Драконорождённый',
-  'Гноллоид'
-];
-
-/**
- * Список мировоззрений D&D 5e
- */
-export const alignments = [
-  'Законный Добрый',
-  'Нейтральный Добрый',
-  'Хаотичный Добрый',
-  'Законный Нейтральный',
-  'Истинный Нейтральный',
-  'Хаотичный Нейтральный',
-  'Законный Злой',
-  'Нейтральный Злой',
-  'Хаотичный Злой'
-];
-
-/**
- * Список всех навыков D&D 5e с привязкой к характеристикам
+ * Список навыков D&D 5e с привязкой к характеристикам
  */
 export const skillsList = [
   { key: 'acrobatics', label: 'Акробатика', ability: 'dexterity' },
@@ -75,115 +98,6 @@ export const skillsList = [
   { key: 'stealth', label: 'Скрытность', ability: 'dexterity' },
   { key: 'survival', label: 'Выживание', ability: 'wisdom' }
 ];
-
-/**
- * Шаблон персонажа по умолчанию
- */
-export const defaultCharacter = {
-  // === БАЗОВАЯ ИНФОРМАЦИЯ ===
-  name: '',
-  class: 'Воин',
-  race: 'Человек',
-  background: '',
-  alignment: 'Нейтральный',
-  level: 1,
-  experiencePoints: 0,
-  playerName: '',
-
-  // === ОСНОВНЫЕ ХАРАКТЕРИСТИКИ ===
-  strength: 10,
-  dexterity: 10,
-  constitution: 10,
-  intelligence: 10,
-  wisdom: 10,
-  charisma: 10,
-
-  // === БОЕВЫЕ ХАРАКТЕРИСТИКИ ===
-  armorClass: 10,
-  initiative: 0,
-  speed: 30,
-  proficiencyBonus: 2,
-
-  // === ЗДОРОВЬЕ ===
-  maxHp: 10,
-  currentHp: 10,
-  temporaryHp: 0,
-
-  // === НАВЫКИ ===
-  skills: {
-    acrobatics: { proficient: false, value: 0 },
-    animalHandling: { proficient: false, value: 0 },
-    arcana: { proficient: false, value: 0 },
-    athletics: { proficient: false, value: 0 },
-    deception: { proficient: false, value: 0 },
-    history: { proficient: false, value: 0 },
-    insight: { proficient: false, value: 0 },
-    intimidation: { proficient: false, value: 0 },
-    investigation: { proficient: false, value: 0 },
-    medicine: { proficient: false, value: 0 },
-    nature: { proficient: false, value: 0 },
-    perception: { proficient: false, value: 0 },
-    performance: { proficient: false, value: 0 },
-    persuasion: { proficient: false, value: 0 },
-    religion: { proficient: false, value: 0 },
-    sleightOfHand: { proficient: false, value: 0 },
-    stealth: { proficient: false, value: 0 },
-    survival: { proficient: false, value: 0 }
-  },
-
-  // === ВЛАДЕНИЯ И ЯЗЫКИ ===
-  proficiencies: '',
-  languages: '',
-
-  // === АТАКИ ===
-  attacks: [
-    { name: '', bonus: '', damage: '', type: '' }
-  ],
-
-  // === ЗАКЛИНАНИЯ ===
-  spells: [
-    { name: '', level: '', school: '', prepared: false }
-  ],
-  spellModifier: '+0',
-  spellDC: 10,
-
-  // === СНАРЯЖЕНИЕ ===
-  equipment: [
-    { name: '', quantity: '', weight: '' }
-  ],
-
-  // === СПОСОБНОСТИ ===
-  abilities: [
-    { name: '', description: '' }
-  ],
-
-  // === ЛИЧНОСТЬ ===
-  traits: '',
-  ideals: '',
-  bonds: '',
-  flaws: '',
-
-  // === ВНЕШНОСТЬ ===
-  age: '',
-  height: '',
-  weight: '',
-  eyes: '',
-  skin: '',
-  hair: '',
-
-  // === ОПИСАНИЕ ===
-  appearance: '',
-  backstory: '',
-  alliesOrganizations: '',
-  treasures: '',
-  features: '',
-
-  // === СПАСБРОСКИ ПРОТИВ СМЕРТИ ===
-  deathSaves: {
-    successes: 0,
-    failures: 0
-  }
-};
 
 /**
  * Школы магии D&D 5e
@@ -246,95 +160,127 @@ export const abilityArrayExamples = {
  */
 export const classTemplates = {
   'Воин': {
-    strength: 15,
-    dexterity: 10,
-    constitution: 14,
-    intelligence: 8,
-    wisdom: 11,
-    charisma: 10
+    str: 15,
+    dex: 10,
+    con: 14,
+    int: 8,
+    wis: 11,
+    cha: 10
   },
   'Маг': {
-    strength: 8,
-    dexterity: 10,
-    constitution: 13,
-    intelligence: 16,
-    wisdom: 11,
-    charisma: 10
+    str: 8,
+    dex: 10,
+    con: 13,
+    int: 16,
+    wis: 11,
+    cha: 10
   },
   'Рейнджер': {
-    strength: 13,
-    dexterity: 15,
-    constitution: 12,
-    intelligence: 10,
-    wisdom: 14,
-    charisma: 8
+    str: 13,
+    dex: 15,
+    con: 12,
+    int: 10,
+    wis: 14,
+    cha: 8
   },
   'Рогу': {
-    strength: 8,
-    dexterity: 16,
-    constitution: 12,
-    intelligence: 14,
-    wisdom: 11,
-    charisma: 10
+    str: 8,
+    dex: 16,
+    con: 12,
+    int: 14,
+    wis: 11,
+    cha: 10
   },
   'Жрец': {
-    strength: 10,
-    dexterity: 10,
-    constitution: 12,
-    intelligence: 10,
-    wisdom: 16,
-    charisma: 13
+    str: 10,
+    dex: 10,
+    con: 12,
+    int: 10,
+    wis: 16,
+    cha: 13
   },
   'Друид': {
-    strength: 10,
-    dexterity: 10,
-    constitution: 13,
-    intelligence: 11,
-    wisdom: 16,
-    charisma: 11
+    str: 10,
+    dex: 10,
+    con: 13,
+    int: 11,
+    wis: 16,
+    cha: 11
   },
   'Бард': {
-    strength: 8,
-    dexterity: 13,
-    constitution: 11,
-    intelligence: 12,
-    wisdom: 10,
-    charisma: 16
+    str: 8,
+    dex: 13,
+    con: 11,
+    int: 12,
+    wis: 10,
+    cha: 16
   },
   'Монах': {
-    strength: 10,
-    dexterity: 16,
-    constitution: 12,
-    intelligence: 11,
-    wisdom: 14,
-    charisma: 8
+    str: 10,
+    dex: 16,
+    con: 12,
+    int: 11,
+    wis: 14,
+    cha: 8
+  },
+  'Паладин': {
+    str: 15,
+    dex: 10,
+    con: 13,
+    int: 10,
+    wis: 11,
+    cha: 14
+  },
+  'Колдун': {
+    str: 8,
+    dex: 10,
+    con: 13,
+    int: 12,
+    wis: 11,
+    cha: 16
+  },
+  'Сорцерер': {
+    str: 8,
+    dex: 12,
+    con: 14,
+    int: 10,
+    wis: 11,
+    cha: 16
   }
 };
 
 /**
- * Соответствие модификаторов спасбросков для разных классов
+ * Соответствие спасбросков для разных классов
  */
 export const savingThrowsByClass = {
-  'Воин': ['strength', 'constitution'],
-  'Маг': ['intelligence', 'wisdom'],
-  'Рейнджер': ['strength', 'dexterity'],
-  'Рогу': ['dexterity', 'intelligence'],
-  'Жрец': ['wisdom', 'charisma'],
-  'Друид': ['intelligence', 'wisdom'],
-  'Бард': ['dexterity', 'charisma'],
-  'Монах': ['strength', 'dexterity']
+  'Воин': ['Сила', 'Выносливость'],
+  'Маг': ['Интеллект', 'Мудрость'],
+  'Рейнджер': ['Сила', 'Ловкость'],
+  'Рогу': ['Ловкость', 'Интеллект'],
+  'Жрец': ['Мудрость', 'Харизма'],
+  'Друид': ['Интеллект', 'Мудрость'],
+  'Бард': ['Ловкость', 'Харизма'],
+  'Монах': ['Сила', 'Ловкость'],
+  'Паладин': ['Сила', 'Харизма'],
+  'Колдун': ['Мудрость', 'Харизма'],
+  'Сорцерер': ['Выносливость', 'Харизма']
 };
 
 /**
- * Здоровье по классам и уровню (для быстрого расчёта)
- * { class: { level: hp } }
+ * Здоровье по классам (за первый уровень)
  */
-export const hpByClassLevel = {
-  'Воин': { 1: 12, 2: 19, 3: 26, 4: 33, 5: 40 },
-  'Маг': { 1: 6, 2: 10, 3: 14, 4: 18, 5: 22 },
-  'Рейнджер': { 1: 10, 2: 16, 3: 22, 4: 28, 5: 34 },
-  'Жрец': { 1: 8, 2: 14, 3: 20, 4: 26, 5: 32 },
-  'Бард': { 1: 8, 2: 14, 3: 20, 4: 26, 5: 32 }
+export const hpByClass = {
+  'Воин': 12,
+  'Паладин': 10,
+  'Рейнджер': 10,
+  'Рогу': 8,
+  'Маг': 6,
+  'Жрец': 8,
+  'Друид': 8,
+  'Монах': 8,
+  'Колдун': 6,
+  'Сорцерер': 6,
+  'Бард': 8
 };
 
 /**
@@ -360,6 +306,16 @@ export const defaultEquipmentByClass = {
     { name: 'Короткий меч', quantity: 2, weight: 4 },
     { name: 'Арбалет', quantity: 1, weight: 3 },
     { name: 'Кожаная броня', quantity: 1, weight: 10 }
+  ],
+  'Жрец': [
+    { name: 'Булава', quantity: 1, weight: 4 },
+    { name: 'Щит', quantity: 1, weight: 6 },
+    { name: 'Пластинчатая броня', quantity: 1, weight: 65 }
+  ],
+  'Бард': [
+    { name: 'Рапира', quantity: 1, weight: 2 },
+    { name: 'Лютня', quantity: 1, weight: 1 },
+    { name: 'Кожаная броня', quantity: 1, weight: 10 }
   ]
 };
 
@@ -379,61 +335,16 @@ export const difficultyClasses = {
  * Уровни опыта для повышения уровня
  */
 export const experienceForLevel = [
-  0,      // уровень 1
-  300,    // уровень 2
-  900,    // уровень 3
-  2700,   // уровень 4
-  6500,   // уровень 5
-  14000,  // уровень 6
-  23000,  // уровень 7
-  34000,  // уровень 8
-  48000,  // уровень 9
-  64000,  // уровень 10
-  85000,  // уровень 11
-  100000, // уровень 12
-  120000, // уровень 13
-  140000, // уровень 14
-  165000, // уровень 15
-  195000, // уровень 16
-  225000, // уровень 17
-  265000, // уровень 18
-  305000, // уровень 19
-  355000  // уровень 20
+  0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000,
+  85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000
 ];
 
 /**
- * Получение уровня по опыту
- * @param {number} xp - количество опыта
- * @returns {number} уровень (1-20)
- */
-export const getLevelFromXP = (xp) => {
-  for (let i = experienceForLevel.length - 1; i >= 0; i--) {
-    if (xp >= experienceForLevel[i]) {
-      return i + 1;
-    }
-  }
-  return 1;
-};
-
-/**
- * Получение нужного опыта до следующего уровня
+ * Получение нужного опыта для следующего уровня
  * @param {number} currentLevel - текущий уровень
  * @returns {number} опыт нужный для следующего уровня
  */
 export const getXPForNextLevel = (currentLevel) => {
   if (currentLevel >= 20) return 0;
-  return experienceForLevel[currentLevel];
-};
-
-/**
- * Получение бонуса владения по уровню
- * @param {number} level - уровень персонажа
- * @returns {number} бонус владения
- */
-export const getProficiencyBonus = (level) => {
-  if (level < 5) return 2;
-  if (level < 9) return 3;
-  if (level < 13) return 4;
-  if (level < 17) return 5;
-  return 6;
+  return experienceForLevel[currentLevel] || 0;
 };

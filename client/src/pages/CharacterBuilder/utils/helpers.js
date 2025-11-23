@@ -53,6 +53,7 @@ export const calculatePassiveAbility = (abilityModifier, proficiency = 0) => {
  * @returns {number} общий вес в фунтах
  */
 export const calculateTotalWeight = (equipment) => {
+  if (!Array.isArray(equipment)) return 0;
   return equipment.reduce((total, item) => {
     const weight = parseFloat(item.weight) || 0;
     const quantity = parseInt(item.quantity) || 1;
@@ -69,6 +70,38 @@ export const poundsToKg = (pounds) => {
   return (pounds * 0.453592).toFixed(2);
 };
 
+/**
+ * Получение бонуса владения по уровню
+ * @param {number} level - уровень персонажа (1-20)
+ * @returns {number} бонус владения (+2 до +6)
+ */
+export const getProficiencyBonus = (level) => {
+  if (level < 5) return 2;
+  if (level < 9) return 3;
+  if (level < 13) return 4;
+  if (level < 17) return 5;
+  return 6;
+};
+
+/**
+ * Получение уровня по опыту
+ * @param {number} xp - количество опыта
+ * @returns {number} уровень (1-20)
+ */
+export const getLevelFromXP = (xp) => {
+  const experienceThresholds = [
+    0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000,
+    85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000
+  ];
+  
+  for (let i = experienceThresholds.length - 1; i >= 0; i--) {
+    if (xp >= experienceThresholds[i]) {
+      return i + 1;
+    }
+  }
+  return 1;
+};
+
 // === РАБОТА С ФАЙЛАМИ ===
 
 /**
@@ -78,26 +111,22 @@ export const poundsToKg = (pounds) => {
  */
 export const downloadCharacterJSON = (character, filename = null) => {
   const finalFilename = filename || `${character.name || 'character'}.json`;
-  
   const json = JSON.stringify(character, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  
   const link = document.createElement('a');
   link.href = url;
   link.download = finalFilename;
-  
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  
   URL.revokeObjectURL(url);
 };
 
 /**
  * Загрузка персонажа из JSON файла
  * @param {File} file - файл для загрузки
- * @returns {Promise<Object>} промис с данными персонажа
+ * @returns {Promise} промис с данными персонажа
  */
 export const loadCharacterJSON = (file) => {
   return new Promise((resolve, reject) => {
@@ -106,38 +135,26 @@ export const loadCharacterJSON = (file) => {
       return;
     }
 
-    // Проверка расширения файла
     if (!file.name.endsWith('.json')) {
       reject(new Error('Пожалуйста, выберите JSON файл'));
       return;
     }
 
     const reader = new FileReader();
-
     reader.onload = (event) => {
       try {
         const data = JSON.parse(event.target.result);
-        
-        // Базовая валидация
         if (!data.name) {
           reject(new Error('Неверный формат файла: отсутствует имя персонажа'));
           return;
         }
-
         resolve(data);
       } catch (error) {
         reject(new Error(`Ошибка при парсинге JSON: ${error.message}`));
       }
     };
-
-    reader.onerror = () => {
-      reject(new Error('Ошибка при чтении файла'));
-    };
-
-    reader.onabort = () => {
-      reject(new Error('Загрузка файла отменена'));
-    };
-
+    reader.onerror = () => reject(new Error('Ошибка при чтении файла'));
+    reader.onabort = () => reject(new Error('Загрузка файла отменена'));
     reader.readAsText(file);
   });
 };
@@ -151,15 +168,14 @@ export const exportCharacterToCSV = (character) => {
   const lines = [
     ['Параметр', 'Значение'],
     ['Имя', character.name],
-    ['Класс', character.class],
+    ['Класс', character.class || character.classIndex],
     ['Раса', character.race],
     ['Уровень', character.level],
     ['Мировоззрение', character.alignment],
-    ['ХП', `${character.currentHp}/${character.maxHp}`],
-    ['КБ', character.armorClass],
-    ['Инициатива', character.initiative],
+    ['ХП', `${character.currentHp || character.hitPoints}/${character.maxHp || 10}`],
+    ['КБ', character.armorClass || 10],
+    ['Инициатива', character.initiative || 0]
   ];
-
   return lines.map(line => line.map(cell => `"${cell}"`).join(',')).join('\n');
 };
 
@@ -178,7 +194,7 @@ export const isValidAbilityScore = (score) => {
 /**
  * Проверка валидности персонажа (основные поля)
  * @param {Object} character - объект персонажа
- * @returns {Object} объект с ошибками { isValid: boolean, errors: Array<string> }
+ * @returns {Object} объект с ошибками { isValid: boolean, errors: Array }
  */
 export const validateCharacter = (character) => {
   const errors = [];
@@ -187,7 +203,7 @@ export const validateCharacter = (character) => {
     errors.push('Имя персонажа не может быть пустым');
   }
 
-  if (!character.class || character.class.trim() === '') {
+  if (!character.class && !character.classIndex) {
     errors.push('Класс персонажа не может быть пустым');
   }
 
@@ -208,7 +224,7 @@ export const validateCharacter = (character) => {
   }
 
   if (!isValidAbilityScore(character.intelligence)) {
-    errors.push('Интеллект должна быть от 3 до 20');
+    errors.push('Интеллект должен быть от 3 до 20');
   }
 
   if (!isValidAbilityScore(character.wisdom)) {
@@ -219,7 +235,7 @@ export const validateCharacter = (character) => {
     errors.push('Харизма должна быть от 3 до 20');
   }
 
-  if (character.maxHp < 1) {
+  if (character.maxHp && character.maxHp < 1) {
     errors.push('Максимум ПЗ должен быть больше 0');
   }
 
@@ -255,7 +271,6 @@ export const formatDate = (date) => {
   const year = d.getFullYear();
   const hours = String(d.getHours()).padStart(2, '0');
   const minutes = String(d.getMinutes()).padStart(2, '0');
-
   return `${day}.${month}.${year} ${hours}:${minutes}`;
 };
 
@@ -314,7 +329,7 @@ export const logAction = (action, data = {}) => {
 export const getCharacterStats = (character) => {
   return {
     name: character.name,
-    class: character.class,
+    class: character.class || character.classIndex,
     level: character.level,
     totalAbilities: (
       getModifier(character.strength) +

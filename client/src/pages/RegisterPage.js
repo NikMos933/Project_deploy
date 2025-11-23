@@ -36,7 +36,7 @@ function RegisterPage({ onNavigate }) {
     }
 
     // Отправляем без email
-    const success = await register(username, '', password, passwordConfirm);
+    const success = await register(username, password, passwordConfirm);
 
     if (success) {
       onNavigate('home');
