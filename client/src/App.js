@@ -6,7 +6,7 @@ import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './hooks/useAuth';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
-import CharacterBuilder from './pages/CharacterBuilder/CharacterBuilder';
+import CharacterBuilder from './components/CharacterBuilder/CharacterBuilder';
 import ChatPanel from './components/ChatPanel/ChatPanel'; // ← ДОБАВЛЕНО
 
 function AppContent() {
@@ -167,6 +167,7 @@ function AppContent() {
           <CharacterBuilder 
             onSave={handleCharacterSave}
             onCancel={() => setCurrentView('home')}
+            onNavigate={setCurrentView}
           />
         )}
       </main>

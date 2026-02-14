@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import styles from './CharacterBuilder.module.css';
+import React, { useState } from 'react';
+import styles from './CharacterBuilder.css';
 
-// Импортируем переведённые данные
+// Импортируем данные
 import abilityScores from '../../data/5e-SRD-Ability-Scores.json';
 import classes from '../../data/5e-SRD-Classes.json';
 import alignments from '../../data/5e-SRD-Alignments.json';
@@ -10,44 +10,30 @@ import levels from '../../data/5e-SRD-Levels.json';
 import races from '../../data/5e-SRD-Races.json';
 import backgrounds from '../../data/5e-SRD-Backgrounds.json';
 import skills from '../../data/5e-SRD-Skills.json';
+import equipment from '../../data/5e-SRD-Equipment.json';
+import equipmentCategories from '../../data/5e-SRD-Equipment-Categories.json';
 
 // Импортируем helper функции
-import { 
-  getModifier, 
-  formatModifier, 
-  validateCharacter, 
-  getProficiencyBonus
-} from './utils/helpers';
+import { getModifier, formatModifier, validateCharacter, getProficiencyBonus } from './utils/helpers';
+import { defaultCharacter as defaultCharacterTemplate, classTemplates, hpByClass } from './utils/characterDefaults';
+import { downloadPDF } from './utils/pdfExportUtils';
 
-import { 
-  defaultCharacter as defaultCharacterTemplate,
-  classTemplates,
-  hpByClass
-} from './utils/characterDefaults';
-
-// Стандартное значение персонажа
 const defaultCharacter = {
   ...defaultCharacterTemplate,
   name: '',
   classIndex: '',
   race: '',
   background: '',
-  abilityScores: {
-    str: 10,
-    dex: 10,
-    con: 10,
-    int: 10,
-    wis: 10,
-    cha: 10
-  },
+  abilityScores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
   alignment: '',
   level: 1,
   experience: 0,
   hitPoints: 0,
   armorClass: 10,
   selectedSkills: [],
-  spells: [],
-  cantrips: [],
+  selectedSpells: [],
+  selectedCantrips: [],
+  selectedEquipment: [],
   personality: {
     traits: '',
     ideals: '',
@@ -63,114 +49,125 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState([]);
-  const [completedSteps, setCompletedSteps] = useState([]);
 
   // Получаем выбранные данные
   const selectedClass = classes.find(c => c.index === character.classIndex);
   const selectedAlignment = alignments.find(a => a.index === character.alignment);
   const selectedRace = races.find(r => r.name === character.race);
-  const selectedBackground = backgrounds.find(b => b.name === character.background);
-
-  const characterLevelData = levels.find(
-    l => l.class?.index === selectedClass?.index && l.level === character.level
-  );
-
   const profBonus = getProficiencyBonus(character.level) || 2;
 
-  // Магические классы
   const magicClasses = ['wizard', 'sorcerer', 'cleric', 'druid', 'bard', 'warlock', 'paladin', 'ranger'];
   const isMagicClass = selectedClass && magicClasses.includes(selectedClass.index);
 
-  // Фильтруем заклинания
-  const classSpells = spells.filter(
-    spell =>
-      spell.classes &&
-      spell.classes.some(c => c.index === selectedClass?.index) &&
-      spell.level <= character.level
-  );
-  const cantrips = classSpells.filter(s => s.level === 0);
-  const leveledSpells = classSpells.filter(s => s.level > 0);
-
-  // Извлекаем доступные навыки для класса
   const classSkills = selectedClass?.proficiency_choices?.[0]?.from?.options?.map(opt => opt.item) || [];
   const maxSkillChoices = selectedClass?.proficiency_choices?.[0]?.choose || 0;
 
-  // Функция для получения описания навыка из JSON
-  const getSkillDescription = (skillName) => {
-    const skill = skills.find(s => s.name === skillName);
-    if (skill && skill.desc && skill.desc[0]) {
-      return skill.desc[0];
+  const levelData = levels.find(l => l.class?.index === selectedClass?.index && l.level === character.level);
+  const spellcasting = levelData?.spellcasting;
+
+  // === HELPER ФУНКЦИИ ДЛЯ ПОЛУЧЕНИЯ ОПИСАНИЙ ИЗ JSON ===
+
+  const getAbilityDescription = (abilityIndex) => {
+    const ability = abilityScores.find(a => a.index === abilityIndex);
+    return ability?.desc?.[0] || '';
+  };
+
+  const getSkillInfo = (skillIndex) => {
+    const skill = skills.find(s => s.index === skillIndex);
+    return {
+      desc: skill?.desc?.[0] || '',
+      ability: skill?.ability_score?.name || ''
+    };
+  };
+
+  const getSpellFullDescription = (spell) => {
+    if (spell.desc && Array.isArray(spell.desc)) {
+      return spell.desc.join(' ');
     }
     return 'Описание не доступно';
   };
 
-  // Функция для получения способности навыка
-  const getSkillAbility = (skillName) => {
-    const skill = skills.find(s => s.name === skillName);
-    return skill?.ability_score?.index || null;
-  };
+  // === ФУНКЦИИ ВЫЧИСЛЕНИЯ ===
 
-  // Функция для получения бонуса навыка
-  const getSkillBonus = (skillName) => {
-    const abilityKey = getSkillAbility(skillName);
-    if (!abilityKey) return 0;
-    
-    const abilityMod = getModifier(character.abilityScores[abilityKey]);
-    const isProficient = character.selectedSkills.includes(skillName);
-    return abilityMod + (isProficient ? profBonus : 0);
-  };
-
-  // Функция для проверки доступности навыка для класса
-  const isSkillAvailableForClass = (skillName) => {
-    return classSkills.some(s => 
-      s.name.toLowerCase().includes(skillName.toLowerCase()) || 
-      skillName.toLowerCase().includes(s.name.toLowerCase()) ||
-      s.name.split(':')[1]?.trim().toLowerCase() === skillName.toLowerCase()
-    );
-  };
-
-  // Применить бонусы расы к характеристикам
   const getAbilityScoreWithRaceBonus = (abilityIndex) => {
     let baseScore = character.abilityScores[abilityIndex];
     if (selectedRace?.ability_bonuses) {
       const bonus = selectedRace.ability_bonuses.find(b => b.ability_score.index === abilityIndex);
-      if (bonus) {
-        baseScore += bonus.bonus;
-      }
+      if (bonus) baseScore += bonus.bonus;
     }
     return baseScore;
   };
 
-  // === ВАЛИДАЦИЯ ШАГОВ ===
+  const getRaceSpeed = () => {
+    if (selectedRace?.speed) {
+      if (typeof selectedRace.speed === 'number') {
+        return selectedRace.speed;
+      }
+      if (typeof selectedRace.speed === 'string') {
+        const match = selectedRace.speed.match(/(\\d+)/);
+        return match ? parseInt(match[1]) : 30;
+      }
+    }
+    return 30;
+  };
+
+  const calculateSkillBonus = (skillIndex) => {
+  // Найти навык в данных
+  const skill = skills.find(s => s.index === skillIndex);
+  if (!skill) return { mod: 0, prof: 0, total: 0 };
+
+  // Получить характеристику для этого навыка из JSON
+  const abilityIndex = skill.ability_score?.index || 'wis';
+  
+  // Получить значение характеристики персонажа
+  const abilityScore = character.abilityScores?.[abilityIndex] || 10;
+  
+  // Вычислить модификатор: (значение - 10) / 2
+  const modifier = Math.floor((abilityScore - 10) / 2);
+  
+  // Проверить, выбран ли этот навык для профессионального владения
+  const isProficient = character.selectedSkills?.includes(skillIndex) || false;
+  
+  // Получить бонус владения
+  const proficiency = isProficient ? profBonus : 0;
+  
+  // Итоговый бонус
+  const total = modifier + proficiency;
+
+  return { 
+    mod: modifier, 
+    prof: proficiency, 
+    total, 
+    abilityIndex,
+    abilityName: abilityScores.find(a => a.index === abilityIndex)?.name || 'МИС'
+  };
+};
+
+  const getEquipmentFromClass = () => {
+    if (!selectedClass) return { required: [], options: [] };
+    return {
+      required: selectedClass.starting_equipment || [],
+      options: selectedClass.starting_equipment_options || []
+    };
+  };
+
+  // === ФУНКЦИИ ВАЛИДАЦИИ ===
 
   const validateStep1 = () => {
     const errors = [];
-    if (!character.name || character.name.trim() === '') {
-      errors.push('Введите имя персонажа');
-    }
-    if (!character.race) {
-      errors.push('Выберите расу');
-    }
-    if (!character.background) {
-      errors.push('Выберите происхождение');
-    }
-    if (!character.classIndex) {
-      errors.push('Выберите класс');
-    }
-    if (!character.alignment) {
-      errors.push('Выберите мировоззрение');
-    }
+    if (!character.name || character.name.trim() === '') errors.push('Введите имя персонажа');
+    if (!character.race) errors.push('Выберите расу');
+    if (!character.background) errors.push('Выберите происхождение');
+    if (!character.classIndex) errors.push('Выберите класс');
+    if (!character.alignment) errors.push('Выберите мировоззрение');
     return errors;
   };
 
   const validateStep2 = () => {
     const errors = [];
-    const { str, dex, con, int: intel, wis, cha } = character.abilityScores;
-    [str, dex, con, intel, wis, cha].forEach((score) => {
+    Object.values(character.abilityScores).forEach((score) => {
       const num = parseInt(score);
-      if (num < 3 || num > 20) {
-        errors.push(`Характеристика должна быть от 3 до 20`);
-      }
+      if (num < 3 || num > 20) errors.push(`Характеристика должна быть от 3 до 20`);
     });
     return errors;
   };
@@ -186,18 +183,12 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
   const isStepValid = () => {
     let errors = [];
     switch (step) {
-      case 1:
-        errors = validateStep1();
-        break;
-      case 2:
-        errors = validateStep2();
-        break;
-      case 3:
-        errors = validateStep3();
-        break;
-      default:
-        break;
+      case 1: errors = validateStep1(); break;
+      case 2: errors = validateStep2(); break;
+      case 3: errors = validateStep3(); break;
+      default: break;
     }
+
     if (errors.length > 0) {
       setValidationErrors(errors);
       return false;
@@ -206,31 +197,17 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
     return true;
   };
 
-  // Переход на следующий шаг
+  // === ОБРАБОТЧИКИ ===
+
   const goToNextStep = () => {
-    if (isStepValid()) {
-      setCompletedSteps([...completedSteps, step]);
-      
-      if (step === 3 && !isMagicClass) {
-        setStep(5);
-      } else {
-        setStep(step + 1);
-      }
-    }
+    if (isStepValid()) setStep(step + 1);
   };
 
-  // Возврат на предыдущий шаг
   const goToPreviousStep = () => {
     setValidationErrors([]);
-    
-    if (step === 5 && !isMagicClass) {
-      setStep(3);
-    } else {
-      setStep(Math.max(1, step - 1));
-    }
+    setStep(Math.max(1, step - 1));
   };
 
-  // Обработчики
   const handleChange = (field, value) => {
     setCharacter({ ...character, [field]: value });
     setValidationErrors([]);
@@ -240,70 +217,33 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
     const numValue = parseInt(value) || 10;
     setCharacter({
       ...character,
-      abilityScores: {
-        ...character.abilityScores,
-        [ability]: numValue
-      }
+      abilityScores: { ...character.abilityScores, [ability]: numValue }
     });
     setValidationErrors([]);
   };
 
-  // TOGGLE логика: можно выбрать и отжать
-  const handleSkillToggle = (skillName) => {
-    if (character.selectedSkills.includes(skillName)) {
-      // Если уже выбран, УДАЛЯЕМ (отжимаем)
-      setCharacter({
-        ...character,
-        selectedSkills: character.selectedSkills.filter(s => s !== skillName)
-      });
-    } else if (character.selectedSkills.length < maxSkillChoices) {
-      // Если не выбран и есть место, добавляем
-      setCharacter({
-        ...character,
-        selectedSkills: [...character.selectedSkills, skillName]
-      });
-    }
-  };
-
-  const handleSpellToggle = (spellIndex, isCantrip) => {
-    if (isCantrip) {
-      if (character.cantrips.includes(spellIndex)) {
-        setCharacter({
-          ...character,
-          cantrips: character.cantrips.filter(s => s !== spellIndex)
-        });
-      } else {
-        setCharacter({
-          ...character,
-          cantrips: [...character.cantrips, spellIndex]
-        });
-      }
-    } else {
-      if (character.spells.includes(spellIndex)) {
-        setCharacter({
-          ...character,
-          spells: character.spells.filter(s => s !== spellIndex)
-        });
-      } else {
-        setCharacter({
-          ...character,
-          spells: [...character.spells, spellIndex]
-        });
-      }
-    }
-  };
+  const handleSkillToggle = (skillIndex) => {
+  const selected = character.selectedSkills || [];
+  if (selected.includes(skillIndex)) {
+    setCharacter({
+      ...character,
+      selectedSkills: selected.filter(idx => idx !== skillIndex)
+    });
+  } else if (selected.length < maxSkillChoices) {
+    setCharacter({
+      ...character,
+      selectedSkills: [...selected, skillIndex]
+    });
+  }
+};
 
   const handlePersonalityChange = (field, value) => {
     setCharacter({
       ...character,
-      personality: {
-        ...character.personality,
-        [field]: value
-      }
+      personality: { ...character.personality, [field]: value }
     });
   };
 
-  // Применить шаблон класса
   const applyClassTemplate = (classIndexValue) => {
     const cls = classes.find(c => c.index === classIndexValue);
     if (!cls) return;
@@ -318,8 +258,10 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
         hitPoints: hpValue,
         maxHp: hpValue,
         selectedSkills: [],
-        spells: [],
-        cantrips: [],
+        selectedSpells: [],
+        selectedCantrips: [],
+        selectedEquipment: [],
+        speed: getRaceSpeed(),
         abilityScores: {
           str: template.str || 10,
           dex: template.dex || 10,
@@ -334,13 +276,14 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
         ...character,
         classIndex: classIndexValue,
         selectedSkills: [],
-        spells: [],
-        cantrips: []
+        selectedSpells: [],
+        selectedCantrips: [],
+        selectedEquipment: [],
+        speed: getRaceSpeed()
       });
     }
   };
 
-  // Сохранение персонажа
   const handleSave = async () => {
     try {
       setLoading(true);
@@ -360,7 +303,7 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
 
       if (!validation.isValid) {
         setValidationErrors(validation.errors);
-        alert('Ошибки при сохранении:\n' + validation.errors.join('\n'));
+        alert('Ошибки при сохранении:\\n' + validation.errors.join('\\n'));
         setLoading(false);
         return;
       }
@@ -378,6 +321,7 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
           body: JSON.stringify(character)
         });
       }
+
       alert('Персонаж сохранён');
       onNavigate('characters');
     } catch (error) {
@@ -387,7 +331,6 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
     }
   };
 
-  // Скачивание JSON
   const handleDownloadJSON = () => {
     const dataStr = JSON.stringify(character, null, 2);
     const dataBlob = new Blob([dataStr], { type: 'application/json' });
@@ -398,504 +341,828 @@ function CharacterBuilder({ onNavigate, initialCharacter }) {
     link.click();
   };
 
-  // ШАГ 1: Основная информация
+  // === РЕНДЕР ШАГОВ ===
+
+  const abilityNames = {
+    str: 'Сила', dex: 'Ловкость', con: 'Телосложение',
+    int: 'Интеллект', wis: 'Мудрость', cha: 'Харизма'
+  };
+
+  // Шаг 1: Основная информация
   if (step === 1) {
     return (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>⚔️ Создание персонажа - Шаг 1</h1>
-          <p>Введи основную информацию о своем персонаже</p>
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Введи основную информацию о своем персонаже</h2>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Имя персонажа</label>
+          <input
+            type="text"
+            className={styles.input}
+            value={character.name}
+            onChange={(e) => handleChange('name', e.target.value)}
+            placeholder="Введи имя персонажа"
+          />
         </div>
 
-        <div className={styles['step-container']}>
-          {validationErrors.length > 0 && (
-            <div className={styles['error-box']}>
-              <h3>⚠️ Ошибки:</h3>
-              <ul>
-                {validationErrors.map((error, idx) => (
-                  <li key={idx}>{error}</li>
-                ))}
-              </ul>
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Раса</label>
+          <select
+            className={styles.select}
+            value={character.race}
+            onChange={(e) => handleChange('race', e.target.value)}
+          >
+            <option value="">Выбери расу</option>
+            {races.map((race) => (
+              <option key={race.index} value={race.name}>{race.name}</option>
+            ))}
+          </select>
+
+          {selectedRace && (
+            <div className={styles.infoBox}>
+              <p><strong>⚡ Скорость:</strong> {getRaceSpeed()} фт/раунд</p>
+              {selectedRace.ability_bonuses && selectedRace.ability_bonuses.length > 0 && (
+                <>
+                  <p><strong>📏 Размер:</strong> {selectedRace.size}</p>
+                  <p><strong>✨ Расовые бонусы к характеристикам:</strong></p>
+                  <div className={styles.bonusList}>
+                    {selectedRace.ability_bonuses.map((bonus, idx) => (
+                      <div key={idx} className={styles.bonusItem}>
+                        <span>{bonus.ability_score.name}</span>
+                        <span className={styles.bonusValue}>+{bonus.bonus}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           )}
-
-          <div className={styles['form-group']}>
-            <label>Имя персонажа</label>
-            <input
-              type="text"
-              value={character.name}
-              onChange={(e) => handleChange('name', e.target.value)}
-              placeholder="Введите имя"
-              className={styles['input']}
-            />
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Раса</label>
-            <select
-              value={character.race}
-              onChange={(e) => handleChange('race', e.target.value)}
-              className={styles['select']}
-            >
-              <option value="">-- Выбери расу --</option>
-              {races.map((race, idx) => (
-                <option key={idx} value={race.name}>
-                  {race.name}
-                </option>
-              ))}
-            </select>
-            {selectedRace && (
-              <div className={styles['info-box']}>
-                <p><strong>⚡ Скорость:</strong> {selectedRace.speed} фт/раунд</p>
-                <p><strong>📏 Размер:</strong> {selectedRace.size}</p>
-                {selectedRace.ability_bonuses && selectedRace.ability_bonuses.length > 0 && (
-                  <p><strong>💪 Модификаторы:</strong> {selectedRace.ability_bonuses.map(b => `${b.ability_score.name} ${formatModifier(b.bonus)}`).join(', ')}</p>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Происхождение</label>
-            <select
-              value={character.background}
-              onChange={(e) => handleChange('background', e.target.value)}
-              className={styles['select']}
-            >
-              <option value="">-- Выбери происхождение --</option>
-              {backgrounds.map((bg, idx) => (
-                <option key={idx} value={bg.name}>
-                  {bg.name}
-                </option>
-              ))}
-            </select>
-            {selectedBackground && (
-              <div className={styles['info-box']}>
-                <p><strong>🌟 Особенность:</strong> {selectedBackground.feature?.name || 'Нет информации'}</p>
-              </div>
-            )}
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Класс</label>
-            <select
-              value={character.classIndex}
-              onChange={(e) => applyClassTemplate(e.target.value)}
-              className={styles['select']}
-            >
-              <option value="">-- Выбери класс --</option>
-              {classes.map((cls, idx) => (
-                <option key={idx} value={cls.index}>
-                  {cls.name}
-                </option>
-              ))}
-            </select>
-            {selectedClass && (
-              <div className={styles['info-box']}>
-                <p><strong>❤️ Кость здоровья:</strong> d{selectedClass.hit_die}</p>
-                <p><strong>HP:</strong> {hpByClass[selectedClass.name] || 10}</p>
-              </div>
-            )}
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Мировоззрение</label>
-            <select
-              value={character.alignment}
-              onChange={(e) => handleChange('alignment', e.target.value)}
-              className={styles['select']}
-            >
-              <option value="">-- Выбери мировоззрение --</option>
-              {alignments.map((alignment, idx) => (
-                <option key={idx} value={alignment.index}>
-                  {alignment.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Уровень</label>
-            <input
-              type="number"
-              min="1"
-              max="20"
-              value={character.level}
-              onChange={(e) => handleChange('level', parseInt(e.target.value))}
-              className={styles['input']}
-            />
-            <small>Бонус владения: {formatModifier(profBonus)}</small>
-          </div>
         </div>
 
-        <div className={styles['button-group']}>
-          <button onClick={goToNextStep} className={styles['btn-primary']}>
-            Далее → (Шаг 2)
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Происхождение</label>
+          <select
+            className={styles.select}
+            value={character.background}
+            onChange={(e) => handleChange('background', e.target.value)}
+          >
+            <option value="">Выбери происхождение</option>
+            {backgrounds.map((bg) => (
+              <option key={bg.index} value={bg.index}>{bg.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Класс</label>
+          <select
+            className={styles.select}
+            value={character.classIndex}
+            onChange={(e) => applyClassTemplate(e.target.value)}
+          >
+            <option value="">Выбери класс</option>
+            {classes.map((cls) => (
+              <option key={cls.index} value={cls.index}>{cls.name}</option>
+            ))}
+          </select>
+
+          {selectedClass && (
+            <div className={styles.infoBox}>
+              <p><strong>❤️ Кость здоровья:</strong> d{selectedClass.hit_die}</p>
+              <p><strong>HP:</strong> {hpByClass[selectedClass.name] || 10}</p>
+            </div>
+          )}
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Мировоззрение</label>
+          <select
+            className={styles.select}
+            value={character.alignment}
+            onChange={(e) => handleChange('alignment', e.target.value)}
+          >
+            <option value="">Выбери мировоззрение</option>
+            {alignments.map((align) => (
+              <option key={align.index} value={align.index}>{align.name}</option>
+            ))}
+          </select>
+        </div>
+
+        {validationErrors.length > 0 && (
+          <div className={styles.errorBox}>
+            {validationErrors.map((err, i) => (<p key={i}>⚠️ {err}</p>))}
+          </div>
+        )}
+
+        <div className={styles.navigation}>
+          <button onClick={() => onNavigate('characters')} className={styles.btnSecondary}>
+            ← К списку персонажей
+          </button>
+          <button onClick={goToNextStep} className={styles.btnPrimary}>
+            Далее →
           </button>
         </div>
       </div>
     );
   }
 
-  // ШАГ 2: Характеристики
+  // Шаг 2: Характеристики (С ОПИСАНИЯМИ ИЗ JSON)
   if (step === 2) {
     return (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>💪 Характеристики - Шаг 2</h1>
-          <p>Введи значения от 8 до 20</p>
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Распредели характеристики</h2>
+        <p className={styles.stepDescription}>Введи значения от 8 до 20. Каждая характеристика влияет на разные аспекты игры.</p>
+
+        <div className={styles.abilityGrid}>
+          {Object.entries(abilityNames).map(([ability, name]) => {
+            const score = character.abilityScores[ability];
+            const modifier = getModifier(score);
+            const bonus = formatModifier(modifier);
+            const description = getAbilityDescription(ability);
+
+            return (
+              <div key={ability} className={styles.abilityCard}>
+                <label className={styles.abilityLabel}>{name}</label>
+                <input
+                  type="number"
+                  className={styles.abilityInput}
+                  value={score}
+                  min="3"
+                  max="20"
+                  onChange={(e) => handleAbilityChange(ability, e.target.value)}
+                />
+                <div className={styles.abilityDescription}>{description}</div>
+                <div className={styles.abilityModifier}>{bonus}</div>
+              </div>
+            );
+          })}
         </div>
 
-        <div className={styles['step-container']}>
-          {validationErrors.length > 0 && (
-            <div className={styles['error-box']}>
-              <h3>⚠️ Ошибки:</h3>
-              <ul>
-                {validationErrors.map((error, idx) => (
-                  <li key={idx}>{error}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+        {validationErrors.length > 0 && (
+          <div className={styles.errorBox}>
+            {validationErrors.map((err, i) => (<p key={i}>⚠️ {err}</p>))}
+          </div>
+        )}
 
-          <div className={styles['abilities-grid']}>
-            {abilityScores.map((ability) => {
-              const baseScore = character.abilityScores[ability.index];
-              const totalScore = getAbilityScoreWithRaceBonus(ability.index);
-              const raceBonus = totalScore - baseScore;
-              
-              return (
-                <div key={ability.index} className={styles['ability-card']}>
-                  <label>{ability.name}</label>
-                  <input
-                    type="number"
-                    min="8"
-                    max="20"
-                    value={baseScore}
-                    onChange={(e) => handleAbilityChange(ability.index, e.target.value)}
-                    className={styles['ability-input']}
-                  />
-                  {raceBonus > 0 && (
-                    <div className={styles['race-bonus']}>
-                      +{raceBonus} (раса) = {totalScore}
-                    </div>
-                  )}
-                  <div className={styles['modifier']}>
-                    {formatModifier(getModifier(totalScore))}
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+          <button onClick={goToNextStep} className={styles.btnPrimary}>Далее →</button>
+        </div>
+      </div>
+    );
+  }
+
+  // Шаг 3: Навыки (С ОПИСАНИЯМИ ИЗ JSON)
+  if (step === 3) {
+    // Все навыки из JSON
+    const allSkills = skills;
+
+    // Извлекаем доступные навыки для класса
+    const getSkillIndexFromClassChoice = (skillChoiceIndex) => {
+      // Преобразуем "skill-history" → "history"
+      return skillChoiceIndex.replace('skill-', '');
+    };
+
+    const classSkillIndexes = new Set(
+      (selectedClass?.proficiency_choices?.[0]?.from?.options || [])
+        .filter(option => option.item?.index?.startsWith('skill-'))
+        .map(option => getSkillIndexFromClassChoice(option.item.index))
+    );
+
+    // Выбранные навыки (хранятся по индексам)
+    const selectedSkillIndexes = character.selectedSkills || [];
+
+    return (
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Выбери свои навыки</h2>
+
+        {selectedClass && (
+          <div className={styles.infoBox}>
+            <p><strong>Кость здоровья:</strong> d{selectedClass.hit_die}</p>
+            <p><strong>Можешь выбрать:</strong> {maxSkillChoices} навыков</p>
+            <p><strong>Выбрано:</strong> {selectedSkillIndexes.length} / {maxSkillChoices}</p>
+            <p><strong>Бонус мастерства:</strong> +{profBonus}</p>
+            <p><strong>Доступные навыки:</strong> {classSkillIndexes.size}</p>
+          </div>
+        )}
+
+        <div className={styles.abilityGrid}>
+          {allSkills.map((skill) => {
+            // Проверяем доступность по INDEX
+            const isAvailable = classSkillIndexes.has(skill.index);
+
+            // Проверяем выбран ли по INDEX
+            const isSelected = selectedSkillIndexes.includes(skill.index);
+
+            // === ИСПОЛЬЗУЕМ СУЩЕСТВУЮЩУЮ ФУНКЦИЮ ===
+            // calculateSkillBonus берёт АНГЛИЙСКОЕ имя навыка!
+            const baseBonus = calculateSkillBonus(skill.index);
+            const totalBonus = isSelected ? baseBonus + profBonus : baseBonus;
+
+            // Получаем информацию о навыке из JSON
+            const skillInfo = getSkillInfo(skill.index);
+
+            return (
+              <div
+                key={skill.index}
+                className={`${styles.abilityCard} ${isSelected ? styles.skillSelected : ''} ${!isAvailable ? styles.skillDisabled : ''}`}
+                onClick={() => {
+                  // Клик работает только для доступных навыков
+                  if (isAvailable) {
+                    handleSkillToggle(skill.index);
+                  }
+                }}
+                style={{
+                  cursor: isAvailable ? 'pointer' : 'not-allowed',
+                  opacity: isAvailable ? 1 : 0.5
+                }}
+              >
+                {/* Название навыка */}
+                <div className={styles.abilityLabel}>
+                  {skill.name}
+                  {!isAvailable && <span style={{fontSize: '12px', marginLeft: '8px', color: '#626c71'}}>(недоступно)</span>}
+                </div>
+
+                {/* Бонус */}
+                <div className={styles.abilityModifier}>
+                  {formatModifier(totalBonus)}
+                  {isSelected && <span style={{fontSize: '14px', marginLeft: '4px', color: '#20748c'}}>+{profBonus}</span>}
+                </div>
+
+                {/* Описание с привязкой к стату */}
+                <div className={styles.abilityDescription}>
+                  <span className={styles.skillAbility}>[{skillInfo.ability}]</span> {skillInfo.desc}
+                </div>
+
+                {/* Галочка для выбранных */}
+                {isSelected && (
+                  <div className={styles.checkmark} style={{color: '#20748c', fontSize: '24px'}}>
+                    ✓
                   </div>
-                  <small>{ability.desc[0]}</small>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {validationErrors.length > 0 && (
+          <div className={styles.errorBox}>
+            {validationErrors.map((err, i) => (<p key={i}>⚠️ {err}</p>))}
+          </div>
+        )}
+
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+          <button onClick={goToNextStep} className={styles.btnPrimary}>Далее →</button>
+        </div>
+      </div>
+    );
+  }
+
+  // Шаг 4: Заклинания (С ОПИСАНИЯМИ ИЗ JSON)
+  if (step === 4) {
+    if (!isMagicClass) {
+      return (
+        <div className={styles.stepContainer}>
+          <h2 className={styles.stepTitle}>Ваш класс не использует заклинания</h2>
+          <p className={styles.stepDescription}>
+            Выбранный класс не использует заклинания. Нажми "Далее" для завершения.
+          </p>
+
+          <div className={styles.navigation}>
+            <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+            <button onClick={goToNextStep} className={styles.btnPrimary}>Далее →</button>
+          </div>
+        </div>
+      );
+    }
+
+    const classSpells = spells.filter(s => s.classes?.some(c => c.index === character.classIndex));
+    const cantrips = classSpells.filter(s => s.level === 0);
+    const levelSpells = classSpells.filter(s => s.level > 0 && s.level <= character.level);
+    const spellSlots = spellcasting?.spell_slots_level_1 || 0;
+
+    return (
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Выбери свои заклинания</h2>
+        <p className={styles.stepDescription}>
+          Слотов заклинаний 1 уровня: <strong>{spellSlots}</strong>
+        </p>
+
+        <div className={styles.spellSection}>
+          <h3>Заговоры (Cantrips) - {character.selectedCantrips.length} выбрано</h3>
+          <p className={styles.spellSectionDesc}>Заговоры можно использовать неограниченно</p>
+          <div className={styles.spellGrid}>
+            {cantrips.map(spell => {
+              const isSelected = character.selectedCantrips.includes(spell.index);
+              const desc = getSpellFullDescription(spell);
+              return (
+                <div
+                  key={spell.index}
+                  className={`${styles.spellCard} ${isSelected ? styles.spellSelected : ''}`}
+                  onClick={() => {
+                    if (isSelected) {
+                      setCharacter({
+                        ...character,
+                        selectedCantrips: character.selectedCantrips.filter(s => s !== spell.index)
+                      });
+                    } else {
+                      setCharacter({
+                        ...character,
+                        selectedCantrips: [...character.selectedCantrips, spell.index]
+                      });
+                    }
+                  }}
+                >
+                  <div className={styles.spellCardHeader}>
+                    <div className={styles.spellName}>{spell.name}</div>
+                    <div className={styles.spellLevel}>Lvl {spell.level}</div>
+                  </div>
+                  <div className={styles.spellDescription}>{desc.substring(0, 150)}...</div>
+                  {isSelected && <div className={styles.checkmark}>✓</div>}
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className={styles['button-group']}>
-          <button onClick={goToPreviousStep} className={styles['btn-secondary']}>
-            ← Назад (Шаг 1)
-          </button>
-          <button onClick={goToNextStep} className={styles['btn-primary']}>
-            Далее → (Шаг 3)
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // ШАГ 3: Навыки с checkbox и ВСЕГДА ВИДИМЫМ описанием
-  if (step === 3) {
-    return (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>🎯 Навыки и владения - Шаг 3</h1>
-          <p>Выбери свои навыки</p>
-        </div>
-
-        <div className={styles['step-container']}>
-          {validationErrors.length > 0 && (
-            <div className={styles['error-box']}>
-              <h3>⚠️ Ошибки:</h3>
-              <ul>
-                {validationErrors.map((error, idx) => (
-                  <li key={idx}>{error}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {selectedClass && (
-            <>
-              <div className={styles['class-info']}>
-                <h3>{selectedClass.name}</h3>
-                <p><strong>Кость здоровья:</strong> d{selectedClass.hit_die}</p>
-                {selectedClass.saving_throws && (
-                  <p><strong>Спасброски:</strong> {selectedClass.saving_throws.map(s => s.name).join(', ')}</p>
-                )}
-                {selectedClass.proficiencies && (
-                  <p><strong>Владения:</strong> {selectedClass.proficiencies.map(p => p.name).join(', ')}</p>
-                )}
-              </div>
-
-              <div className={styles['skills-section']}>
-                <div className={styles['skills-counter']}>
-                  <h4>Выбор навыков</h4>
-                  <div className={styles['counter-display']}>
-                    <span className={styles['count']}>{character.selectedSkills.length}</span>
-                    <span className={styles['divider']}>/</span>
-                    <span className={styles['total']}>{maxSkillChoices}</span>
+        <div className={styles.spellSection}>
+          <h3>Заклинания 1 уровня - {character.selectedSpells.length} / {spellSlots} выбрано</h3>
+          <p className={styles.spellSectionDesc}>Заклинания требуют слоты для использования</p>
+          <div className={styles.spellGrid}>
+            {levelSpells.map(spell => {
+              const isSelected = character.selectedSpells.includes(spell.index);
+              const desc = getSpellFullDescription(spell);
+              return (
+                <div
+                  key={spell.index}
+                  className={`${styles.spellCard} ${isSelected ? styles.spellSelected : ''}`}
+                  onClick={() => {
+                    if (isSelected) {
+                      setCharacter({
+                        ...character,
+                        selectedSpells: character.selectedSpells.filter(s => s !== spell.index)
+                      });
+                    } else if (character.selectedSpells.length < spellSlots) {
+                      setCharacter({
+                        ...character,
+                        selectedSpells: [...character.selectedSpells, spell.index]
+                      });
+                    }
+                  }}
+                >
+                  <div className={styles.spellCardHeader}>
+                    <div className={styles.spellName}>{spell.name}</div>
+                    <div className={styles.spellLevel}>Lvl {spell.level}</div>
                   </div>
-                  <div className={styles['progress-bar']}>
-                    <div 
-                      className={styles['progress-fill']} 
-                      style={{
-                        width: `${(character.selectedSkills.length / maxSkillChoices) * 100}%`
-                      }}
-                    ></div>
-                  </div>
+                  <div className={styles.spellDescription}>{desc.substring(0, 150)}...</div>
+                  {isSelected && <div className={styles.checkmark}>✓</div>}
                 </div>
-
-                {/* СПИСОК НАВЫКОВ С CHECKBOX И ВСЕГДА ВИДИМЫМ ОПИСАНИЕМ */}
-                <div className={styles['skills-list']}>
-                  {skills.map((skill, idx) => {
-                    const isAvailable = isSkillAvailableForClass(skill.name) || isSkillAvailableForClass(skill.ability_score?.name);
-                    const isSelected = character.selectedSkills.includes(skill.name);
-                    const canSelect = !isSelected && character.selectedSkills.length >= maxSkillChoices;
-                    const bonus = getSkillBonus(skill.name);
-                    const description = getSkillDescription(skill.name);
-
-                    return (
-                      <div key={skill.index} className={styles['skill-item']}>
-                        <label 
-                          className={`${styles['skill-row']} ${isAvailable ? styles['available'] : styles['unavailable']} ${isSelected ? styles['selected-skill'] : ''} ${canSelect ? styles['disabled-row'] : ''}`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={isSelected}
-                            onChange={() => {
-                              if (isAvailable) {
-                                handleSkillToggle(skill.name);
-                              }
-                            }}
-                            disabled={!isAvailable || canSelect}
-                            className={styles['skill-checkbox']}
-                          />
-                          <span className={`${styles['skill-label']} ${isAvailable ? styles['black-text'] : styles['gray-text']}`}>
-                            <span className={styles['skill-name']}>{skill.name}</span>
-                            <span className={styles['skill-bonus']}>{formatModifier(bonus)}</span>
-                          </span>
-                        </label>
-                        
-                        {/* ОПИСАНИЕ ВСЕГДА ВИДНО */}
-                        <div className={`${styles['skill-description-always']} ${isAvailable ? '' : styles['unavailable-desc']}`}>
-                          {description}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className={styles['info-box']} style={{ marginTop: '20px' }}>
-                  <p><strong>⚫ Чёрный текст</strong> — навыки доступные для твоего класса</p>
-                  <p><strong>⚪ Серый текст</strong> — остальные навыки (недоступны для выбора)</p>
-                  <p><strong>Бонус</strong> = модификатор характеристики + бонус владения (если выбрано)</p>
-                  <p><strong>✅ Описание видно всегда!</strong></p>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className={styles['button-group']}>
-          <button onClick={goToPreviousStep} className={styles['btn-secondary']}>
-            ← Назад (Шаг 2)
-          </button>
-          <button onClick={goToNextStep} className={styles['btn-primary']}>
-            Далее → (Шаг 4)
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // ШАГ 4: Заклинания
-  if (step === 4) {
-    return isMagicClass ? (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>✨ Заклинания - Шаг 4</h1>
-          <p>Выбери свои заклинания</p>
-        </div>
-
-        <div className={styles['step-container']}>
-          {cantrips.length > 0 && (
-            <div className={styles['spells-section']}>
-              <h3>Заговоры</h3>
-              <p className={styles['spells-hint']}>Выбрано: {character.cantrips.length}</p>
-              <div className={styles['spells-grid']}>
-                {cantrips.map((spell, idx) => (
-                  <div
-                    key={idx}
-                    onClick={() => handleSpellToggle(idx, true)}
-                    className={`${styles['spell-card']} ${character.cantrips.includes(idx) ? styles['selected'] : ''}`}
-                  >
-                    <div className={styles['spell-name']}>{spell.name}</div>
-                    <div className={styles['spell-school']}>{spell.school?.name || 'Неизвестно'}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {leveledSpells.length > 0 && (
-            <div className={styles['spells-section']}>
-              <h3>Заклинания</h3>
-              <p className={styles['spells-hint']}>Выбрано: {character.spells.length}</p>
-              <div className={styles['spells-grid']}>
-                {leveledSpells.map((spell, idx) => (
-                  <div
-                    key={idx}
-                    onClick={() => handleSpellToggle(idx + cantrips.length, false)}
-                    className={`${styles['spell-card']} ${character.spells.includes(idx + cantrips.length) ? styles['selected'] : ''}`}
-                  >
-                    <div className={styles['spell-name']}>{spell.name}</div>
-                    <div className={styles['spell-level']}>Уровень {spell.level}</div>
-                    <div className={styles['spell-school']}>{spell.school?.name || 'Неизвестно'}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className={styles['button-group']}>
-          <button onClick={goToPreviousStep} className={styles['btn-secondary']}>
-            ← Назад (Шаг 3)
-          </button>
-          <button onClick={goToNextStep} className={styles['btn-primary']}>
-            Далее → (Завершение)
-          </button>
-        </div>
-      </div>
-    ) : (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>✨ Заклинания - Шаг 4</h1>
-          <p>Ваш класс не использует заклинания</p>
-        </div>
-
-        <div className={styles['step-container']}>
-          <div className={styles['info-box']}>
-            <p>Выбранный класс не использует заклинания. Нажми "Далее" для завершения.</p>
+              );
+            })}
           </div>
         </div>
 
-        <div className={styles['button-group']}>
-          <button onClick={goToPreviousStep} className={styles['btn-secondary']}>
-            ← Назад (Шаг 3)
-          </button>
-          <button onClick={goToNextStep} className={styles['btn-primary']}>
-            Далее → (Завершение)
-          </button>
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+          <button onClick={goToNextStep} className={styles.btnPrimary}>Далее →</button>
         </div>
       </div>
     );
   }
 
-  // ШАГ 5: Личность и сохранение
+  // === ШАГ 5: СТАРТОВОЕ СНАРЯЖЕНИЕ ===
   if (step === 5) {
+    const equipmentData = getEquipmentFromClass();
+    const requiredEquipment = equipmentData.required;
+    const equipmentOptions = equipmentData.options;
+
+    const getEquipmentFromCategory = (categoryIndex) => {
+      const category = equipmentCategories.find(cat => cat.index === categoryIndex);
+      if (!category || !category.equipment) return [];
+      return category.equipment.map(item => {
+        const fullItem = equipment.find(eq => eq.index === item.index);
+        return fullItem || item;
+      });
+    };
+
+    const parseEquipmentOption = (option) => {
+      if (!option) return null;
+
+      if (option.option_type === 'counted_reference' && option.count && option.of) {
+        const item = equipment.find(eq => eq.index === option.of.index);
+        return {
+          type: 'item',
+          item: item || option.of,
+          quantity: option.count,
+          name: `${option.count > 1 ? option.count + 'x ' : ''}${item?.name || option.of.name}`
+        };
+      }
+
+      if (option.option_type === 'equipment_category' && option.equipment_category) {
+        const categoryItems = getEquipmentFromCategory(option.equipment_category.index);
+        return {
+          type: 'category',
+          category: option.equipment_category,
+          items: categoryItems,
+          name: `Любой ${option.equipment_category.name.toLowerCase()}`
+        };
+      }
+
+      if (option.option_type === 'multiple' && option.items) {
+        const items = option.items.map(item => {
+          if (item.option_type === 'counted_reference') {
+            const eq = equipment.find(e => e.index === item.of.index);
+            return {
+              item: eq || item.of,
+              quantity: item.count || 1
+            };
+          }
+          return null;
+        }).filter(Boolean);
+
+        return {
+          type: 'bundle',
+          items: items,
+          name: items.map(i => `${i.quantity > 1 ? i.quantity + 'x ' : ''}${i.item.name}`).join(' + ')
+        };
+      }
+
+      return null;
+    };
+
+    const handleEquipmentSelect = (optionIndex, choiceId, categoryItemIndex = null) => {
+      const key = categoryItemIndex !== null 
+        ? `${optionIndex}-${choiceId}-${categoryItemIndex}` 
+        : `${optionIndex}-${choiceId}`;
+      
+      const currentSelection = character.selectedEquipment || [];
+      const existingIndex = currentSelection.findIndex(s => s.startsWith(`${optionIndex}-`));
+      
+      let newSelection;
+      if (existingIndex >= 0) {
+        newSelection = [...currentSelection];
+        newSelection[existingIndex] = key;
+      } else {
+        newSelection = [...currentSelection, key];
+      }
+
+      setCharacter({
+        ...character,
+        selectedEquipment: newSelection
+      });
+    };
+
+    const isEquipmentSelected = (optionIndex, choiceId) => {
+      return character.selectedEquipment?.some(s => 
+        s.startsWith(`${optionIndex}-${choiceId}`)
+      );
+    };
+
+    const getSelectedCategoryItem = (optionIndex, choiceId) => {
+      const selection = character.selectedEquipment?.find(s => 
+        s.startsWith(`${optionIndex}-${choiceId}-`)
+      );
+      if (!selection) return null;
+      const parts = selection.split('-');
+      return parts[2] || null;
+    };
+
     return (
-      <div className={styles['container']}>
-        <div className={styles['header']}>
-          <h1>🎭 Личность и завершение - Шаг 5</h1>
-          <p>Опиши личность персонажа (опционально)</p>
-        </div>
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Выбери своё снаряжение</h2>
 
-        <div className={styles['step-container']}>
-          <div className={styles['character-summary']}>
-            <h3>Резюме персонажа:</h3>
-            <p><strong>Имя:</strong> {character.name}</p>
-            <p><strong>Раса:</strong> {character.race}</p>
-            <p><strong>Происхождение:</strong> {character.background}</p>
-            <p><strong>Класс:</strong> {selectedClass?.name}</p>
-            <p><strong>Уровень:</strong> {character.level}</p>
-            <p><strong>Мировоззрение:</strong> {selectedAlignment?.name}</p>
+        {requiredEquipment.length > 0 && (
+          <div className={styles.equipmentSection}>
+            <h3 className={styles.sectionSubtitle}>📦 Базовое снаряжение</h3>
+            <div className={styles.equipmentList}>
+              {requiredEquipment.map((eq, idx) => {
+                const item = equipment.find(e => e.index === eq.equipment.index);
+                return (
+                  <div key={idx} className={styles.equipmentRequiredItem}>
+                    <span className={styles.equipmentName}>
+                      {item?.name || eq.equipment.name}
+                    </span>
+                    {eq.quantity > 1 && (
+                      <span className={styles.equipmentQuantity}>x{eq.quantity}</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
+        )}
 
-          <div className={styles['form-group']}>
-            <label>Черты характера</label>
-            <textarea
-              value={character.personality.traits}
-              onChange={(e) => handlePersonalityChange('traits', e.target.value)}
-              placeholder="Опиши черты характера"
-              className={styles['textarea']}
-            />
+        {equipmentOptions.length > 0 && (
+          <div className={styles.equipmentSection}>
+            <h3 className={styles.sectionSubtitle}>⚔️ Выбери оснащение</h3>
+            
+            {equipmentOptions.map((option, optionIdx) => {
+              if (!option.from || !option.from.options) return null;
+
+              const choices = option.from.options;
+              const chooseCount = option.choose || 1;
+
+              return (
+                <div key={optionIdx} className={styles.equipmentChoiceBlock}>
+                  <div className={styles.choiceHeader}>
+                    <strong>Вариант {optionIdx + 1}:</strong> Выбери {chooseCount}
+                  </div>
+
+                  <div className={styles.choiceOptionsGrid}>
+                    {choices.map((choice, choiceIdx) => {
+                      const parsed = parseEquipmentOption(choice);
+                      if (!parsed) return null;
+
+                      const choiceId = String.fromCharCode(97 + choiceIdx);
+                      const isSelected = isEquipmentSelected(optionIdx, choiceId);
+                      const selectedCategoryItem = getSelectedCategoryItem(optionIdx, choiceId);
+
+                      return (
+                        <div
+                          key={choiceIdx}
+                          className={`${styles.choiceCard} ${isSelected ? styles.choiceCardSelected : ''}`}
+                        >
+                          <div className={styles.choiceLabel}>
+                            ({choiceId.toUpperCase()})
+                          </div>
+
+                          {parsed.type === 'item' && (
+                            <div
+                              className={styles.choiceContent}
+                              onClick={() => handleEquipmentSelect(optionIdx, choiceId)}
+                            >
+                              <div className={styles.choiceItemName}>{parsed.name}</div>
+                              {isSelected && <span className={styles.checkmark}>✓</span>}
+                            </div>
+                          )}
+
+                          {parsed.type === 'bundle' && (
+                            <div
+                              className={styles.choiceContent}
+                              onClick={() => handleEquipmentSelect(optionIdx, choiceId)}
+                            >
+                              <div className={styles.choiceItemName}>{parsed.name}</div>
+                              {isSelected && <span className={styles.checkmark}>✓</span>}
+                            </div>
+                          )}
+
+                          {parsed.type === 'category' && (
+                            <div className={styles.choiceContent}>
+                              <div className={styles.choiceCategoryName}>{parsed.name}</div>
+                              
+                              <select
+                                className={styles.categorySelect}
+                                value={selectedCategoryItem || ''}
+                                onChange={(e) => {
+                                  if (e.target.value) {
+                                    handleEquipmentSelect(optionIdx, choiceId, e.target.value);
+                                  }
+                                }}
+                              >
+                                <option value="">-- Выбери предмет --</option>
+                                {parsed.items.map((item, itemIdx) => (
+                                  <option key={itemIdx} value={item.index}>
+                                    {item.name}
+                                  </option>
+                                ))}
+                              </select>
+
+                              {isSelected && selectedCategoryItem && (
+                                <div className={styles.selectedCategoryItem}>
+                                  ✓ Выбрано: {
+                                    parsed.items.find(i => i.index === selectedCategoryItem)?.name
+                                  }
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
+        )}
 
-          <div className={styles['form-group']}>
-            <label>Идеалы</label>
-            <textarea
-              value={character.personality.ideals}
-              onChange={(e) => handlePersonalityChange('ideals', e.target.value)}
-              placeholder="Что идеально для твоего персонажа?"
-              className={styles['textarea']}
-            />
+        {equipmentOptions.length === 0 && requiredEquipment.length === 0 && (
+          <div className={styles.noEquipment}>
+            <p>⚠️ Нет доступного снаряжения для выбранного класса.</p>
           </div>
+        )}
 
-          <div className={styles['form-group']}>
-            <label>Связи</label>
-            <textarea
-              value={character.personality.bonds}
-              onChange={(e) => handlePersonalityChange('bonds', e.target.value)}
-              placeholder="С кем или чем связан персонаж?"
-              className={styles['textarea']}
-            />
+        {validationErrors.length > 0 && (
+          <div className={styles.errorBox}>
+            {validationErrors.map((err, i) => (
+              <p key={i}>⚠️ {err}</p>
+            ))}
           </div>
+        )}
 
-          <div className={styles['form-group']}>
-            <label>Недостатки</label>
-            <textarea
-              value={character.personality.flaws}
-              onChange={(e) => handlePersonalityChange('flaws', e.target.value)}
-              placeholder="Какие недостатки?"
-              className={styles['textarea']}
-            />
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Внешность</label>
-            <textarea
-              value={character.personality.appearance}
-              onChange={(e) => handlePersonalityChange('appearance', e.target.value)}
-              placeholder="Опиши внешность"
-              className={styles['textarea']}
-            />
-          </div>
-
-          <div className={styles['form-group']}>
-            <label>Предыстория</label>
-            <textarea
-              value={character.personality.backstory}
-              onChange={(e) => handlePersonalityChange('backstory', e.target.value)}
-              placeholder="Расскажи о прошлом"
-              className={styles['textarea']}
-            />
-          </div>
-        </div>
-
-        <div className={styles['button-group']}>
-          <button onClick={goToPreviousStep} className={styles['btn-secondary']}>
-            ← Назад (Шаг 4)
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>
+            ← Назад
           </button>
-          <button onClick={handleDownloadJSON} className={styles['btn-secondary']}>
-            ⬇️ Скачать JSON
-          </button>
-          <button onClick={handleSave} className={styles['btn-primary']} disabled={loading}>
-            {loading ? 'Сохраняю...' : '✅ Сохранить персонажа'}
+          <button onClick={goToNextStep} className={styles.btnPrimary}>
+            Далее →
           </button>
         </div>
       </div>
     );
   }
+
+  // Шаг 6: Личность
+  if (step === 6) {
+    return (
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Опиши личность персонажа (опционально)</h2>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Черты характера</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.traits}
+            onChange={(e) => handlePersonalityChange('traits', e.target.value)}
+            placeholder="Опиши черты характера"
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Идеалы</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.ideals}
+            onChange={(e) => handlePersonalityChange('ideals', e.target.value)}
+            placeholder="Что важно для персонажа?"
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Привязанности</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.bonds}
+            onChange={(e) => handlePersonalityChange('bonds', e.target.value)}
+            placeholder="К чему или кому привязан персонаж?"
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Слабости</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.flaws}
+            onChange={(e) => handlePersonalityChange('flaws', e.target.value)}
+            placeholder="Какие у персонажа слабости?"
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Внешность</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.appearance}
+            onChange={(e) => handlePersonalityChange('appearance', e.target.value)}
+            placeholder="Опиши внешность"
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>Предыстория</label>
+          <textarea
+            className={styles.textarea}
+            value={character.personality.backstory}
+            onChange={(e) => handlePersonalityChange('backstory', e.target.value)}
+            placeholder="История персонажа"
+            rows={6}
+          />
+        </div>
+
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+          <button onClick={goToNextStep} className={styles.btnPrimary}>Далее →</button>
+        </div>
+      </div>
+    );
+  }
+
+  // Шаг 7: Финальный обзор
+  if (step === 7) {
+    const skillsStats = {};
+    character.selectedSkills.forEach(skillName => {
+      const bonus = calculateSkillBonus(skillName);
+      skillsStats[skillName] = {
+        bonus: formatModifier(bonus + profBonus),
+        proficient: true
+      };
+    });
+
+    return (
+      <div className={styles.stepContainer}>
+        <h2 className={styles.stepTitle}>Вся информация о твоем герое</h2>
+
+        <div className={styles.summarySection}>
+          <h3>Базовая информация</h3>
+          <p><strong>Имя:</strong> {character.name}</p>
+          <p><strong>Раса:</strong> {character.race}</p>
+          <p><strong>Класс:</strong> {selectedClass?.name}</p>
+          <p><strong>Уровень:</strong> {character.level}</p>
+          <p><strong>Происхождение:</strong> {character.background}</p>
+          <p><strong>Мировоззрение:</strong> {selectedAlignment?.name}</p>
+          <p><strong>Опыт:</strong> {character.experience}</p>
+        </div>
+
+        <div className={styles.summarySection}>
+          <h3>Характеристики</h3>
+          <div className={styles.abilityGrid}>
+            {Object.entries(abilityNames).map(([ability, name]) => {
+              const score = character.abilityScores[ability];
+              const modStr = formatModifier(getModifier(score));
+              return (
+                <div key={ability} className={styles.abilityCard}>
+                  <div className={styles.abilityLabel}>{name}</div>
+                  <div className={styles.abilityScore}>{score}</div>
+                  <div className={styles.abilityModifier}>{modStr}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className={styles.summarySection}>
+          <h3>Боевые характеристики</h3>
+          <div className={styles.combatStats}>
+            <div className={styles.statCard}>
+              <div className={styles.statLabel}>AC</div>
+              <div className={styles.statValue}>{character.armorClass || 10}</div>
+            </div>
+            <div className={styles.statCard}>
+              <div className={styles.statLabel}>HP</div>
+              <div className={styles.statValue}>{character.hitPoints || 10}</div>
+            </div>
+            <div className={styles.statCard}>
+              <div className={styles.statLabel}>Скорость</div>
+              <div className={styles.statValue}>{character.speed || 30} фт</div>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.summarySection}>
+          <h3>Навыки</h3>
+          <div className={styles.skillList}>
+            {Object.entries(skillsStats).map(([skillName, data]) => (
+              <div key={skillName} className={styles.skillItem}>
+                <span>{skillName}</span>
+                <span className={styles.skillBonus}>{data.bonus}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {(character.selectedCantrips.length > 0 || character.selectedSpells.length > 0) && (
+          <div className={styles.summarySection}>
+            <h3>Заклинания</h3>
+            {character.selectedCantrips.length > 0 && (
+              <p>📕 Заговоры: {character.selectedCantrips.length}</p>
+            )}
+            {character.selectedSpells.length > 0 && (
+              <p>📗 Заклинания: {character.selectedSpells.length}</p>
+            )}
+          </div>
+        )}
+
+        {character.personality.traits && (
+          <div className={styles.summarySection}>
+            <h3>Личность</h3>
+            <p><strong>Черты</strong></p>
+            <p>{character.personality.traits}</p>
+            <p><strong>Идеалы</strong></p>
+            <p>{character.personality.ideals}</p>
+          </div>
+        )}
+
+        <div className={styles.actionButtons}>
+          <button onClick={handleSave} className={styles.btnPrimary} disabled={loading}>
+            {loading ? 'Сохранение...' : '💾 Сохранить персонажа'}
+          </button>
+          <button onClick={handleDownloadJSON} className={styles.btnSecondary}>
+            📥 Скачать JSON
+          </button>
+          <button onClick={() => downloadPDF(character)} className={styles.btnSecondary}>
+            📄 Скачать PDF
+          </button>
+        </div>
+
+        <div className={styles.navigation}>
+          <button onClick={goToPreviousStep} className={styles.btnSecondary}>← Назад</button>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export default CharacterBuilder;
