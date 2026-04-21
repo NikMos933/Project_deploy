@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>D&D Онлайн Платформа</title>
+  <link rel="stylesheet" href="/styles/colors.css">
   <style>
+    :root {
+      --primary-dark: #1a1a2e;
+      --primary-medium: #16213e;
+      --primary-light: #2a2a2a;
+      --accent-gold: #ffd700;
+      --accent-dark-gold: #8b5a2b;
+      --accent-light-gold: #d4af37;
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0a0;
+      --color-success: #4caf50;
+      --color-danger: #d32f2f;
+    }
     * {
       margin: 0;
       padding: 0;
@@ -12,8 +25,9 @@
     }
     body {
       font-family: Arial, sans-serif;
-      background-color: #1a1a1a;
-      color: #000000;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
     }
   </style>
 </head>

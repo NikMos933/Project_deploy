@@ -150,6 +150,20 @@ class User {
       throw new Error(`Ошибка при получении персонажей: ${error.message}`);
     }
   }
+
+  /**
+   * Получить список всех usernames
+   */
+  static async getAllUsernames() {
+    try {
+      const result = await pool.query(
+        'SELECT username FROM users ORDER BY username'
+      );
+      return result.rows;
+    } catch (error) {
+      throw new Error(`Ошибка при получении пользователей: ${error.message}`);
+    }
+  }
 }
 
 module.exports = User;

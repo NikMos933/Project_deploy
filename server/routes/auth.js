@@ -191,4 +191,19 @@ router.post('/logout', authenticateToken, (req, res) => {
   res.json({ message: 'Вы вышли из аккаунта' });
 });
 
+/**
+ * GET /api/auth/users
+ * Получить список всех пользователей
+ */
+router.get('/users', authenticateToken, async (req, res) => {
+  try {
+    const users = await User.getAllUsernames();
+    const currentUsername = req.user.username;
+    const filteredUsers = users.filter(u => u.username !== currentUsername);
+    res.json({ users: filteredUsers });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 module.exports = router;

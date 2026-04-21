@@ -1,15 +1,7 @@
 import React from 'react';
 import './HomePage.css';
-import { useAuth } from '../hooks/useAuth';
 
 function HomePage({ onNavigate }) {
-  const { logout } = useAuth();
-
-  const handleLogout = () => {
-    logout();
-    onNavigate('login');  // Перейти на логин
-  };
-
   return (
     <div className="home-page">
       <div className="hero">
@@ -52,9 +44,6 @@ function HomePage({ onNavigate }) {
           <p>Сохраняйте персонажей и продолжайте игру когда угодно</p>
         </div>
       </div>
-      <button onClick={handleLogout} className="btn btn-danger">
-        <p>Выход</p>
-      </button>
     </div>
   );
 }

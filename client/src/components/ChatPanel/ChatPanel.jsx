@@ -1,276 +1,235 @@
-// ChatPanel.jsx - Интегрированная панель чатов для главного меню
 import React, { useState, useEffect, useRef } from 'react';
+import { io } from 'socket.io-client';
+import './ChatPanel.css';
+import { useAuth } from '../../hooks/useAuth';
+
+const SOCKET_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? 'http://localhost:5000' 
+  : `http://${window.location.hostname}:5000`;
 
 function ChatPanel() {
   const [isOpen, setIsOpen] = useState(false);
-  const [chats, setChats] = useState([]);
-  const [activeChat, setActiveChat] = useState(null);
-  const [messages, setMessages] = useState([]);
+  const [allUsers, setAllUsers] = useState([]);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [conversations, setConversations] = useState({});
   const [newMessage, setNewMessage] = useState('');
-  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [showUserList, setShowUserList] = useState(true);
+  const [onlineUsers, setOnlineUsers] = useState([]);
+  const [socketConnected, setSocketConnected] = useState(false);
   const messagesEndRef = useRef(null);
+  const socketRef = useRef(null);
+  const { user, token } = useAuth();
 
-  // Загрузка чатов
   useEffect(() => {
-    loadChats();
-  }, []);
+    console.log('Chat useEffect - user:', user, 'token:', !!token, 'userId:', user?.id, 'SOCKET_URL:', SOCKET_URL);
+    if (token && user) {
+      const userId = user.id || user.userId;
+      console.log('Creating socket connection to:', SOCKET_URL, 'with userId:', userId);
+      const socket = io(SOCKET_URL);
+      socketRef.current = socket;
 
-  // Подсчёт непрочитанных
+      socket.on('connect', () => {
+        console.log('Socket connected, joining with:', { username: user.username, userId: userId });
+        setSocketConnected(true);
+        socket.emit('join', { username: user.username, userId: userId });
+      });
+      
+      socket.on('disconnect', () => {
+        console.log('Socket disconnected');
+        setSocketConnected(false);
+      });
+
+      socket.on('onlineUsers', (users) => {
+        setOnlineUsers(users);
+      });
+
+      socket.on('userOnline', ({ username }) => {
+        setOnlineUsers(prev => prev.includes(username) ? prev : [...prev, username]);
+      });
+
+      socket.on('userOffline', ({ username }) => {
+        setOnlineUsers(prev => prev.filter(u => u !== username));
+      });
+
+      socket.on('chatHistory', ({ withUser, history }) => {
+        setConversations(prev => ({
+          ...prev,
+          [withUser]: history
+        }));
+      });
+
+      socket.on('privateMessage', (message) => {
+        const partner = message.from === user.username ? message.to : message.from;
+        
+        setConversations(prev => {
+          const existing = prev[partner] || [];
+          const newConv = [...existing, message];
+          return { ...prev, [partner]: newConv };
+        });
+
+        if (selectedUser !== partner && message.from !== user.username) {
+          setConversations(prev => ({
+            ...prev,
+            [`${message.from}_unread`]: [...(prev[`${message.from}_unread`] || []), message]
+          }));
+        }
+      });
+
+      return () => {
+        socket.disconnect();
+      };
+    }
+  }, [token, user]);
+
   useEffect(() => {
-    const total = chats.reduce((sum, chat) => sum + chat.unreadCount, 0);
-    setUnreadTotal(total);
-  }, [chats]);
+    if (token) {
+      fetchUsers();
+    }
+  }, [token]);
 
-  // Автоскролл
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [conversations, selectedUser]);
 
-  const loadChats = () => {
-    const savedChats = localStorage.getItem('dnd_chats');
-    if (savedChats) {
-      setChats(JSON.parse(savedChats));
-    } else {
-      // Демо-чаты
-      const demoChats = [
-        {
-          id: 1,
-          name: 'DungeonMaster',
-          avatar: 'DM',
-          lastMessage: 'Готовы к игре?',
-          lastMessageTime: new Date().toISOString(),
-          unreadCount: 2,
-          online: true
-        },
-        {
-          id: 2,
-          name: 'ElfArcher',
-          avatar: 'EA',
-          lastMessage: 'Спасибо!',
-          lastMessageTime: new Date(Date.now() - 3600000).toISOString(),
-          unreadCount: 0,
-          online: false
-        },
-        {
-          id: 3,
-          name: 'DwarfWarrior',
-          avatar: 'DW',
-          lastMessage: 'До встречи',
-          lastMessageTime: new Date(Date.now() - 86400000).toISOString(),
-          unreadCount: 1,
-          online: true
-        }
-      ];
-      setChats(demoChats);
-      localStorage.setItem('dnd_chats', JSON.stringify(demoChats));
+  const fetchUsers = async () => {
+    try {
+      const res = await fetch('/api/auth/users', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (data.users) {
+        setAllUsers(data.users);
+      }
+    } catch (err) {
+      console.error('Error fetching users:', err);
     }
   };
 
-  const loadMessages = (chatId) => {
-    const savedMessages = localStorage.getItem(`dnd_messages_${chatId}`);
-    if (savedMessages) {
-      setMessages(JSON.parse(savedMessages));
-    } else {
-      const demoMessages = [
-        {
-          id: 1,
-          text: 'Привет! Как дела?',
-          sender: 'user',
-          timestamp: new Date(Date.now() - 7200000).toISOString()
-        },
-        {
-          id: 2,
-          text: 'Отлично! Готовлюсь к игре',
-          sender: 'other',
-          timestamp: new Date(Date.now() - 7100000).toISOString()
-        }
-      ];
-      setMessages(demoMessages);
-      localStorage.setItem(`dnd_messages_${chatId}`, JSON.stringify(demoMessages));
-    }
-  };
-
-  const handleOpenChat = (chat) => {
-    setActiveChat(chat);
-    loadMessages(chat.id);
-
-    // Обнулить непрочитанные
-    const updatedChats = chats.map(c =>
-      c.id === chat.id ? { ...c, unreadCount: 0 } : c
-    );
-    setChats(updatedChats);
-    localStorage.setItem('dnd_chats', JSON.stringify(updatedChats));
-  };
-
-  const handleSendMessage = (e) => {
+  const sendMessage = (e) => {
     e.preventDefault();
-    if (!newMessage.trim() || !activeChat) return;
-
-    const message = {
-      id: Date.now(),
-      text: newMessage,
-      sender: 'user',
-      timestamp: new Date().toISOString()
-    };
-
-    const updatedMessages = [...messages, message];
-    setMessages(updatedMessages);
-    localStorage.setItem(`dnd_messages_${activeChat.id}`, JSON.stringify(updatedMessages));
-
-    // Обновить последнее сообщение
-    const updatedChats = chats.map(c =>
-      c.id === activeChat.id
-        ? { ...c, lastMessage: newMessage, lastMessageTime: message.timestamp }
-        : c
-    );
-    setChats(updatedChats);
-    localStorage.setItem('dnd_chats', JSON.stringify(updatedChats));
-
+    console.log('sendMessage called - selectedUser:', selectedUser, 'newMessage:', newMessage);
+    console.log('socketRef.current:', socketRef.current);
+    
+    if (!socketRef.current || !socketConnected) {
+      console.log('ERROR: No socket connection, connected:', socketConnected);
+      alert('Подключение к чату... Попробуйте ещё раз');
+      return;
+    }
+    
+    if (!selectedUser) {
+      console.log('ERROR: No user selected');
+      return;
+    }
+    
+    if (!newMessage.trim()) {
+      console.log('ERROR: Empty message');
+      return;
+    }
+    
+    console.log('Emitting privateMessage to:', selectedUser);
+    socketRef.current.emit('privateMessage', { 
+      to: selectedUser, 
+      text: newMessage.trim() 
+    });
+    console.log('Message emitted, clearing input');
     setNewMessage('');
   };
 
-  const handleClose = () => {
-    setIsOpen(false);
-    setActiveChat(null);
-    setMessages([]);
+  const startChat = (username) => {
+    setSelectedUser(username);
+    setShowUserList(false);
+    if (socketRef.current) {
+      socketRef.current.emit('getChatHistory', { withUser: username });
+    }
   };
 
   const formatTime = (timestamp) => {
-    const date = new Date(timestamp);
-    const now = new Date();
-    const diff = now - date;
-
-    if (diff < 60000) return 'сейчас';
-    if (diff < 3600000) return `${Math.floor(diff / 60000)}м`;
-    if (diff < 86400000) return date.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
-    return date.toLocaleDateString('ru', { day: 'numeric', month: 'short' });
+    return new Date(timestamp).toLocaleTimeString('ru-RU', { 
+      hour: '2-digit', 
+      minute: '2-digit' 
+    });
   };
 
-  return (
-    <>
-      {/* ИКОНКА ЧАТА В НАВИГАЦИИ */}
-      <button
-        className="chat-trigger"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label="Открыть чаты"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-        {unreadTotal > 0 && (
-          <span className="chat-badge">{unreadTotal}</span>
-        )}
+  const currentMessages = selectedUser ? (conversations[selectedUser] || []) : [];
+
+  const isUserOnline = (username) => onlineUsers.includes(username);
+
+  if (!isOpen) {
+    return (
+      <button className="nav-btn chat-toggle" onClick={() => setIsOpen(true)}>
+        💬
       </button>
+    );
+  }
 
-      {/* ВЫДВИЖНАЯ ПАНЕЛЬ */}
-      {isOpen && (
-        <>
-          {/* Overlay */}
-          <div className="chat-overlay" onClick={handleClose}></div>
+  return (
+    <div className="chat-panel">
+      <div className="chat-header">
+        <span>
+          {showUserList ? '💬 Пользователи' : selectedUser ? `💬 ${selectedUser}` : '💬 Чат'}
+        </span>
+        <div className="header-buttons">
+          {!showUserList && (
+            <button className="header-btn" onClick={() => { setShowUserList(true); setSelectedUser(null); }}>👥</button>
+          )}
+          <button className="close-btn" onClick={() => setIsOpen(false)}>✕</button>
+        </div>
+      </div>
 
-          {/* Панель чатов */}
-          <div className="chat-panel">
-            <div className="chat-panel-header">
-              <h2>💬 Сообщения</h2>
-              <button onClick={handleClose} className="btn-close">✕</button>
+      {showUserList ? (
+        <div className="user-list">
+          <div className="user-list-header">Все пользователи ({allUsers.length})</div>
+          {allUsers.length === 0 ? (
+            <p className="no-users">Нет пользователей</p>
+          ) : (
+            <div className="user-items">
+              {allUsers.map(u => (
+                <div 
+                  key={u.username} 
+                  className="user-item"
+                  onClick={() => startChat(u.username)}
+                >
+                  <span className={`user-status ${isUserOnline(u.username) ? 'online' : 'offline'}`}></span>
+                  <span className="user-name">{u.username}</span>
+                </div>
+              ))}
             </div>
-
-            {!activeChat ? (
-              // СПИСОК ЧАТОВ
-              <div className="chat-panel-list">
-                {chats.length === 0 ? (
-                  <div className="chat-empty">
-                    <p>Нет чатов</p>
-                  </div>
-                ) : (
-                  chats.map((chat) => (
-                    <div
-                      key={chat.id}
-                      className="chat-panel-item"
-                      onClick={() => handleOpenChat(chat)}
-                    >
-                      <div className="chat-panel-avatar">
-                        {chat.avatar}
-                        {chat.online && <span className="online-dot"></span>}
-                      </div>
-                      <div className="chat-panel-info">
-                        <div className="chat-panel-top">
-                          <h4>{chat.name}</h4>
-                          <span className="chat-panel-time">{formatTime(chat.lastMessageTime)}</span>
-                        </div>
-                        <div className="chat-panel-bottom">
-                          <p>{chat.lastMessage}</p>
-                          {chat.unreadCount > 0 && (
-                            <span className="unread-count">{chat.unreadCount}</span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="chat-messages">
+            {currentMessages.length === 0 ? (
+              <p className="no-messages">Начните разговор с {selectedUser}</p>
             ) : (
-              // ОКНО ЧАТА
-              <div className="chat-panel-conversation">
-                {/* Заголовок чата */}
-                <div className="chat-conversation-header">
-                  <button onClick={() => setActiveChat(null)} className="btn-back-mini">
-                    ←
-                  </button>
-                  <div className="chat-conversation-user">
-                    <div className="chat-panel-avatar-small">
-                      {activeChat.avatar}
-                      {activeChat.online && <span className="online-dot-small"></span>}
-                    </div>
-                    <div>
-                      <h3>{activeChat.name}</h3>
-                      <span className="status-mini">{activeChat.online ? 'В сети' : 'Не в сети'}</span>
-                    </div>
+              currentMessages.map((msg, index) => (
+                <div 
+                  key={index} 
+                  className={`message ${msg.from === user.username ? 'own' : ''}`}
+                >
+                  <div className="message-header">
+                    <span className="message-username">{msg.from === user.username ? 'Вы' : msg.from}</span>
+                    <span className="message-time">{formatTime(msg.timestamp)}</span>
                   </div>
+                  <div className="message-text">{msg.text}</div>
                 </div>
-
-                {/* Сообщения */}
-                <div className="chat-panel-messages">
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className={`chat-message ${msg.sender === 'user' ? 'chat-message-user' : 'chat-message-other'}`}
-                    >
-                      <div className="chat-message-bubble">
-                        <p>{msg.text}</p>
-                        <span className="chat-message-time">
-                          {new Date(msg.timestamp).toLocaleTimeString('ru', {
-                            hour: '2-digit',
-                            minute: '2-digit'
-                          })}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                  <div ref={messagesEndRef} />
-                </div>
-
-                {/* Поле ввода */}
-                <form onSubmit={handleSendMessage} className="chat-panel-input">
-                  <input
-                    type="text"
-                    placeholder="Сообщение..."
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
-                  />
-                  <button type="submit">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <line x1="22" y1="2" x2="11" y2="13"></line>
-                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                  </button>
-                </form>
-              </div>
+              ))
             )}
+            <div ref={messagesEndRef} />
           </div>
+
+          <form className="chat-input" onSubmit={sendMessage}>
+            <input
+              type="text"
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              placeholder="Введите сообщение..."
+            />
+            <button type="submit" disabled={!newMessage.trim()}>➤</button>
+          </form>
         </>
       )}
-    </>
+    </div>
   );
 }
 
