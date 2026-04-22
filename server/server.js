@@ -177,16 +177,17 @@ io.on('connection', (socket) => {
         [sessionId]
       );
 
-      io.to(`session:${sessionCode}`).emit('playerJoined', {
-        username,
-        players: playersResult.rows
-      });
+const drawingsResult = await pool.query(
+        'SELECT image_data FROM session_drawings WHERE session_id = $1',
+        [sessionId]
+      );
 
-      console.log('Sending sessionData with', messagesResult.rows.length, 'messages');
+      console.log('Sending sessionData with', messagesResult.rows.length, 'messages and', drawingsResult.rows.length, 'drawings');
       socket.emit('sessionData', {
         ...sessionResult.rows[0],
         players: playersResult.rows,
-        messages: messagesResult.rows
+        messages: messagesResult.rows,
+        drawings: drawingsResult.rows[0]?.image_data || null
       });
     } catch (err) {
       console.error('Error joining session:', err);
@@ -235,6 +236,50 @@ io.on('connection', (socket) => {
       total: result + modifier,
       timestamp: new Date().toISOString()
     });
+  });
+
+  socket.on('saveCanvas', async ({ sessionCode, imageData }) => {
+    try {
+      const pool = require('./config/database');
+      const sessionResult = await pool.query(
+        'SELECT id FROM sessions WHERE code = $1',
+        [sessionCode]
+      );
+      if (sessionResult.rows.length === 0) return;
+
+      const sessionId = sessionResult.rows[0].id;
+      await pool.query(
+        'DELETE FROM session_drawings WHERE session_id = $1',
+        [sessionId]
+      );
+      await pool.query(
+        `INSERT INTO session_drawings (session_id, image_data) VALUES ($1, $2)`,
+        [sessionId, imageData]
+      );
+
+      io.to(`session:${sessionCode}`).emit('canvasSaved');
+    } catch (err) {
+      console.error('Error saving canvas:', err);
+    }
+  });
+
+  socket.on('drawLine', ({ sessionCode, x1, y1, x2, y2, color }) => {
+    io.to(`session:${sessionCode}`).emit('drawLine', { x1, y1, x2, y2, color });
+  });
+
+  socket.on('clearDrawing', async ({ sessionCode }) => {
+    try {
+      const pool = require('./config/database');
+      const sessionResult = await pool.query(
+        'SELECT id FROM sessions WHERE code = $1',
+        [sessionCode]
+      );
+      if (sessionResult.rows.length === 0) return;
+      await pool.query('DELETE FROM session_drawings WHERE session_id = $1', [sessionResult.rows[0].id]);
+      io.to(`session:${sessionCode}`).emit('drawingCleared');
+    } catch (err) {
+      console.error('Error clearing drawing:', err);
+    }
   });
 
   socket.on('disconnect', () => {

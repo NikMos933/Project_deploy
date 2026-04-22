@@ -36,27 +36,86 @@
   flex: 1;
   padding: 20px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background: #16213e;
+  position: relative;
+  overflow: hidden;
+}
+
+.gm-tools {
+  position: fixed;
+  top: 80px;
+  left: 10px;
+  z-index: 1000;
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.tool-btn {
+  padding: 6px 12px;
+  background: #0f3460;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tool-btn.active {
+  background: #e94560;
+}
+
+.tool-btn:hover {
+  background: #1a4a7a;
+}
+
+.grid-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.grid-viewport:active {
+  cursor: grabbing;
 }
 
 .game-grid {
-  display: grid;
-  grid-template-columns: repeat(20, 40px);
-  grid-template-rows: repeat(20, 40px);
-  background: #0a0a1a;
-  border: 2px solid #0f3460;
+  position: relative;
+  width: 2000px;
+  height: 2000px;
+  background: #fff;
+  border: 2px solid #333;
+  transition: transform 0.1s ease-out;
 }
 
-.grid-cell {
-  border: 1px solid #1a1a3e;
-  background: rgba(15, 52, 96, 0.2);
+.grid-background,
+.grid-draw {
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
-.grid-cell:nth-child(odd) {
-  background: rgba(15, 52, 96, 0.3);
+.grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
+
+.grid-draw {
+  cursor: crosshair;
+}
+
+
 
 .sidebar {
   width: 320px;

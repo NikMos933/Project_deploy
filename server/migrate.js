@@ -45,7 +45,17 @@ async function migrate() {
     `);
     console.log('✓ Таблица session_messages создана');
 
-    console.log('\n✅ Миграция завершена успешно!');
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS session_drawings (
+        id SERIAL PRIMARY KEY,
+        session_id INTEGER REFERENCES sessions(id) ON DELETE CASCADE,
+        image_data TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    console.log('✓ Таблица session_drawings создана');
+
+    console.log('\n✅ Миграция завершена успешна!');
   } catch (error) {
     console.error('❌ Ошибка миграции:', error);
     throw error;

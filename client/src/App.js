@@ -42,7 +42,7 @@ function AppContent() {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (response.ok) {
-        setSessions(sessions.filter(s => s.code !== code));
+        fetchSessions();
       } else {
         const data = await response.json();
         setSessionError(data.error || 'Ошибка удаления');
@@ -111,8 +111,17 @@ function AppContent() {
   };
 
   const createSession = async () => {
-    if (!newSessionName.trim()) {
+    const name = newSessionName.trim();
+    if (!name) {
       setSessionError('Введите название');
+      return;
+    }
+    if (name.length < 2) {
+      setSessionError('Название должно содержать минимум 2 символа');
+      return;
+    }
+    if (name.length > 100) {
+      setSessionError('Название должно содержать максимум 100 символов');
       return;
     }
     try {
@@ -122,7 +131,7 @@ function AppContent() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ name: newSessionName })
+        body: JSON.stringify({ name })
       });
       if (response.ok) {
         const session = await response.json();
@@ -130,8 +139,10 @@ function AppContent() {
         setCurrentView('game-room');
         setShowCreateSession(false);
         setNewSessionName('');
+        fetchSessions();
       } else {
-        setSessionError('Ошибка создания');
+        const data = await response.json();
+        setSessionError(data.error || 'Ошибка создания');
       }
     } catch (err) {
       setSessionError('Ошибка создания');
@@ -176,6 +187,7 @@ function AppContent() {
           setCurrentSession(null);
           setCurrentView('home');
           navigate('/');
+          fetchSessions();
         }} 
       />
     );
