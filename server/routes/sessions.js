@@ -11,7 +11,7 @@ function generateCode() {
 router.get('/', authenticateToken, async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT s.*, 
+      SELECT s.id, s.name, s.code, s.gm_id,
              u.username as gm_name,
              (SELECT COUNT(*) FROM session_players sp WHERE sp.session_id = s.id) as player_count
       FROM sessions s
@@ -80,7 +80,7 @@ router.get('/:code', authenticateToken, async (req, res) => {
     `, [result.rows[0].id]);
 
     const messagesResult = await pool.query(`
-      SELECT text, username, type, created_at
+      SELECT username, text, type, created_at
       FROM session_messages
       WHERE session_id = $1
       ORDER BY created_at ASC
@@ -144,6 +144,32 @@ router.get('/:code/players', authenticateToken, async (req, res) => {
     );
 
     res.json(playersResult.rows);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.delete('/:code', authenticateToken, async (req, res) => {
+  try {
+    const sessionResult = await pool.query(
+      'SELECT * FROM sessions WHERE code = $1 AND is_active = TRUE',
+      [req.params.code]
+    );
+
+    if (sessionResult.rows.length === 0) {
+      return res.status(404).json({ error: 'Сессия не найдена' });
+    }
+
+    const session = sessionResult.rows[0];
+    if (session.gm_id !== req.user.userId) {
+      return res.status(403).json({ error: 'Только GM может удалить комнату' });
+    }
+
+    await pool.query('DELETE FROM session_messages WHERE session_id = $1', [session.id]);
+    await pool.query('DELETE FROM session_players WHERE session_id = $1', [session.id]);
+    await pool.query('DELETE FROM sessions WHERE id = $1', [session.id]);
+
+    res.json({ message: 'Комната удалена' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

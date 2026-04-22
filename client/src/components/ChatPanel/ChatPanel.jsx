@@ -3,9 +3,11 @@ import { io } from 'socket.io-client';
 import './ChatPanel.css';
 import { useAuth } from '../../hooks/useAuth';
 
-const SOCKET_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+const SERVER_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
   ? 'http://localhost:5000' 
   : `http://${window.location.hostname}:5000`;
+
+const SOCKET_URL = SERVER_URL;
 
 function ChatPanel() {
   const [isOpen, setIsOpen] = useState(false);
@@ -93,7 +95,7 @@ function ChatPanel() {
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch('/api/auth/users', {
+      const res = await fetch(`${SERVER_URL}/api/auth/users`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();

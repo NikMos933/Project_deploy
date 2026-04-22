@@ -172,14 +172,21 @@ io.on('connection', (socket) => {
         [sessionId]
       );
 
+      const messagesResult = await pool.query(
+        'SELECT username, text, type, created_at FROM session_messages WHERE session_id = $1 ORDER BY created_at ASC LIMIT 100',
+        [sessionId]
+      );
+
       io.to(`session:${sessionCode}`).emit('playerJoined', {
         username,
         players: playersResult.rows
       });
 
+      console.log('Sending sessionData with', messagesResult.rows.length, 'messages');
       socket.emit('sessionData', {
         ...sessionResult.rows[0],
-        players: playersResult.rows
+        players: playersResult.rows,
+        messages: messagesResult.rows
       });
     } catch (err) {
       console.error('Error joining session:', err);

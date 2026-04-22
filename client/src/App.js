@@ -1,22 +1,56 @@
-// App.js - Main D&D Application
-import './App.css';
-
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './hooks/useAuth';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ChatPanel from './components/ChatPanel/ChatPanel';
 import SinglePageBuilder from './pages/CharacterBuilder/SinglePageBuilder';
+import './App.css';
+
+const getServerURL = () => {
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return 'http://localhost:5000';
+  }
+  return `http://${window.location.hostname}:5000`;
+};
 
 function AppContent() {
   const [currentView, setCurrentView] = useState(() => {
     const savedView = localStorage.getItem('currentView');
-    return savedView || 'home';
+    return savedView || 'login';
   });
   const [characters, setCharacters] = useState([]);
   const [editingCharacter, setEditingCharacter] = useState(null);
-  const { user, logout } = useAuth();
+  const [sessions, setSessions] = useState([]);
+  const [showCreateSession, setShowCreateSession] = useState(false);
+  const [newSessionName, setNewSessionName] = useState('');
+  const [joinCode, setJoinCode] = useState('');
+  const [sessionError, setSessionError] = useState('');
+  const [currentSession, setCurrentSession] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const { user, logout, token } = useAuth();
+  const navigate = useNavigate();
+
+  const SERVER_URL = getServerURL();
+
+  const deleteSession = async (code) => {
+    if (!window.confirm('Удалить комнату?')) return;
+    try {
+      const response = await fetch(`${SERVER_URL}/api/sessions/${code}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (response.ok) {
+        setSessions(sessions.filter(s => s.code !== code));
+      } else {
+        const data = await response.json();
+        setSessionError(data.error || 'Ошибка удаления');
+      }
+    } catch (err) {
+      setSessionError('Ошибка удаления');
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem('currentView', currentView);
@@ -26,11 +60,125 @@ function AppContent() {
     }
   }, [currentView]);
 
+  useEffect(() => {
+    if (user && token) {
+      fetchSessions();
+    }
+  }, [user, token]);
+
+  useEffect(() => {
+    const checkURLSession = async () => {
+      const path = window.location.pathname;
+      const match = path.match(/^\/session\/([A-Z0-9]+)$/);
+      if (match && user && token && !currentSession) {
+        const code = match[1];
+        try {
+          const response = await fetch(`${SERVER_URL}/api/sessions/${code}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (response.ok) {
+            const session = await response.json();
+            setCurrentSession(session);
+            setCurrentView('game-room');
+          }
+        } catch (err) {
+          console.error('Failed to load session from URL:', err);
+        }
+      }
+    };
+    checkURLSession();
+  }, [user, token, currentSession]);
+
+  const fetchSessions = async () => {
+    console.log('Fetching sessions from:', `${SERVER_URL}/api/sessions`);
+    try {
+      const response = await fetch(`${SERVER_URL}/api/sessions`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      console.log('Response status:', response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Sessions data:', data);
+        setSessions(data);
+      } else {
+        console.error('Failed to fetch sessions');
+      }
+    } catch (err) {
+      console.error('Error fetching sessions:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const createSession = async () => {
+    if (!newSessionName.trim()) {
+      setSessionError('Введите название');
+      return;
+    }
+    try {
+      const response = await fetch(`${SERVER_URL}/api/sessions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ name: newSessionName })
+      });
+      if (response.ok) {
+        const session = await response.json();
+        setCurrentSession(session);
+        setCurrentView('game-room');
+        setShowCreateSession(false);
+        setNewSessionName('');
+      } else {
+        setSessionError('Ошибка создания');
+      }
+    } catch (err) {
+      setSessionError('Ошибка создания');
+    }
+  };
+
+  const joinSession = async (code) => {
+    if (!code.trim()) {
+      setSessionError('Введите код');
+      return;
+    }
+    try {
+      const response = await fetch(`${SERVER_URL}/api/sessions/${code}/join`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (response.ok) {
+        const session = await response.json();
+        setCurrentSession(session);
+        setCurrentView('game-room');
+        navigate(`/session/${code}`);
+      } else {
+        setSessionError('Комната не найдена');
+      }
+    } catch (err) {
+      setSessionError('Ошибка присоединения');
+    }
+  };
+
   if (!user) {
     if (currentView === 'register') {
       return <RegisterPage onNavigate={setCurrentView} />;
     }
     return <LoginPage onNavigate={setCurrentView} />;
+  }
+
+  if (currentView === 'game-room' && currentSession) {
+    const GameRoom = require('./pages/GameRoom').default;
+    return (
+      <GameRoom 
+        session={currentSession} 
+        onLeave={() => {
+          setCurrentSession(null);
+          setCurrentView('home');
+          navigate('/');
+        }} 
+      />
+    );
   }
 
   return (
@@ -44,7 +192,6 @@ function AppContent() {
             <button onClick={() => setCurrentView('home')} className={`nav-btn ${currentView === 'home' ? 'active' : ''}`}>
               🏠 Главная
             </button>
-            
             <ChatPanel />
             <button onClick={logout} className="nav-btn nav-btn-logout">
               🚪 Выйти
@@ -61,6 +208,72 @@ function AppContent() {
               <p>Управляйте своими персонажами D&D</p>
             </div>
             
+            <div className="games-section">
+              <div className="section-header">
+                <h3>🎲 Игровые столы</h3>
+                <button onClick={() => setShowCreateSession(true)} className="btn btn-primary">
+                  ➕ Создать
+                </button>
+              </div>
+
+              {showCreateSession && (
+                <div className="create-form">
+                  <input
+                    type="text"
+                    placeholder="Название стола"
+                    value={newSessionName}
+                    onChange={(e) => setNewSessionName(e.target.value)}
+                  />
+                  <div className="form-actions">
+                    <button onClick={createSession} className="btn btn-primary">Создать</button>
+                    <button onClick={() => setShowCreateSession(false)} className="btn btn-secondary">Отмена</button>
+                  </div>
+                </div>
+              )}
+
+              <div className="join-form">
+                <input
+                  type="text"
+                  placeholder="Код комнаты"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                />
+                <button onClick={() => joinSession(joinCode)} className="btn btn-primary">Войти</button>
+              </div>
+
+              {sessionError && <div className="error-message">{sessionError}</div>}
+
+              {loading ? (
+                <p>Загрузка...</p>
+              ) : sessions.length === 0 ? (
+                <p>Нет активных столов</p>
+              ) : (
+                <div className="games-list">
+                  {sessions.map((session) => (
+                    <div key={session.id} className="game-card">
+                      <div className="game-info">
+                        <h4>{session.name}</h4>
+                        <span className="game-code">{session.code}</span>
+                      </div>
+<div className="game-meta">
+                        GM: {session.gm_name} • 👥 {session.player_count || 0}
+                      </div>
+                      <div className="game-actions">
+                        <button onClick={() => joinSession(session.code)} className="btn btn-small btn-primary">
+                          Войти
+                        </button>
+                        {user?.id === session.gm_id && (
+                          <button onClick={() => deleteSession(session.code)} className="btn btn-small btn-danger">
+                            Удалить
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="characters-section">
               <div className="section-header">
                 <h3>Мои персонажи</h3>
@@ -125,8 +338,7 @@ function AppContent() {
             editCharacter={editingCharacter}
           />
         )}
-
-        </main>
+      </main>
     </div>
   );
 }
@@ -134,7 +346,12 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<AppContent />} />
+          <Route path="/session/:code" element={<AppContent />} />
+        </Routes>
+      </BrowserRouter>
     </AuthProvider>
   );
 }
